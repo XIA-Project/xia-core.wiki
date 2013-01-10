@@ -1,0 +1,25 @@
+== Sample Code ==
+Sample programs in C and Python can be found in the XIA source tree in the following locations:
+* '''xia-core/example'''	
+** ccp - a very simple (and insecure) file copy client that uses chunking
+** ccps - server that ccp talks to	
+** echoserver - multi threaded echo server using stream and datagram sockets.
+** echoclient - multi threaded stream oriented echoclient for load testing.
+** echoclient-d - multi thread load client using datagram sockets	
+** xecho - interactive echo client that can do stream or datagram connections	
+** todc - simple time of day client
+** tods - simple time of day server	
+** xcmpping.c XIA implementation of ping
+** xcmptraceroute.c XIA implementation of traceroute	
+** ps_echo - stream echo client in python
+** pd_echo - datagram echo client in python
+** p_echo - datagram echo server in python
+* '''xia-core/Xsocket/sample'''
+** videoXiaServer - the video server used by the XIA web demo
+** various other test and example files
+* '''xia-core/web''' contains the Python code for the XIA proxy and web server 
+* '''xia-core/web-demo''' contains the Python code for the hello and stock ticker applications
+* '''xia-core/daemons''' contains the code for the XIA bootstrap services
+** xhcp - XIA implementation of a DHCP-like service
+** xroute - XIA routing daemon
+** nameserver - a simple XIA based nameserver
