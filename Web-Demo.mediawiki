@@ -1,4 +1,3 @@
-==Web Demo==
 
 The Web demo includes client and server applications for browsing simple Web sites over XIA.
 
