@@ -64,4 +64,4 @@ git pull
 '''7 Run some XIA applications'''
 * Try out the [[Web Demo]]
 * Run some [[Sample Applications]]
-* See the [[How_To_Write_XIA_Applications | '''How to write XIA applications''']] for instructions on building your own text programs.
+* See the [[How To Write XIA Applications]] for instructions on building your own text programs.
