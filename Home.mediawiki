@@ -43,7 +43,7 @@ The [[XIA FAQ]] contains answers to commonly asked questions on building and run
 : A walkthrough on creating new XIA applications in C and Python.
 
 == Miscellaneous ==
-* [[Acronyms]] 
+* [[XIA Acronyms]] 
 * [[Known Issues]]
 
 == Contact ==
