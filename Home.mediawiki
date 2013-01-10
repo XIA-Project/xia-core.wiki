@@ -19,7 +19,7 @@ The XIA prototype allows users to do following:
 
 * (For advanced users) Adding new modules/codes to the prototype 
 
-Details on the prototype can be found in: [XIA_Prototype_Overview].
+Details on the prototype can be found in: [[XIA_Prototype_Overview]].
 
 == Building and Using XIA ==
 XIA is only available on Linux at this time. It has been tested on Ubuntu 11.10 and newer systems but should work on any reasonably up to date Linux distribution. 
