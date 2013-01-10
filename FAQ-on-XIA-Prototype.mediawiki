@@ -1,0 +1,19 @@
+
+
+==The basics==
+
+===What is the latest version of XIA prototype?===
+XIA-v0.9.1
+
+==Installation and configuration==
+
+===What platform does the XIA prototype support?===
+The current version has been developed based on Ubuntu 11 64-bit, but it can be running on most Linux distribution with some required package installation.
+
+==GENI==
+
+===I cannot login to a node in my experient===
+Please check [http://users.emulab.net/trac/emulab/wiki/kb70 how to upload your public key].
+
+===Where are the click scripts for GENI hosts/routers?===
+Under xia-core/click-2.0/conf/geni/init-scripts/template directory.
