@@ -1,4 +1,3 @@
-== Set up the Parallels XIA virtual machine. ==
 
 [http://www.parallels.com Parallels] is a commercial virtualization product available for OS X, Windows, and Linux.
 
