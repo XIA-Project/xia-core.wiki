@@ -1,0 +1,29 @@
+
+; AD
+: Administrative Domain
+; CID
+: Content IDentifier
+; HID
+: Host IDentifier
+; SID
+: Service IDentifier
+; XARP
+: Xia Address Resolution Protocol
+; XChunkP
+: Xia Chunk Protocol
+; XCMP
+: Xia Control Message Protocol
+; XDP
+: Xia Datagram Protocol
+; XHCP
+: Xia Host Configuration Protocol
+; XIA
+: eXpressive Internet Architecture 
+: (You're reading about it!)
+; XID
+: XIA IDentifier
+: An AD, HID, SID, or CID. Other XIDs may be added in the future)
+; XIP
+: eXpressive Internet Protocol
+; XSP
+: Xia Stream Protocol
