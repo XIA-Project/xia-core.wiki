@@ -1,0 +1,51 @@
+=XIA Prototype Release (v0.9.1.1)=
+==XIA Overview==
+The eXpressive Internet Architecture (XIA) addresses the growing diversity of network use models, the need for trustworthy communication, and the growing set of stakeholders who coordinate their activities to provide Internet services. XIA addresses these needs by exploring the technical challenges in creating a single network that offers inherent support for communication between current communicating principals--including hosts, content, and services--while accommodating unknown future entities. For each type of principal, XIA defines a narrow waist that dictates the application programming interface (API) for communication and the network communication mechanisms. XIA provides intrinsic security in which the integrity and authenticity of communication is guaranteed. XIA enables flexible context-dependent mechanisms for establishing trust between the communicating principals, bridging the gap between human and intrinsically secure identifiers. This project includes user experiments to evaluate and refine the interface between the network and users, and studies that analyze the relationship between technical design decisions, and economic incentives and public policy.
+
+* Please refer to our NSDI'12 paper ([http://www.cs.cmu.edu/~xia/resources/Documents/XIA-nsdi.pdf XIA: Efficient Support for Evolvable Internetworking]) or slides ([[Media:Xia-nsdi2012-public.pdf|XIA slides for NSDI'12]]  ).
+
+==XIA Prototype Overview==
+
+The XIA prototype models the XIP network protocol stack, C & Python socket APIs for XIA (Xsocket API), and network bootstrap/support services (e.g., routing, initial host configuration, and name service). 
+The prototype is implemented on top of the [http://www.read.cs.ucla.edu/click/click Click modular router].
+
+The XIA prototype allows users to do following:
+
+* Setting up an XIA network (e.g., local machine, VMs, GENI testbeds)
+
+* Running XIA applications over the XIA network
+
+* Writing XIA applications (via Xsocket API)
+
+* (For advanced users) Adding new modules/codes to the prototype 
+
+Details on the prototype can be found in: [[XIA_Prototype_Overview | '''XIA Prototype Overview''']].
+
+== Building and Using XIA ==
+XIA is only available on Linux at this time. It has been tested on Ubuntu 11.10 and newer systems but should work on any reasonably up to date Linux distribution. 
+
+The XIA source code and sample applications are available in a couple of different formats: 
+* For testing in a distributed network test environment, XIA is available to be run on the [http://www.geni.net/ GENI testbed]. See the [[Running XIA on GENI]] instructions for details. Note: this method requires a GENI account and knowledge of how the GENI test network operates. 
+
+* For limited testing, XIA is also available for download either in source form or as part of a pre-configured virtual machine. A configuration file is included which creates a virtual network containing 2  network endpoints connected by a pair of routers. This simple network is sufficient to test all of the features of XIA. See the [[Building and Using XIA]] page for details.
+
+The [[FAQ_on_XIA_Prototype | XIA FAQ]] contains answers to commonly asked questions on building and running the prototype.
+
+== Sample Applications and Demos ==
+
+; [[Sample Applications]]
+: A collection of simple C and Python programs using the XIA APIs.
+
+; [[Web Demo]]
+:  The web demo consists of several applications including a webserver, proxy, and streaming video server. the demo uses all of the XIA principle types and can be used with any standard web browser.
+
+; [[How_To_Write_XIA_Applications | Create XIA applications]]
+: A walkthrough on creating new XIA applications in C and Python.
+
+== Miscellaneous ==
+* [[Acronyms]] 
+* [[Known Issues]]
+
+== Contact ==
+
+Support questions should be mailed to: [mailto:xia-users-help@cs.cmu.edu xia-users-help@cs.cmu.edu]
