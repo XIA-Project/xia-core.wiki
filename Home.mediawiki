@@ -48,4 +48,4 @@ The [[XIA FAQ]] contains answers to commonly asked questions on building and run
 
 == Contact ==
 
-Support questions should be mailed to: [mailto:xia-users-help@cs.cmu.edu xia-users-help@cs.cmu.edu]
+Support questions should be mailed to: xia-users-help@cs.cmu.edu
