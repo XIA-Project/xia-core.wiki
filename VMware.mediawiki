@@ -1,0 +1,20 @@
+
+
+[http://www.vmware.com VMware] is a commercial virtualization product for Linux, Windows, and OS X. A free VMware Player is also available for Windows and Linux host systems.
+
+'''Set up the virtual machine'''
+* Download the VMWare [http://xia.cs.cmu.edu/wiki/xia-proto/xiademo-vmware.tar.gz Virtual Machine Image]. 
+* cd ~/Documents/Virtual\ Machines (or wherever your VMs are stored)
+* tar xzf xiademo-vmware.tar.gz
+* In VMware: open the xiademo.vbx file. The VM will be added to the list of available images.
+* Note: You may want to install the VMware Tools from the Virtual Machine menu to improve performance. They are not pre-installed as this VM image can also be imported into other virtualization systems.
+
+'''VM details'''
+* Hostname: xiademo
+* Username: xia
+* Password: xia
+* XIA directory: ~/xia-core
+* Host OS: ubuntu 11.10
+* All required packages are already installed
+
+Return to the [[Building and Using XIA]] page to continue setting up your XIA test environment.
