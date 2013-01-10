@@ -39,7 +39,7 @@ The [[XIA FAQ]] contains answers to commonly asked questions on building and run
 ; [[Web Demo]]
 :  The web demo consists of several applications including a webserver, proxy, and streaming video server. the demo uses all of the XIA principle types and can be used with any standard web browser.
 
-; [[How_To_Write_XIA_Applications | Create XIA applications]]
+; [[How To Write XIA Applications | Create XIA applications]]
 : A walkthrough on creating new XIA applications in C and Python.
 
 == Miscellaneous ==
