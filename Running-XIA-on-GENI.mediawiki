@@ -1,0 +1,135 @@
+
+This document describes how to setup XIA experiments on GENI nodes using [http://www.protogeni.net/trac/protogeni/wiki/Flack Flack tool].
+
+== 1. GENI Flack tool ==
+* Flack is a GUI tool for setting up GENI resources (nodes, links, connectivity, etc) 
+* Flack link: https://www.emulab.net/protogeni/flack2/flack.html
+* Flack manual: http://www.protogeni.net/trac/protogeni/wiki/FlackManual
+* Flack tutorials: http://www.protogeni.net/trac/protogeni/wiki/FlackTutorial
+
+== 2. Logging into Flack ==
+* You first need to be a ProtoGENI user by getting an Emulab account (https://www.emulab.net)
+** You may also need to upload your public key to Emulab in order to later login to your node in your experiment. Please see [http://users.emulab.net/trac/emulab/wiki/kb70 emulab FAQ] for uploading your public key.
+* You can use your Emulab account for logging in to Flack
+
+== 3. Setting up GENI resources (via Flack) ==
+* Creating a blank slice: 
+** Click 'New' button in the pane to the left of the map, and enter a name for your new slice. 
+* Allocating resources / creating topology:
+** '''Method 1.''' Creating new topology via Flack GUI
+*** Allocate a raw GENI node by clicking 'PC' icon right next to manager names (e.g., utahemulab.cm) 
+*** You can add as many node as you need 
+*** Create link between nodes by dragging a virtual line to the other node in the canvas
+** '''Method 2.''' (Re)creating topology via importing a ''resource-specification (rspec)'' file 
+*** NOTE: rspec file is generated after you first set up your topology using flack via Method 1.
+*** Click 'Import' menu, and select 'Import from file'
+*** Select a rspec file to (re)create topology
+**** An example rspec file for topology of 2 routers (i.e., 2 ADs) and 4 hosts (2 for each AD) is here (NOTE: you need to replace 'sblee' with your account name): [[http://www.xia.cs.cmu.edu/wiki/xia-proto/xia-2router-4host.rspec rspec file]]
+*** Click ‘Submit’. (This allocation/configuration process will take several minutes.)
+**** The rspec file will sets up topology as well as loads up XIA prototype into each GENI node. Thus, you can skip step 4 below.
+
+== 4. Loading up XIA prototype into GENI nodes (via Flack) ==
+[[Image:Flack-setup.png|600px|thumb|right|alt text| Example of GENI host configuration via Flack tool]]
+You can configure each host’s OS and pre-installation items by clicking ‘i’ button (in the node icon) 
+* Selecting an operating system
+** Select ‘Standard 64-bit Ubuntu 11 image’ in ‘Disk Image’
+<!--*** Or you can select ‘Ubuntu 10 32-bit’ in ‘Disk Image’.-->  
+<!--** Note: we can also install our own XIA-included OS image in the future-->
+
+* Uploading your configuration scripts (that will install XIA prototype and some required packages)
+** You can upload your scripts by clicking ‘Add Install Service’
+*** E.g., Install: http://www.xia.cs.cmu.edu/wiki/xia-proto/build-xia-click-ubuntu11.sh.tar.gz in your directory: /users/your_account (this is your account name)
+<!--*** E.g., (in the case of '''Ubuntu 11''') Install: http://www.xia.cs.cmu.edu/wiki/xia-proto/build-xia-click-ubuntu11.sh.tar.gz in your directory: /users/your_account (this is your account name) -->
+*** This will automatically download ‘build-xia-click-ubuntu11.sh.tar.gz’ and unzip it into the directory /users/your_account
+*** Fyi, you can check what’s in 'build-xia-click-ubuntu11.sh'. 
+**** This will 1) pre-install all the required packages; 2) download XIA codes from a publicly accessible site; 3) compile the XIA codes.
+<!--*** NOTE: In the case of '''Ubuntu 10''', you need to instead use http://www.xia.cs.cmu.edu/wiki/xia-proto/build-xia-click-ubuntu10.sh.tar.gz.-->
+
+* Specifying ‘execute commands’ for configuration scripts
+** You need to specify execute command by clicking ‘Add Execute Service’
+*** E.g., Execute: sudo su sblee(your account name) -c ‘sh /users/sblee/build-xia-click-ubuntu11.sh’  using ‘sh’
+
+* When all the information is filled in for a node, then click ‘Apply’
+** Note: You need to do this procedure for each single node. 
+
+Once you have configured all the nodes, then click ‘Submit’. Now the GENI resources are actually being configured and allocated.
+
+* NOTE 1: This allocation/configuration process will take up to 10 – 20 minutes depending on the GENI machines assigned to your slice.
+* NOTE 2: You can later re-use this setting by saving an rspec file for this configuration (via Method 2 in step 3).
+** You can save your rspec file: click 'View' menu, select 'Preview request document(s)', and click 'Save to file'
+
+== 5. Accessing your GENI nodes (via terminal) ==
+* You can log in to your GENI nodes via ssh.
+** It is highly recommended that you run an ssh-agent your machine, have a private key loaded into it, and have uploaded the public key to Emulab (via web interface). If you have not done it yet, please refer to [http://users.emulab.net/trac/emulab/wiki/kb70 emulab FAQ].
+
+'''Login to your GENI node via ssh''' (e.g., userid:sblee, node:pc211.emulab.net)
+<pre>
+ ssh-agent bash
+ ssh-add
+ ssh -i .ssh/id_rsa -A sblee@pc211.emulab.net
+</pre>
+
+* Once log in, you’ll see the XIA codes installed in your directory.
+** The XIA prototype codes are all under /xia-core directory.
+* Now, you can run your own XIA-click script on each node.
+
+== 6. Running XIA and initiating your experiments  ==
+
+[[Image:Xia-geni-2router-4host.png|570px|thumb|right|alt text| Example of GENI 2-router 4-host topology]]
+* Executing a network-wide init script at single GENI node can initiate all your GENI nodes to run the XIA prototype. 
+** By convention, the first host in your topology (e.g., host0 in the right figure) is a good candidate to launch such a network-wide init script. We call such node a ''master node''. 
+
+'''Initiating/controlling all your GENI nodes from a single master node''' (e.g., node:pc211.emulab.net)
+* For users' convenience, network-wide init scripts are provided in xia-core/click-2.0/conf/geni/init-scripts directory.
+** e.g., You can start the XIA-Click prototype in all GENI nodes and run the XIA network-wide bootstrapping services by launching '''run_click_bootstrap''' script in the master node. 
+
+* The network-wide bootstrap procedure is as follows:
+# Routing: Each router runs routing process so as to set up AD-level routing.
+# XHCP server: XHCP-server process runs at routers, and sends out AD-wide broadcast of [AD, default gateway router HID, name server DAG]. 
+# Name service: Name service process runs at a single specific host (its AD and HID are predefined), handling name register and query requests from other hosts in the network.  
+# XHCP client: XHCP-client process runs at hosts. Obtaining the network information from XHCP beacon, it registers itself to the default gateway router, and register its (host)name to the name service. 
+# Any user applications if requested by user.
+
+'''Configuring run_click_bootstrap script''' (in xia-core/click-2.0/conf/geni/init-scripts directory)
+ # You need modify the list below according to your GENI topology setting.
+ HOSTS="pc211 pc214 pc231 pc260"
+ ROUTERS="pc204 pc238"
+ ROUTER_OF_NAMESERVER="pc204"
+ NAMESERVER="pc211"
+* NOTE: NAMESERVER must be one of HOSTS;   ROUTER_OF_NAMESERVER must be one of ROUTERS, which is a router of NAMESERVER.
+
+'''Running and bootstrapping an XIA network''' 
+<pre>
+ cd ./xia-core/click-2.0/conf/geni/init-scripts
+ ./run_click_bootstrap start
+</pre>
+* NOTE 1: You may see some seemingly error messages (e.g., no process found), which are, in fact, a normal case; Ignore them.
+* NOTE 2: This network-wide bootstrap process takes ~10 seconds. 
+** You can run user applications after the completion of the bootstrap process.  
+
+
+* We also provide run_demo script so that you can run the XIA web demo over GENI. 
+'''Configuring run_demo script''' (in xia-core/click-2.0/conf/geni/init-scripts directory) 
+ # You need modify the list below according to your GENI topology setting.
+ CLIENTS="pc211"
+ SERVERS="pc260"
+
+'''Running the XIA web demo'''
+<pre>
+ cd ./xia-core/click-2.0/conf/geni/init-scripts
+ ./run_demo start
+</pre>
+* NOTE: You may see some seemingly error messages (e.g., no process found, No such file or directory), which are, in fact, a normal case; Ignore them. 
+
+'''Using the web demo'''
+<br/>'''TODO''' update proxy instructions here from the ones on the [[Web Demo]] page.
+ On your browser, set the proxy to IP address (with port number 8080) of the client host that you specified as CLIENT in the run_demo script. 
+ (If you're using firefox, the foxyproxy plug-in is useful. It provides url matching to support multiple proxies. 
+ You can insert a pattern like http://www_* , http://xia.* ,and http://dag/* to go through our proxy.)
+ Navigate to the file ./xia-core/web_demo/web_demo.html
+ Browse the links
+
+'''Ending the XIA web demo'''
+<pre>
+./run_demo stop
+</pre>
