@@ -29,7 +29,7 @@ The XIA source code and sample applications are available in a couple of differe
 
 * For limited testing, XIA is also available for download either in source form or as part of a pre-configured virtual machine. A configuration file is included which creates a virtual network containing 2  network endpoints connected by a pair of routers. This simple network is sufficient to test all of the features of XIA. See the [[Building and Using XIA]] page for details.
 
-The [[FAQ_on_XIA_Prototype | XIA FAQ]] contains answers to commonly asked questions on building and running the prototype.
+The [[XIA FAQ]] contains answers to commonly asked questions on building and running the prototype.
 
 == Sample Applications and Demos ==
 
