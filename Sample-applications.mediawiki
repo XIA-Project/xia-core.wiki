@@ -1,4 +1,4 @@
-== Sample Code ==
+
 Sample programs in C and Python can be found in the XIA source tree in the following locations:
 * '''xia-core/example'''	
 ** ccp - a very simple (and insecure) file copy client that uses chunking
