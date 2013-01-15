@@ -1,4 +1,3 @@
-
 This document describes how to setup XIA experiments on GENI nodes using [http://www.protogeni.net/trac/protogeni/wiki/Flack Flack tool].
 
 == 1. GENI Flack tool ==
@@ -29,7 +28,7 @@ This document describes how to setup XIA experiments on GENI nodes using [http:/
 **** The rspec file will sets up topology as well as loads up XIA prototype into each GENI node. Thus, you can skip step 4 below.
 
 == 4. Loading up XIA prototype into GENI nodes (via Flack) ==
-[[Image:Flack-setup.png|600px|thumb|right|alt text| Example of GENI host configuration via Flack tool]]
+[[Flack-setup.png|600px|thumb|right|alt text| Example of GENI host configuration via Flack tool]]
 You can configure each host’s OS and pre-installation items by clicking ‘i’ button (in the node icon) 
 * Selecting an operating system
 ** Select ‘Standard 64-bit Ubuntu 11 image’ in ‘Disk Image’
@@ -75,7 +74,7 @@ Once you have configured all the nodes, then click ‘Submit’. Now the GENI re
 
 == 6. Running XIA and initiating your experiments  ==
 
-[[Image:Xia-geni-2router-4host.png|570px|thumb|right|alt text| Example of GENI 2-router 4-host topology]]
+[[Xia-geni-2router-4host.png|570px|thumb|right|alt text| Example of GENI 2-router 4-host topology]]
 * Executing a network-wide init script at single GENI node can initiate all your GENI nodes to run the XIA prototype. 
 ** By convention, the first host in your topology (e.g., host0 in the right figure) is a good candidate to launch such a network-wide init script. We call such node a ''master node''. 
 
