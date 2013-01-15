@@ -1,0 +1,60 @@
+==Local Topologies==
+Click can emulate a network locally on a single computer; this is often the easiest way to run XIA for simple demos or for developing applications. These virtual networks are described by Click configuration files. We provide the configuration file for a simple network, but it is possible to run Click with your own custom topology. (For help writing Click configuration files, see the [http://www.read.cs.ucla.edu/click/learning Click documentation.)
+
+===Sample Topology: 4 Node Chain===
+The XIA distribution includes scripts and configuration files for a very simple sample network comprised of 2 connected administrative domains, each containing a single host and router. (The click configuration file for this network is located in <tt>xia-core/click/conf/xia_local_topology.click</tt>.)
+<br /><br />
+'''TODO''' Add a diagram of the network here
+<br /><br />
+
+We also provide a script, xianet, that launches Click with this topology configuration and then runs the XIA network-wide bootstrapping services (e.g., routing, XIA Host Configuration Protocol (XHCP), and Name Service). Details on these network services can be found in the [[XIA Prototype Overview#wiki-span_classmwheadline_idNetwork_bootstrapsupport_servicesNetwork_bootstrapsupport_servicesspan|XIA Prototype Overview]].
+
+<br /><br />
+'''Running and bootstrapping the sample XIA network'''
+<pre>
+ cd /xia-core
+ sudo tools/xianet start
+</pre>
+
+xianet takes the following basic command line options (run xianet -h for a complete list):
+* '''xianet start''' start the xia network processes
+** '''xianet -v start''' prints debug messages from Click to the terminal
+** '''xianet -V start''' prints debug messages from all of the processes to the terminal
+* '''xianet stop''' stops the network
+* '''xianet restart''' stops, then starts the network
+* '''xianet check''' prints the run status of each of the XIA network processes
+* '''xianet -h''' prints help information for using xianet
+
+===Custom Topologies===
+To run a local XIA network with a custom topology, you must start Click with the custom configuration file and then launch the necessary XIA network services.
+
+====Launching Click====
+This simplest way to start Click with a custom configuration file is to place it in <tt>xia-core/click/conf</tt> and start xianet as follows:
+<pre>
+cd /xia-core
+sudo tools/xianet -s <script name> start
+</pre>
+
+====Starting Network Services====
+When run with a custom Click configuration, xianet '''does not launch any XIA network services''', so you need to do this manually. The following services should be running:
+
+* one instance of <tt>xia-core/daemons/xroute/xrouted</tt> on each (virtual) router
+* one instance of <tt>xia-core/daemons/xhcp/xhcp_serverd</tt> on each (virtual) router
+* one instance of <tt>xia-core/daemons/xhcp/xhcp_clientd</tt> on each (virtual) host
+* one instance of <tt>xia-core/daemons/nameserver/xnameservice</tt> on one host
+
+'''Important:''' A subtle but important detail is ensuring that these processes are running on the correct virtual network elements. '''TODO:''' pointer to xsockconf description.
+
+'''Important:''' The name server can be run on any virtual host in the network, but you must update <tt>xia-core/etc/resolv.conf</tt> with its address. For example:
+
+<pre>
+nameserver=RE AD:1000000000000000000000000000000000000000 HID:0000000000000000000000000000000000000000 SID:1110000000000000000000000000000000001113
+</pre>
+
+==Multi-Node Topologies==
+TODO: finish
+
+==GENI Topologies==
+TODO: Update
+
+* Instructions for running XIA on GENI can be found in the [[Running XIA on GENI | XIA-on-GENI User Guide]].
