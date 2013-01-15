@@ -9,3 +9,9 @@ TODO: Finish
 
 ==Help==
 Support questions should be mailed to: xia-users-help@cs.cmu.edu
+
+
+<br /><br />
+{|
+|[[Writing XIA Applications|Previous: Writing XIA Applications]]
+|}
