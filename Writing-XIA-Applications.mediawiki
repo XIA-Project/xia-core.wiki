@@ -25,3 +25,9 @@ The Xsockets API was designed to be as similar as possible to the standard socke
 
 * [[Python Example]]
 * [[C Example]]
+
+<br /><br />
+{|
+|[[Running Sample Applications|Previous: Running Sample Applications]]
+|[[Debugging|Next: Debugging]]
+|}
