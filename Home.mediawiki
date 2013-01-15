@@ -26,7 +26,7 @@ A detailed description of the prototype can be found in: [[XIA Prototype Overvie
 # [[Debugging]]
 
 <!--
-== Building and Using XIA ==
+//== Building and Using XIA ==
 XIA is only available on Linux at this time. It has been tested on Ubuntu 11.10 and newer systems but should work on any reasonably up to date Linux distribution. 
 
 The XIA source code and sample applications are available in a couple of different formats: 
@@ -36,7 +36,7 @@ The XIA source code and sample applications are available in a couple of differe
 
 The [[XIA FAQ]] contains answers to commonly asked questions on building and running the prototype.
 
-== Sample Applications and Demos ==
+//== Sample Applications and Demos ==
 
 ; [[Sample Applications]]
 : A collection of simple C and Python programs using the XIA APIs.
