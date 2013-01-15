@@ -1,4 +1,3 @@
-=XIA Prototype Release (v0.9.1.1)=
 ==XIA Overview==
 The eXpressive Internet Architecture (XIA) addresses the growing diversity of network use models, the need for trustworthy communication, and the growing set of stakeholders who coordinate their activities to provide Internet services. XIA addresses these needs by exploring the technical challenges in creating a single network that offers inherent support for communication between current communicating principals--including hosts, content, and services--while accommodating unknown future entities. For each type of principal, XIA defines a narrow waist that dictates the application programming interface (API) for communication and the network communication mechanisms. XIA provides intrinsic security in which the integrity and authenticity of communication is guaranteed. XIA enables flexible context-dependent mechanisms for establishing trust between the communicating principals, bridging the gap between human and intrinsically secure identifiers. This project includes user experiments to evaluate and refine the interface between the network and users, and studies that analyze the relationship between technical design decisions, and economic incentives and public policy.
 
@@ -11,16 +10,22 @@ The prototype is implemented on top of the [http://www.read.cs.ucla.edu/click/cl
 
 The XIA prototype allows users to do following:
 
-* Setting up an XIA network (e.g., local machine, VMs, GENI testbeds)
+# Set up an XIA network (e.g., local machine, VMs, GENI testbeds)
+# Run XIA applications over the XIA network
+# Write XIA applications (via Xsocket API)
+# (For advanced users) Add new modules/codes to the prototype 
 
-* Running XIA applications over the XIA network
+A detailed description of the prototype can be found in: [[XIA Prototype Overview]].
 
-* Writing XIA applications (via Xsocket API)
+==Guide to Using the Prototype==
 
-* (For advanced users) Adding new modules/codes to the prototype 
+# [[Getting and Building XIA]]
+# [[Running XIA]]
+# [[Running Sample Applications]]
+# [[Writing XIA Applications]]
+# [[Debugging]]
 
-Details on the prototype can be found in: [[XIA Prototype Overview]].
-
+<!--
 == Building and Using XIA ==
 XIA is only available on Linux at this time. It has been tested on Ubuntu 11.10 and newer systems but should work on any reasonably up to date Linux distribution. 
 
@@ -41,6 +46,8 @@ The [[XIA FAQ]] contains answers to commonly asked questions on building and run
 
 ; [[How To Write XIA Applications | Create XIA applications]]
 : A walkthrough on creating new XIA applications in C and Python.
+
+-->
 
 == Miscellaneous ==
 * [[XIA Acronyms]] 
