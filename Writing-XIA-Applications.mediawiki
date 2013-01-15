@@ -1,9 +1,6 @@
-==How To Write Applications==
-XIA Sockets (Xsockets) are designed to be as similar as possible to the standard socket API to make porting code as easy as possible. Although addressing and the underlying network are different, they provide stream and datagram protocols that are similar to TCP and UDP style sockets.
+'''TODO:''' New intro.
 
-===API Overview===
-See the  [[XIA Prototype Overview]] for more information on XIA in general and the C/C++ API  [http://www.cs.cmu.edu/~xia/api/c Documentation] for a general overview of the API.
-
+==XIA Socket API==
 The Xsockets API was designed to be as similar as possible to the standard socket library to make porting applications easier. It provides 4 socket types:
 * XSOCK_STREAM: similar to TCP style sockets
 * XSOCK_DGRAM: similar to UDP style sockets
@@ -18,7 +15,13 @@ The Xsockets API was designed to be as similar as possible to the standard socke
 * C/C++ API  [http://www.cs.cmu.edu/~xia/api/c Documentation]
 * Python API  [http://www.cs.cmu.edu/~xia/api/python Documentation]
 
-==How To Write XIA Applications==
+===Configuration===
+'''TODO:''' Describe xsockconf.ini
+
+==DAG Manipulation==
+'''TODO:''' Finish
+
+==Annotated Examples==
 
 * [[Python Example]]
 * [[C Example]]
