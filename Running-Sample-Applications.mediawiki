@@ -22,3 +22,9 @@ Sample programs in C and Python can be found in the XIA source tree in the follo
 ** xhcp - XIA implementation of a DHCP-like service
 ** xroute - XIA routing daemon
 ** nameserver - a simple XIA based nameserver
+
+<br /><br />
+{|
+|[[Running XIA|Previous: Running XIA]]
+|[[Writing XIA Applications|Next: Writing XIA Applications]]
+|}
