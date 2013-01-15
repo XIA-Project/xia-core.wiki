@@ -1,15 +1,13 @@
 ==Local Topologies==
-Click can emulate a network locally on a single computer; this is often the easiest way to run XIA for simple demos or for developing applications. These virtual networks are described by Click configuration files. We provide the configuration file for a simple network, but it is possible to run Click with your own custom topology. (For help writing Click configuration files, see the [http://www.read.cs.ucla.edu/click/learning Click documentation.)
+Click can emulate a network locally on a single computer; this is often the easiest way to run XIA for simple demos or for developing applications. These virtual networks are described by Click configuration files. We provide the configuration file for a simple network, but it is possible to run Click with your own custom topology. (For help writing Click configuration files, see the [http://www.read.cs.ucla.edu/click/learning Click documentation].)
 
 ===Sample Topology: 4 Node Chain===
 The XIA distribution includes scripts and configuration files for a very simple sample network comprised of 2 connected administrative domains, each containing a single host and router. (The click configuration file for this network is located in <tt>xia-core/click/conf/xia_local_topology.click</tt>.)
-<br /><br />
+
 '''TODO''' Add a diagram of the network here
-<br /><br />
 
 We also provide a script, xianet, that launches Click with this topology configuration and then runs the XIA network-wide bootstrapping services (e.g., routing, XIA Host Configuration Protocol (XHCP), and Name Service). Details on these network services can be found in the [[XIA Prototype Overview#wiki-span_classmwheadline_idNetwork_bootstrapsupport_servicesNetwork_bootstrapsupport_servicesspan|XIA Prototype Overview]].
 
-<br /><br />
 '''Running and bootstrapping the sample XIA network'''
 <pre>
  cd /xia-core
@@ -57,4 +55,4 @@ TODO: finish
 ==GENI Topologies==
 TODO: Update
 
-* Instructions for running XIA on GENI can be found in the [[Running XIA on GENI | XIA-on-GENI User Guide]].
+Instructions for running XIA on GENI can be found in the [[Running XIA on GENI | XIA-on-GENI User Guide]].
