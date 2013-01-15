@@ -57,11 +57,3 @@ git pull
  cd xia-core
  tools/buildxia
 </pre>
-
-'''7 Start the XIA network'''
-<br />Now that it's built, it's time to [[start XIA]] running.
-
-'''7 Run some XIA applications'''
-* Try out the [[Web Demo]]
-* Run some [[Sample Applications]]
-* See the [[How To Write XIA Applications]] for instructions on building your own text programs.
