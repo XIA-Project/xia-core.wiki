@@ -56,3 +56,9 @@ TODO: finish
 TODO: Update
 
 Instructions for running XIA on GENI can be found in the [[Running XIA on GENI | XIA-on-GENI User Guide]].
+
+<br /><br />
+{|
+|[[Getting and Building XIA|Previous: Getting and Building XIA]]
+|[[Running XIA|Next: Running XIA]]
+|}
