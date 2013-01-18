@@ -6,7 +6,7 @@ The XIA distribution includes scripts and configuration files for a very simple 
 
 '''TODO''' Add a diagram of the network here
 
-We also provide a script, xianet, that launches Click with this topology configuration and then runs the XIA network-wide bootstrapping services (e.g., routing, XIA Host Configuration Protocol (XHCP), and Name Service). Details on these network services can be found in the [[XIA Prototype Overview#wiki-span_classmwheadline_idNetwork_bootstrapsupport_servicesNetwork_bootstrapsupport_servicesspan|XIA Prototype Overview]].
+We also provide a script, <tt>xianet</tt>, that launches Click with this topology configuration and then runs the XIA network-wide bootstrapping services (e.g., routing, XIA Host Configuration Protocol (XHCP), and Name Service). Details on these network services can be found in the [[XIA Prototype Overview#wiki-span_classmwheadline_idNetwork_bootstrapsupport_servicesNetwork_bootstrapsupport_servicesspan|XIA Prototype Overview]].
 
 '''Running and bootstrapping the sample XIA network'''
 <pre>
@@ -14,27 +14,29 @@ We also provide a script, xianet, that launches Click with this topology configu
  sudo tools/xianet start
 </pre>
 
-xianet takes the following basic command line options (run xianet -h for a complete list):
-* '''xianet start''' start the xia network processes
-** '''xianet -v start''' prints debug messages from Click to the terminal
-** '''xianet -V start''' prints debug messages from all of the processes to the terminal
-* '''xianet stop''' stops the network
-* '''xianet restart''' stops, then starts the network
-* '''xianet check''' prints the run status of each of the XIA network processes
-* '''xianet -h''' prints help information for using xianet
+<tt>xianet</tt> takes the following basic command line options (run <tt>xianet -h</tt> for a complete list):
+* <tt>xianet start</tt> start the xia network processes
+** <tt>xianet -v start</tt> prints debug messages from Click to the terminal
+** <tt>xianet -V start</tt> prints debug messages from all of the processes to the terminal
+* <tt>xianet stop</tt> stops the network
+* <tt>xianet restart</tt> stops, then starts the network
+* <tt>xianet check</tt> prints the run status of each of the XIA network processes
+* <tt>xianet -h</tt> prints help information for using <tt>xianet</tt>
 
 ===Custom Topologies===
 To run a local XIA network with a custom topology, you must start Click with the custom configuration file and then launch the necessary XIA network services.
 
+'''Important:''' The current prototype does not support more than one router per AD. Make sure each router in your topology has a distinct AD ID or routes may not propagate properly.
+
 ====Launching Click====
-This simplest way to start Click with a custom configuration file is to place it in <tt>xia-core/click/conf</tt> and start xianet as follows:
+This simplest way to start Click with a custom configuration file is to place it in <tt>xia-core/click/conf</tt> and start <tt>xianet</tt> as follows:
 <pre>
 cd /xia-core
 sudo tools/xianet -s <script name> start
 </pre>
 
 ====Starting Network Services====
-When run with a custom Click configuration, xianet '''does not launch any XIA network services''', so you need to do this manually. The following services should be running:
+When run with a custom Click configuration, <tt>xianet</tt> '''does not launch any XIA network services''', so you need to do this manually. The following services should be running:
 
 * one instance of <tt>xia-core/daemons/xroute/xrouted</tt> on each (virtual) router
 * one instance of <tt>xia-core/daemons/xhcp/xhcp_serverd</tt> on each (virtual) router
@@ -44,18 +46,40 @@ When run with a custom Click configuration, xianet '''does not launch any XIA ne
 '''Important:''' A subtle but important detail is ensuring that these processes are running on the correct virtual network elements. '''TODO:''' pointer to xsockconf description.
 
 '''Important:''' The name server can be run on any virtual host in the network, but you must update <tt>xia-core/etc/resolv.conf</tt> with its address. For example:
-
 <pre>
 nameserver=RE AD:1000000000000000000000000000000000000000 HID:0000000000000000000000000000000000000000 SID:1110000000000000000000000000000000001113
 </pre>
 
 ==Multi-Node Topologies==
-TODO: finish
+You can also run an XIA network on multiple directly connected physical nodes by running an instance of Click on each one with a configuration file containing a single host or router. Our <tt>xianet</tt> script can start Click with the appropriate configuration file and launch the correct network service daemons for you.
+
+===Starting a Host===
+The <tt>-t</tt> flag instructs <tt>xianet</tt> to launch Click with a configuration file for a single host. Since this XIA host will be communicating with other hosts/routers over a physical network, you need to tell Click which of your machine's network interface's it should use as the XIA host's interface (the prototype currently only supports one interface per host). By default, <tt>xianet</tt> uses the first interface listed in <tt>ifconfig</tt>. Use the <tt>-I</tt> flag to specify a different one. For example:
+<pre>
+cd /xia-core
+sudo tools/xianet -t -I eth2 start
+</pre>
+
+If you want to run the name server on this host, add the <tt>-n</tt> flag. '''Important:''' You must also pass <tt>-n</tt> to <tt>xianet</tt> on the host's first-hop router. Also, don't forget to make sure that the nameserver DAG in <tt>xia-core/etc/resolv.conf</tt> on each node in the network points to this host.
+
+===Starting a Router===
+The <tt>-r</tt> flag instructs <tt>xianet</tt> to launch Click with a configuration file for a single router. Since this XIA router will be communicating with other hosts/routers over a physical network, you need to tell Click which of your machine's network interfaces it should use as the XIA router's interfaces (the prototype currently supports up to four interfaces per router). By default, <tt>xianet</tt> uses the first four interfaces listed in <tt>ifconfig</tt>. You can tell <tt>xianet</tt> to '''ignore''' certain interfaces with the <tt>-f</tt> flag. For example:
+<pre>
+cd /xia-core
+sudo tools/xianet -r -f wlan0,eth1 start
+</pre>
+
+If the name server is connected to this router, don't forget to use the <tt>-n</tt> flag as well.
 
 ==GENI Topologies==
-TODO: Update
+'''TODO:''' Update
 
 Instructions for running XIA on GENI can be found in the [[Running XIA on GENI | XIA-on-GENI User Guide]].
+
+
+==Connecting Disjoint XIA Nodes/Networks through IP==
+'''TODO:''' Finish
+
 
 <br /><br />
 {|
