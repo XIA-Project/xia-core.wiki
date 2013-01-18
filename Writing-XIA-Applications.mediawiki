@@ -21,6 +21,19 @@ The Xsockets API was designed to be as similar as possible to the standard socke
 ==DAG Manipulation==
 '''TODO:''' Finish
 
+The XIA socket API calls take DAGs in one of two string formats: DAG and RE. Since constructing these strings for all but the simplest DAGs is moderately painful, we've also created DAG manipulation library to simplify the task.
+
+Sometimes it's helpful to be able to see a visual representation of a DAG; to this end, we've created a [http://www.cs.cmu.edu/~dnaylor/dagtool/ DAG visualization tool].
+
+===DAG Format===
+'''TODO:''' finish
+
+===RE Format===
+'''TODO:''' finish
+
+===DAG Manipulation Library===
+'''TODO:''' finish
+
 ==Annotated Examples==
 
 * [[Python Example]]
