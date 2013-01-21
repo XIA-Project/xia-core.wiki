@@ -34,7 +34,7 @@ api_addr=172.0.0.1
 click_dataaddr=172.0.0.2
 click_controladdr=172.0.0.2
 </pre>
-By default, the socket API looks for a file named <tt>xsockconf.ini</tt> in the current directory; within that file, it looks for a section with the same name as the current executable. To specify a custom file or section, use the [http://www.cs.cmu.edu/~xia/api/c/Xsocket_8h.html#a55c1071bc8e968cb9db07a49107c40be set_conf()] function.
+By default, the socket API looks for a file named <tt>xsockconf.ini</tt> in the current directory; within that file, it looks for a section with the same name as the current executable. To specify a custom file or section, use the [http://www.cs.cmu.edu/~xia/api/c/Xsocket_8h.html#a55c1071bc8e968cb9db07a49107c40be <tt>set_conf</tt>] function.
 
 ==DAG Manipulation==
 The XIA socket API calls take DAGs in one of two string formats: DAG and RE. Since constructing these strings for all but the simplest DAGs is moderately painful, we've also created DAG manipulation library to simplify the task.
