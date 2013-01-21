@@ -43,7 +43,7 @@ When run with a custom Click configuration, <tt>xianet</tt> '''does not launch a
 * one instance of <tt>xia-core/daemons/xhcp/xhcp_clientd</tt> on each (virtual) host
 * one instance of <tt>xia-core/daemons/nameserver/xnameservice</tt> on one host
 
-'''Important:''' A subtle but important detail is ensuring that these processes are running on the correct virtual network elements. '''TODO:''' pointer to xsockconf description.
+'''Important:''' A subtle but important detail is ensuring that these processes are running on the correct virtual network elements. The network services take as a command line argument the name of a section in an <tt>xsockconf.ini</tt> file. ('''TODO:''' where?) [[Writing XIA Applications#wiki-Configuration|More information]].
 
 '''Important:''' The name server can be run on any virtual host in the network, but you must update <tt>xia-core/etc/resolv.conf</tt> with its address. For example:
 <pre>
