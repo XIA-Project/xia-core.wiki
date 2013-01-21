@@ -19,20 +19,44 @@ The Xsockets API was designed to be as similar as possible to the standard socke
 '''TODO:''' Describe xsockconf.ini
 
 ==DAG Manipulation==
-'''TODO:''' Finish
-
 The XIA socket API calls take DAGs in one of two string formats: DAG and RE. Since constructing these strings for all but the simplest DAGs is moderately painful, we've also created DAG manipulation library to simplify the task.
 
 Sometimes it's helpful to be able to see a visual representation of a DAG; to this end, we've created a [http://www.cs.cmu.edu/~dnaylor/dagtool/ DAG visualization tool].
 
-===DAG Format===
-'''TODO:''' finish
-
 ===RE Format===
-'''TODO:''' finish
+The RE format is simple and relatively easy to use but cannot represent all DAGs. An RE string consists of the characters "RE " followed by a chain of XIDs, each of which can optionally have a fallback path from the previous node in the chain to itself. Nodes are separated by spaces and parens are used to mark fallback paths. The "start" node is implicit and does not appear in the string. For example:
+<pre>
+RE AD:1000000000000000000000000000000000000000 HID:0000000000000000000000000000000000000000 SID:1110000000000000000000000000000000001113
+RE ( AD:1000000000000000000000000000000000000000 HID:0000000000000000000000000000000000000000 ) SID:1110000000000000000000000000000000001113
+</pre>
+
+'''TODO:''' show example pictures
+
+===DAG Format===
+The DAG format is capable of encoding arbitrary graphs but is more tedious to construct manually. A DAG string is a list of XIDs and their outgoing edges separated by the '-' character; by convention, we use "- \n" as the separator to make DAG strings easier to read when printed. Nodes are implicitly numbered starting from 0. This index is used by other nodes to denote an outgoing edge to a node. A DAG string begins with the characters "DAG " and is followed by the start node's outgoing edges (separated by spaces). This is followed by the list of XIDs and their outgoing edges.
+
+An example may help clarify:
+<pre>
+DAG 2 0 - 
+AD:4349445f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f 2 1 - 
+HID:4849445f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f 2 - 
+SID:534944305f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f
+</pre>
+
+In this example, the nodes are implicitly ordered:
+<ol start='0'>
+<li><tt>AD:4349445f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f</tt></li>
+<li><tt>HID:4849445f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f</tt></li>
+<li><tt>SID:534944305f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f</tt></li>
+</ol>
+The numbers following each XID indicate to which other nodes a node has outgoing edges (in order of priority). The 2 and 0 in the first line are the implicit starting node's outgoing edges. The service ID is the sink node and thus has no outgoing edges (and is not followed by a '-').
+
+'''TODO:''' show picture
+
+'''IMPORTANT:''' Nodes may be listed in any order, with the exception of the sink node which must be listed last.
 
 ===DAG Manipulation Library===
-'''TODO:''' finish
+Building DAG strings as described above can be tedious, so the XIA distribution includes a user level library for building and manipulating DAGs. See [http://www.cs.cmu.edu/~xia/api/dag/ the documentation].
 
 ==Annotated Examples==
 
