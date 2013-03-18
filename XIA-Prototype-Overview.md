@@ -9,7 +9,7 @@ The current XIA prototype release includes the Click implementation of the XIP n
 
 **The XIA modules implemented in Click are:**<br/>
 * the core eXpressive Internet Protocol (XIP)
-* X-Address Resolution Protocol (XARP)]]
+* X-Address Resolution Protocol (XARP)
 * X-Control Message Protocol (XCMP)
 * Content Cache Module
 * XIA Transport Protocols
