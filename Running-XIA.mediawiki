@@ -11,7 +11,7 @@ We also provide a script, <tt>xianet</tt>, that launches Click with this topolog
 '''Running and bootstrapping the sample XIA network'''
 <pre>
  cd /xia-core
- sudo tools/xianet start
+ bin/xianet start
 </pre>
 
 <tt>xianet</tt> takes the following basic command line options (run <tt>xianet -h</tt> for a complete list):
@@ -32,7 +32,7 @@ To run a local XIA network with a custom topology, you must start Click with the
 This simplest way to start Click with a custom configuration file is to place it in <tt>xia-core/click/conf</tt> and start <tt>xianet</tt> as follows:
 <pre>
 cd /xia-core
-sudo tools/xianet -s <script name> start
+bin/xianet -s <script name> start
 </pre>
 
 ====Starting Network Services====
@@ -57,7 +57,7 @@ You can also run an XIA network on multiple directly connected physical nodes by
 The <tt>-t</tt> flag instructs <tt>xianet</tt> to launch Click with a configuration file for a single host. Since this XIA host will be communicating with other hosts/routers over a physical network, you need to tell Click which of your machine's network interface's it should use as the XIA host's interface (the prototype currently only supports one interface per host). By default, <tt>xianet</tt> uses the first interface listed in <tt>ifconfig</tt>. Use the <tt>-I</tt> flag to specify a different one. For example:
 <pre>
 cd /xia-core
-sudo tools/xianet -t -I eth2 start
+bin/xianet -t -I eth2 start
 </pre>
 
 If you want to run the name server on this host, add the <tt>-n</tt> flag. '''Important:''' You must also pass <tt>-n</tt> to <tt>xianet</tt> on the host's first-hop router. Also, don't forget to make sure that the nameserver DAG in <tt>xia-core/etc/resolv.conf</tt> on each node in the network points to this host.
@@ -66,7 +66,7 @@ If you want to run the name server on this host, add the <tt>-n</tt> flag. '''Im
 The <tt>-r</tt> flag instructs <tt>xianet</tt> to launch Click with a configuration file for a single router. Since this XIA router will be communicating with other hosts/routers over a physical network, you need to tell Click which of your machine's network interfaces it should use as the XIA router's interfaces (the prototype currently supports up to four interfaces per router). By default, <tt>xianet</tt> uses the first four interfaces listed in <tt>ifconfig</tt>. You can tell <tt>xianet</tt> to '''ignore''' certain interfaces with the <tt>-f</tt> flag. For example:
 <pre>
 cd /xia-core
-sudo tools/xianet -r -f wlan0,eth1 start
+bin/xianet -r -f wlan0,eth1 start
 </pre>
 
 If the name server is connected to this router, don't forget to use the <tt>-n</tt> flag as well.
