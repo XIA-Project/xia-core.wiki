@@ -2,10 +2,12 @@
 
 XIA may be downloaded as a tarball, from GitHub or as part of a virtual machine image.
 * [https://github.com/XIA-Project/xia-core XIA code snapshot] at GitHub. This snapshot will be updated periodically as new features or fixes are ready for general consumption. This is the preferred distribution method.
-* XIA is also available as part of a virtual machine image. This is provided for users who either don't have access to a Linux machine, or do not want to add the XIA network components to their system.  The virtual machine includes the v0.9.1.1 XIA source code, and can be updated to the most recent release using git. VM images are available for the following virtualization software. Follow the appropriate instructions for setting up the VM, then return to this page to continue the building instructions.
+* XIA is also available as part of a virtual machine image. This is provided for users who either don't have access to a Linux machine, or do not want to add the XIA network components to their system.  The virtual machine includes the v0.9.1.1 XIA source code, and can be updated to the most recent release using git. VM images are available for the following virtualization software. Follow the appropriate instructions for setting up the VM, then return to this page to continue the building instructions.<br />'''NOTE:''' The XIA virtual machine images have version 0.9.1 installed and should be updated via git to the version 1.0 source code.
 ** [[Virtualbox]]
 ** [[VMware]]
 ** [[Parallels]]
+
+
 
 ==Build XIA==
 Note: The instructions below assume a Debian or Ubuntu host. For other distributions replace apt-get with the appropriate package manager.
@@ -31,9 +33,7 @@ sudo apt-get install doxygen python-sphinx
 </pre>
 
 '''4 Get the XIA source code'''
-<br />Although a tar ball is available, the preferred method for getting the XIA code is git.
-
-If git is not already installed:
+<br />If git is not already installed:
 <pre>
 sudo apt-get install git
 </pre>
@@ -52,10 +52,16 @@ git pull
 </pre>
 
 '''6 Compilation'''
-<br /> The following script will build all of the XIA components and example programs
+<br />Create a dynamically linked release build of XIA:
 <pre>
  cd xia-core
- tools/buildxia
+ make
+</pre>
+Optional builds:
+<pre>
+make clean   # recursively delete binaries and object files
+make DEBUG=1 # build XIA for use with gdb
+make static  # build XIA statically linked for use on PlanetLab
 </pre>
 
 
