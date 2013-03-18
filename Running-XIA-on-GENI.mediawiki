@@ -75,6 +75,7 @@ Once you have configured all the nodes, then click ‘Submit’. Now the GENI re
 == 6. Running XIA and initiating your experiments  ==
 
 [[Xia-geni-2router-4host.png|570px|thumb|right|alt text| Example of GENI 2-router 4-host topology]]
+'''NOTE:''' These instructions are out of date, the global network startup commands do not work right now. each node needs to be brought up individually using the instructions on the [Running XIA] page.
 * Executing a network-wide init script at single GENI node can initiate all your GENI nodes to run the XIA prototype. 
 ** By convention, the first host in your topology (e.g., host0 in the right figure) is a good candidate to launch such a network-wide init script. We call such node a ''master node''. 
 
@@ -99,7 +100,7 @@ Once you have configured all the nodes, then click ‘Submit’. Now the GENI re
 
 '''Running and bootstrapping an XIA network''' 
 <pre>
- cd ./xia-core/click-2.0/conf/geni/init-scripts
+ cd ./xia-core/click/conf/geni/init-scripts
  ./run_click_bootstrap start
 </pre>
 * NOTE 1: You may see some seemingly error messages (e.g., no process found), which are, in fact, a normal case; Ignore them.
@@ -108,14 +109,14 @@ Once you have configured all the nodes, then click ‘Submit’. Now the GENI re
 
 
 * We also provide run_demo script so that you can run the XIA web demo over GENI. 
-'''Configuring run_demo script''' (in xia-core/click-2.0/conf/geni/init-scripts directory) 
+'''Configuring run_demo script''' (in xia-core/click/conf/geni/init-scripts directory) 
  # You need modify the list below according to your GENI topology setting.
  CLIENTS="pc211"
  SERVERS="pc260"
 
 '''Running the XIA web demo'''
 <pre>
- cd ./xia-core/click-2.0/conf/geni/init-scripts
+ cd ./xia-core/click/conf/geni/init-scripts
  ./run_demo start
 </pre>
 * NOTE: You may see some seemingly error messages (e.g., no process found, No such file or directory), which are, in fact, a normal case; Ignore them. 
@@ -125,7 +126,7 @@ Once you have configured all the nodes, then click ‘Submit’. Now the GENI re
  On your browser, set the proxy to IP address (with port number 8080) of the client host that you specified as CLIENT in the run_demo script. 
  (If you're using firefox, the foxyproxy plug-in is useful. It provides url matching to support multiple proxies. 
  You can insert a pattern like http://www_* , http://xia.* ,and http://dag/* to go through our proxy.)
- Navigate to the file ./xia-core/web_demo/web_demo.html
+ Navigate to the file applications/demo/web_demo/web_demo.html
  Browse the links
 
 '''Ending the XIA web demo'''
