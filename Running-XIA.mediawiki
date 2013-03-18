@@ -71,11 +71,6 @@ bin/xianet -r -f wlan0,eth1 start
 
 If the name server is connected to this router, don't forget to use the <tt>-n</tt> flag as well.
 
-==GENI Topologies==
-'''TODO:''' Update
-
-Instructions for running XIA on GENI can be found in the [[Running XIA on GENI | XIA-on-GENI User Guide]].
-
 
 ==Connecting Disjoint XIA Nodes/Networks through IP==
 '''TODO:''' Finish
@@ -105,6 +100,13 @@ Make sure the nameserver DAG in <code>etc/resolv.conf</code> has the IP address 
 
 
 You can of course still add the normal flags to any of these, such as -n for nameserver and -f to ignore certain interfaces. If you just run this between two hosts (the server and your laptop), you should only need to run the dual stack host command on each node.
+
+
+==GENI Topologies==
+'''TODO:''' Update
+
+Instructions for running XIA on GENI can be found in the [[Running XIA on GENI | XIA-on-GENI User Guide]].
+
 
 
 <br /><br />
