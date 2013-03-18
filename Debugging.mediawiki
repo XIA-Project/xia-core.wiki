@@ -1,3 +1,15 @@
+==GDB==
+To build XIA with debug symbols compile with the DEBUG flag. This can be done from the top level makefile or in any of the component subdirectories.
+<pre>
+make DEBUG=1
+</pre>
+Click and the XIA daemons are started from the xianet script which makes it difficult to invoke them on the command line. The easiest way to debug them is to start XIA running and then attach to the process.
+<pre>
+bin/xianet start
+ps -e | grep click
+gdb attach <process id>
+</pre>
+
 ==Click Explorer==
 TODO: Finish
 
@@ -5,7 +17,16 @@ TODO: Finish
 TODO: Finish
 
 ==Logs==
-TODO: Finish
+<pre>
+# log debug messages from Click to stdout
+bin/xianet -v start
+
+#log debug messages from CLick and the XIA daemons to stdout
+bin/xianet -V start
+
+# log debug messages from click to <logfile>
+bin/xianet -v -l <logfile>
+</pre>
 
 ==Help==
 Support questions should be mailed to: xia-users-help@cs.cmu.edu
