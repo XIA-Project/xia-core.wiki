@@ -3,7 +3,7 @@ To build XIA with debug symbols compile with the DEBUG flag. This can be done fr
 <pre>
 make DEBUG=1
 </pre>
-Click and the XIA daemons are started from the xianet script which makes it difficult to invoke them on the command line. The easiest way to debug them is to start XIA running and then attach to the process.
+Click and the XIA daemons are started from the xianet script which makes it difficult to invoke them on the gdb command line. The easiest way to debug them is to start XIA running and then attach to the process.
 <pre>
 bin/xianet start
 ps -e | grep click
