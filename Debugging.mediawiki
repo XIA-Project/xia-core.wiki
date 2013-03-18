@@ -14,7 +14,10 @@ gdb attach <process id>
 TODO: Finish
 
 ==Wireshark Plugin==
-TODO: Finish
+An XIA plugin is available for Wireshark that understands the XIP packet format and the DAG format used for addressing.
+* [https://github.com/cjdoucette/wireshark-xia Source Code]
+* [https://github.com/cjdoucette/wireshark-xia-pkg-i386 32 bit debian packages]
+* [https://github.com/cjdoucette/wireshark-xia-pkg64 bit debian packages]
 
 ==Logs==
 <pre>
