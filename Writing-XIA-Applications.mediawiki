@@ -16,23 +16,19 @@ The Xsockets API was designed to be as similar as possible to the standard socke
 * Python API  [http://www.cs.cmu.edu/~xia/api/python Documentation]
 
 ===Configuration===
-Since you can use Click to [[Running XIA#wiki-Local_Topologies|run multiple virtual nodes on one machine]], how does an application know which of potentially many virtual hosts it is running on? Each application must tell the socket API which Click host it is logically part of. To accomplish this, each virtual host has an IP address; the socket API opens a "fake" socket with the IP address of its virtual host which it uses to send and receive data from Click.
+Since you can use Click to [[Running XIA#wiki-Local_Topologies|run multiple virtual nodes on one machine]], how does an application know which of potentially many virtual hosts it is running on? Each application must tell the socket API which Click host it is logically part of. To accomplish this, each virtual host uses a different port on the localhost interface to send and receive data from Click.
 
-A Click host or router is assigned its fake IP address in the Click configuration file. For example, in the stock local topology file included in the XIA distribution, host0 has IP 172.0.0.2 (there is actually a second IP address, 172.0.0.1, used by Click to send messages back to the socket API).
+A Click host or router is assigned this port in the Click configuration file. For example, in the stock local topology file included in the XIA distribution, host0 uses port 1500.
 <pre>
-host0 :: XIAInstrumentedEndHost (RE AD0 HID0, HID0, fake0, 172.0.0.2, 172.0.0.1, 11:11:11:11:11:11, 0, aa:aa:aa:aa:aa:aa);
+host0 :: XIAInstrumentedEndHost (RE AD0 HID0, HID0, 1500, 0, aa:aa:aa:aa:aa:aa);
 </pre>
 The API is made aware of these addresses via an XIA socket configuration file, typically named <tt>xsockconf.ini</tt>. Here's a portion of one:
 <pre>
 [echoclient]
-api_addr=192.0.0.1
-click_dataaddr=192.0.0.2
-click_controladdr=192.0.0.2
+click_port=1500
 
 [echoserver]
-api_addr=172.0.0.1
-click_dataaddr=172.0.0.2
-click_controladdr=172.0.0.2
+click_port=1600
 </pre>
 By default, the socket API looks for a file named <tt>xsockconf.ini</tt> in the current directory; within that file, it looks for a section with the same name as the current executable. To specify a custom file or section, use the [http://www.cs.cmu.edu/~xia/api/c/Xsocket_8h.html#a55c1071bc8e968cb9db07a49107c40be <tt>set_conf</tt>] function.
 
