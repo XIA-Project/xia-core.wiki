@@ -80,6 +80,32 @@ Instructions for running XIA on GENI can be found in the [[Running XIA on GENI |
 ==Connecting Disjoint XIA Nodes/Networks through IP==
 '''TODO:''' Finish
 
+XIA nodes can tunnel traffic through IP using the 4ID principal type when there is no end-to-end XIA connectivity. This is accomplished by using the Dual Stack (XIA & IP) Click configuration files.
+
+'''DUAL STACK HOST:'''
+<pre>
+xianet -4t -I <IP interface> start
+</pre>
+(If behind a NAT, add  <pre>-m <external IP></pre>  and make sure port forwarding is set up on UDP port 1001)
+
+'''DUAL STACK ROUTER:'''
+<pre>
+xianet -4r -I <IP interface> start
+</pre>
+If behind a NAT, use the <code>-m</code> flag as above.
+
+'''OTHER PURE XIA ROUTERS IN CLOUD:'''
+<pre>
+xianet -r -m <IP of cloud's dual stack router> start
+</pre>
+
+'''ON EACH NODE:'''
+Make sure the nameserver DAG in <code>etc/resolv.conf</code> has the IP address of the node/cloud running the nameserver.
+
+
+
+You can of course still add the normal flags to any of these, such as -n for nameserver and -f to ignore certain interfaces. If you just run this between two hosts (the server and your laptop), you should only need to run the dual stack host command on each node.
+
 
 <br /><br />
 {|
