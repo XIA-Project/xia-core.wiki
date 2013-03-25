@@ -15,4 +15,4 @@
 * Host OS: ubuntu 12.04
 * All required packages are already installed
 
-Return to the [[Building and Using XIA]] page to continue setting up your XIA test environment.
+Return to the [[Getting and Building XIA]] page to continue setting up your XIA test environment.
