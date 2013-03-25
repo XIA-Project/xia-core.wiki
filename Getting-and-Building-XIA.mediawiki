@@ -2,7 +2,7 @@
 
 XIA may be downloaded as a tarball, from GitHub or as part of a virtual machine image.
 * [https://github.com/XIA-Project/xia-core XIA code snapshot] at GitHub. This snapshot will be updated periodically as new features or fixes are ready for general consumption. This is the preferred distribution method.
-* XIA is also available as part of a virtual machine image. This is provided for users who either don't have access to a Linux machine, or do not want to add the XIA network components to their system.  The virtual machine includes the v0.9.1.1 XIA source code, and can be updated to the most recent release using git. VM images are available for the following virtualization software. Follow the appropriate instructions for setting up the VM, then return to this page to continue the building instructions.<br />'''NOTE:''' The XIA virtual machine images hare temporarily offline as we restructure our web server.
+* XIA is also available as part of a virtual machine image. This is provided for users who either don't have access to a Linux machine, or do not want to add the XIA network components to their system.  The virtual machine includes the v0.9.1.1 XIA source code, and can be updated to the most recent release using git. VM images are available for the following virtualization software. Follow the appropriate instructions for setting up the VM, then return to this page to continue the building instructions.<br />'''NOTE:''' The XIA virtual machine images are temporarily offline as we restructure our web server.
 ** [[Virtualbox]]
 ** [[VMware]]
 ** [[Parallels]]
