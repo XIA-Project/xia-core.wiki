@@ -20,8 +20,8 @@ If using one of the XIA virtual machines, skip ahead to step 5 'Staying up to da
 sudo apt-get install libprotobuf-dev protobuf-compiler openssl python-tk python-dev swig
 </pre>
 
-'''2 Compilers'''
-<br/>g++ is not installed by default on Ubuntu. Install it if necessary.
+'''2 Tools'''
+<br/>make and g++ may not be installed by default on some Ubuntu distributions. Install if necessary.
 <pre>
 sudo apt-get install g++
 </pre>
