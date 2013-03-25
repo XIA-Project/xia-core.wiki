@@ -23,7 +23,7 @@ sudo apt-get install libprotobuf-dev protobuf-compiler openssl python-tk python-
 '''2 Tools'''
 <br/>make and g++ may not be installed by default on some Ubuntu distributions. Install if necessary.
 <pre>
-sudo apt-get install g++
+sudo apt-get install make g++
 </pre>
 
 '''3 Documentation Dependancies (optional)'''
