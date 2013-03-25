@@ -1,4 +1,4 @@
-[http://www.vmware.com VMware] is a commercial virtualization product for Linux, Windows, and OS X. A free VMware Player is also available for Windows and Linux host systems.
+[http://www.vmware.com VMware] is a commercial virtualization product for Linux, Windows, and OS X. A free VMware Player is also available for Windows and Linux host systems. The provided XIA virtual machine image is compatible with Workstation 8 or later (Windows and Linux) and Fusion 4 or later (OS X).
 
 '''Set up the virtual machine'''
 * Download the VMWare [http://xia.cs.cmu.edu/vm/xia-demo.vmware.tar.gz Virtual Machine Image]. 
