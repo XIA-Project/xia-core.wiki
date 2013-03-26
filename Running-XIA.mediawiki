@@ -29,7 +29,7 @@ To run a local XIA network with a custom topology, you must start Click with the
 '''Important:''' The current prototype does not support more than one router per AD. Make sure each router in your topology has a distinct AD ID or routes may not propagate properly.
 
 ====Launching Click====
-This simplest way to start Click with a custom configuration file is to place it in <tt>xia-core/click/conf</tt> and start <tt>xianet</tt> as follows:
+This simplest way to start Click with a custom configuration file is to place it in <tt>xia-core/etc/click</tt> and start <tt>xianet</tt> as follows:
 <pre>
 cd /xia-core
 bin/xianet -s <script name> start
