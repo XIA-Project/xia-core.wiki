@@ -1,7 +1,7 @@
 [http://www.parallels.com Parallels] is a commercial virtualization product available for OS X, Windows, and Linux.
 
 '''Set up the virtual machine'''
-* Download the VMWare [http://xia.cs.cmu.edu/vm/xia-demo.vmware.tar.gz Virtual Machine Image]. (A Parallels specific VM image is not provided, but the VMware image imports cleanly).
+* Download the VMWare [http://xia.cs.cmu.edu/vm/xia-demo.vmwarevm.zip Virtual Machine Image]. (A Parallels specific VM image is not provided, but the VMware image imports cleanly).
 * cd ~/Documents/Parallels (or wherever your VMs are stored)
 * tar xzf xiademo-vmware.tar.gz
 * In Parallels: open the xiademo.vbx file, and click Convert when prompted.
