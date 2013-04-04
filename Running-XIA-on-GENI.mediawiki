@@ -37,7 +37,7 @@ You can configure each host’s OS and pre-installation items by clicking ‘i�
 
 * Uploading your configuration scripts (that will install XIA prototype and some required packages)
 ** You can upload your scripts by clicking ‘Add Install Service’
-*** E.g., Install: http://www.xia.cs.cmu.edu/wiki/xia-proto/build-xia-click-ubuntu11.sh.tar.gz in your directory: /users/your_account (this is your account name)
+*** E.g., Install: http://xia.cs.cmu.edu/geni/build-xia-click-ubuntu11.sh.tar.gz in your directory: /users/your_account (this is your account name)
 <!--*** E.g., (in the case of '''Ubuntu 11''') Install: http://www.xia.cs.cmu.edu/wiki/xia-proto/build-xia-click-ubuntu11.sh.tar.gz in your directory: /users/your_account (this is your account name) -->
 *** This will automatically download ‘build-xia-click-ubuntu11.sh.tar.gz’ and unzip it into the directory /users/your_account
 *** Fyi, you can check what’s in 'build-xia-click-ubuntu11.sh'. 
