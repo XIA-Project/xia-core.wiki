@@ -23,7 +23,7 @@ This document describes how to setup XIA experiments on GENI nodes using [http:/
 *** NOTE: rspec file is generated after you first set up your topology using flack via Method 1.
 *** Click 'Import' menu, and select 'Import from file'
 *** Select a rspec file to (re)create topology
-**** An example rspec file for topology of 2 routers (i.e., 2 ADs) and 4 hosts (2 for each AD) is here (NOTE: you need to replace 'sblee' with your account name): [[http://www.xia.cs.cmu.edu/wiki/xia-proto/xia-2router-4host.rspec rspec file]]
+**** An example rspec file for topology of 2 routers (i.e., 2 ADs) and 4 hosts (2 for each AD) is here (NOTE: you need to replace 'sblee' with your account name): [[http://xia.cs.cmu.edu/geni/xia-2router-4host.rspec]]
 *** Click ‘Submit’. (This allocation/configuration process will take several minutes.)
 **** The rspec file will sets up topology as well as loads up XIA prototype into each GENI node. Thus, you can skip step 4 below.
 
