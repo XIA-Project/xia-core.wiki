@@ -123,7 +123,7 @@ NOTE: Your public key is copied to each node at setup time. Using the ssh with t
 ** Start the demo services on host0
   ssh pc295
   ~/xia-core/bin/run_web_demo -s start
-** Start the XIA proxy serviceon host1
+** Start the XIA proxy service on host1
   ssh pc314
   ~/xia-core/run_web_demo -p start
 ** Configure your browser to proxy connections to the XIA proxy
