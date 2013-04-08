@@ -1,4 +1,4 @@
-This document describes how to setup XIA experiments on GENI nodes using [http://www.protogeni.net/trac/protogeni/wiki/Flack Flack tool].
+This document describes how to setup XIA experiments on GENI nodes using the [http://www.protogeni.net/trac/protogeni/wiki/Flack Flack tool].
 
 == 1. GENI Flack tool ==
 * Flack is a GUI tool for setting up GENI resources (nodes, links, connectivity, etc) 
@@ -7,55 +7,55 @@ This document describes how to setup XIA experiments on GENI nodes using [http:/
 * Flack tutorials: http://www.protogeni.net/trac/protogeni/wiki/FlackTutorial
 
 == 2. Logging into Flack ==
-* You first need to be a ProtoGENI user by getting an Emulab account (https://www.emulab.net)
-** You may also need to upload your public key to Emulab in order to later login to your node in your experiment. Please see [http://users.emulab.net/trac/emulab/wiki/kb70 emulab FAQ] for uploading your public key.
+* You first need to be a ProtoGENI user by getting an [ https://www.emulab.net Emulab] account 
+** You may also need to upload your public key to Emulab in order to later login to your node in your experiment. Please see the [http://users.emulab.net/trac/emulab/wiki/kb70 emulab FAQ] for uploading your public key.
 * You can use your Emulab account for logging in to Flack
 
 == 3. Setting up GENI resources (via Flack) ==
 * Creating a blank slice: 
 ** Click 'New' button in the pane to the left of the map, and enter a name for your new slice. 
 * Allocating resources / creating topology:
-** '''Method 1.''' Creating new topology via Flack GUI
-*** Allocate a raw GENI node by clicking 'PC' icon right next to manager names (e.g., utahemulab.cm) 
-*** You can add as many node as you need 
-*** Create link between nodes by dragging a virtual line to the other node in the canvas
+
+** '''Method 1.''' Create a new topology via the Flack GUI
+*** Allocate a raw GENI node by clicking the 'PC' icon next to one of the manager names (e.g., utahemulab.cm) 
+*** Create as many nodes as you need 
+*** Create network links between nodes by dragging a line from node to node in the canvas
+
 ** '''Method 2.''' (Re)creating topology via importing a ''resource-specification (rspec)'' file 
-*** NOTE: rspec file is generated after you first set up your topology using flack via Method 1.
+*** NOTE: the rspec file is generated after you first set up your topology using flack via Method 1.
 *** Click 'Import' menu, and select 'Import from file'
 *** Select a rspec file to (re)create topology
-**** An example rspec file for topology of 2 routers (i.e., 2 ADs) and 4 hosts (2 for each AD) is here (NOTE: you need to replace 'sblee' with your account name): [[http://xia.cs.cmu.edu/geni/xia-2router-4host.rspec]]
+**** An example rspec file for topology of 2 routers (i.e., 2 ADs) and 2 hosts (1 for each AD) is here (NOTE: you need to replace 'USERNAME' in the file with your emulab account name): [[https://raw.github.com/XIA-Project/xia-core/master/tools/geni/xia-2r-2h.rspec]]
 *** Click ‘Submit’. (This allocation/configuration process will take several minutes.)
-**** The rspec file will sets up topology as well as loads up XIA prototype into each GENI node. Thus, you can skip step 4 below.
+**** The rspec file allocates nodes, sets up the network topology, and runs the configuration script to configure and build XIA on each  GENI node. If using this method, skip ahead to step 5.
 
 == 4. Loading up XIA prototype into GENI nodes (via Flack) ==
 [[Flack-setup.png|600px|thumb|right|alt text| Example of GENI host configuration via Flack tool]]
 You can configure each host’s OS and pre-installation items by clicking ‘i’ button (in the node icon) 
 * Selecting an operating system
 ** Select ‘Standard 64-bit Ubuntu 11 image’ in ‘Disk Image’
-<!--*** Or you can select ‘Ubuntu 10 32-bit’ in ‘Disk Image’.-->  
-<!--** Note: we can also install our own XIA-included OS image in the future-->
 
 * Uploading your configuration scripts (that will install XIA prototype and some required packages)
 ** You can upload your scripts by clicking ‘Add Install Service’
 *** E.g., Install: http://xia.cs.cmu.edu/geni/build-xia-click-ubuntu11.sh.tar.gz in your directory: /users/your_account (this is your account name)
-<!--*** E.g., (in the case of '''Ubuntu 11''') Install: http://www.xia.cs.cmu.edu/wiki/xia-proto/build-xia-click-ubuntu11.sh.tar.gz in your directory: /users/your_account (this is your account name) -->
 *** This will automatically download ‘build-xia-click-ubuntu11.sh.tar.gz’ and unzip it into the directory /users/your_account
-*** Fyi, you can check what’s in 'build-xia-click-ubuntu11.sh'. 
-**** This will 1) pre-install all the required packages; 2) download XIA codes from a publicly accessible site; 3) compile the XIA codes.
-<!--*** NOTE: In the case of '''Ubuntu 10''', you need to instead use http://www.xia.cs.cmu.edu/wiki/xia-proto/build-xia-click-ubuntu10.sh.tar.gz.-->
+**** This will:
+***** pre-install the required Ubuntu packages
+***** download the current release build of XIA from GitHub
+***** Build XIA
 
-* Specifying ‘execute commands’ for configuration scripts
-** You need to specify execute command by clicking ‘Add Execute Service’
+* Specifying ‘execute commands’ for running the uploaded configuration script and any other commands you wqnt to run at setup  time.
+** You need to specify the execute command by clicking ‘Add Execute Service’
 *** E.g., Execute: sudo su sblee(your account name) -c ‘sh /users/sblee/build-xia-click-ubuntu11.sh’  using ‘sh’
 
-* When all the information is filled in for a node, then click ‘Apply’
-** Note: You need to do this procedure for each single node. 
+* When all the information is complete for a node, click ‘Apply’
+** Note: You need to do this procedure for each node. 
 
-Once you have configured all the nodes, then click ‘Submit’. Now the GENI resources are actually being configured and allocated.
+Once you have configured all the nodes, click ‘Submit’. Now the GENI resources are actually being configured and allocated.
 
-* NOTE 1: This allocation/configuration process will take up to 10 – 20 minutes depending on the GENI machines assigned to your slice.
+* NOTE 1: This allocation/configuration process will take up to 10 – 30 minutes depending on the GENI machines assigned to your slice. (It may take longer on old hardware).
 * NOTE 2: You can later re-use this setting by saving an rspec file for this configuration (via Method 2 in step 3).
-** You can save your rspec file: click 'View' menu, select 'Preview request document(s)', and click 'Save to file'
+** To save your rspec file: click 'View' menu, select 'Preview request document(s)', and click 'Save to file'
 
 == 5. Accessing your GENI nodes (via terminal) ==
 * You can log in to your GENI nodes via ssh.
@@ -74,7 +74,7 @@ Once you have configured all the nodes, then click ‘Submit’. Now the GENI re
 
 == 6. Running XIA and initiating your experiments  ==
 
-[[Xia-geni-2router-4host.png|570px|thumb|right|alt text| Example of GENI 2-router 4-host topology]]
+[[geni-2r-2h.png |thumb|right|alt text| Example of GENI 2-router 2-host topology]]<br/>
 '''NOTE:''' These instructions are out of date, the global network startup commands do not work right now. each node needs to be brought up individually using the instructions on the [Running XIA] page.
 * Executing a network-wide init script at single GENI node can initiate all your GENI nodes to run the XIA prototype. 
 ** By convention, the first host in your topology (e.g., host0 in the right figure) is a good candidate to launch such a network-wide init script. We call such node a ''master node''. 
