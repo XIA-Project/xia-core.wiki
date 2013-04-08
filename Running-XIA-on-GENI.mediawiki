@@ -110,15 +110,16 @@ NOTE: Your public key is copied to each node at setup time. Using the ssh with t
 
 '''Running applications'''
 (Using the network from above for examples. It doesn't matter which host the server and clients are run on.)
-* Example programs
-  ssh pc295
-  cd ~/xia-core/applications/examples
-  ./echoserver
-  
-  ssh pc314
-  cd ~/xia-core/applications/examples
-  ./echoclient -l10 (use -h to see other options)
+* Example programs (echo client/server shown, but other examples are available in the same directory)
+<pre>
+ssh pc295
+cd ~/xia-core/applications/examples
+./echoserver
 
+ssh pc314
+cd ~/xia-core/applications/examples
+./echoclient -l10 (use -h to see other options)
+</pre>
 * Web Demo
 ** Start the demo services on host0
   ssh pc295
