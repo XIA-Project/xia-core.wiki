@@ -131,7 +131,7 @@ NOTE: Your public key is copied to each node at setup time. Using the ssh with t
  proxy port: 8080
 ** Open the [http://htmlpreview.github.com/?https://github.com/XIA-Project/xia-core/blob/master/applications/demo/web_demo/web_demo.html demo page]. Open this in a new window before changing your proxy settings.
 *** If you're using firefox, the foxyproxy plug-in is useful. It provides url matching to support multiple proxies. You can insert a pattern like http://www_* , http://xia.* ,and http://dag/* to go through our proxy.)
-** Stop the web demo
+* Stop the web demo
   ssh pc295
   ~/xia-core/bin/run_web_demo stop
   ssh pc314
