@@ -59,77 +59,80 @@ Once you have configured all the nodes, click ‘Submit’. Now the GENI resourc
 
 == 5. Accessing your GENI nodes (via terminal) ==
 * You can log in to your GENI nodes via ssh.
-** It is highly recommended that you run an ssh-agent your machine, have a private key loaded into it, and have uploaded the public key to Emulab (via web interface). If you have not done it yet, please refer to [http://users.emulab.net/trac/emulab/wiki/kb70 emulab FAQ].
+** It is highly recommended that you run an ssh-agent your machine, have a private key loaded into it, and have uploaded the public key to Emulab (via the web interface). If you have not done so, please refer to the [http://users.emulab.net/trac/emulab/wiki/kb70 emulab FAQ].
 
 '''Login to your GENI node via ssh''' (e.g., userid:sblee, node:pc211.emulab.net)
+NOTE: Your public key is copied to each node at setup time. Using the ssh with the -A flag will proxy your credentials so that you don't need to specify authentication information when connecting between emulab nodes.
 <pre>
  ssh-agent bash
  ssh-add
  ssh -i .ssh/id_rsa -A sblee@pc211.emulab.net
 </pre>
 
-* Once log in, you’ll see the XIA codes installed in your directory.
-** The XIA prototype codes are all under /xia-core directory.
-* Now, you can run your own XIA-click script on each node.
+* XIA is installed in /xia-core in your home directory
 
 == 6. Running XIA and initiating your experiments  ==
 
 [[geni-2r-2h.png |thumb|right|alt text| Example of GENI 2-router 2-host topology]]<br/>
-'''NOTE:''' These instructions are out of date, the global network startup commands do not work right now. each node needs to be brought up individually using the instructions on the [Running XIA] page.
-* Executing a network-wide init script at single GENI node can initiate all your GENI nodes to run the XIA prototype. 
-** By convention, the first host in your topology (e.g., host0 in the right figure) is a good candidate to launch such a network-wide init script. We call such node a ''master node''. 
+* The XIA network can be bootstrapped from a single GENI node by running the the network bootstrap script.
+** Although the network can be launched from any node, in the example below host0 will be used.
 
-'''Initiating/controlling all your GENI nodes from a single master node''' (e.g., node:pc211.emulab.net)
-* For users' convenience, network-wide init scripts are provided in xia-core/click-2.0/conf/geni/init-scripts directory.
-** e.g., You can start the XIA-Click prototype in all GENI nodes and run the XIA network-wide bootstrapping services by launching '''run_click_bootstrap''' script in the master node. 
+'''Initiating/controlling your XIA GENI nodes from a single node''' (e.g., node:pc295.emulab.net)
+* Network-wide init scripts for GENU are located in the ~/xia-core/tools/geni directory.
+** e.g., You can start the XIA-Click prototype in all GENI nodes and run the XIA network-wide bootstrapping services by running '''./xiaboot start'''. 
 
 * The network-wide bootstrap procedure is as follows:
 # Routing: Each router runs routing process so as to set up AD-level routing.
-# XHCP server: XHCP-server process runs at routers, and sends out AD-wide broadcast of [AD, default gateway router HID, name server DAG]. 
-# Name service: Name service process runs at a single specific host (its AD and HID are predefined), handling name register and query requests from other hosts in the network.  
-# XHCP client: XHCP-client process runs at hosts. Obtaining the network information from XHCP beacon, it registers itself to the default gateway router, and register its (host)name to the name service. 
+# XHCP server: The XHCP-server process runs on each router, and sends out AD-wide broadcast of [AD, default gateway router HID, name server DAG]. 
+# Name service: The name service process runs at a single specific host (its AD and HID are predefined), handling name register and query requests from other hosts in the network.  
+# XHCP client: The XHCP-client process run on each host. Obtaining the network information from the XHCP beacon, it registers itself to the default gateway router, and register its (host)name to the name service. 
 # Any user applications if requested by user.
 
-'''Configuring run_click_bootstrap script''' (in xia-core/click-2.0/conf/geni/init-scripts directory)
- # You need modify the list below according to your GENI topology setting.
- HOSTS="pc211 pc214 pc231 pc260"
- ROUTERS="pc204 pc238"
- ROUTER_OF_NAMESERVER="pc204"
- NAMESERVER="pc211"
-* NOTE: NAMESERVER must be one of HOSTS;   ROUTER_OF_NAMESERVER must be one of ROUTERS, which is a router of NAMESERVER.
+'''Configuring the network boot configuration''' (in ~/xia-core/tools/geni/xiahosts)
+* Copy and modify the xiahosts.template file
+* Using the hostnames from Flack, add the hosts to the xiahosts file
+  HOSTS="pc295 pc314"
+* Add the routers to the xiahosts file
+  ROUTERS=""pc318 pc310"
+* Specify which host will run the name server. This must be a host node, not a router."
+  NS_HOST="pc295"
+* Specify the router the nameserver is connected to.
+  NS_ROUTER="pc318"
 
 '''Running and bootstrapping an XIA network''' 
-<pre>
- cd ./xia-core/click/conf/geni/init-scripts
- ./run_click_bootstrap start
-</pre>
-* NOTE 1: You may see some seemingly error messages (e.g., no process found), which are, in fact, a normal case; Ignore them.
-* NOTE 2: This network-wide bootstrap process takes ~10 seconds. 
-** You can run user applications after the completion of the bootstrap process.  
+* Starting the network
+ cd ./xia-core/tools/geni/
+ ./xiaboot start
+* Stopping the network
+  ./xiaboot stop
+* Get network status
+  ./xiaboot check
 
+'''Running applications'''
+(Using the network from above for examples. It doesn't matter which host the server and clients are run on.)
+* Example programs
+  ssh pc295
+  cd ~/xia-core/applications/examples
+  ./echoserver
+  
+  ssh pc314
+  cd ~/xia-core/applications/examples
+  ./echoclient -l10 (use -h to see other options)
 
-* We also provide run_demo script so that you can run the XIA web demo over GENI. 
-'''Configuring run_demo script''' (in xia-core/click/conf/geni/init-scripts directory) 
- # You need modify the list below according to your GENI topology setting.
- CLIENTS="pc211"
- SERVERS="pc260"
-
-'''Running the XIA web demo'''
-<pre>
- cd ./xia-core/click/conf/geni/init-scripts
- ./run_demo start
-</pre>
-* NOTE: You may see some seemingly error messages (e.g., no process found, No such file or directory), which are, in fact, a normal case; Ignore them. 
-
-'''Using the web demo'''
-<br/>'''TODO''' update proxy instructions here from the ones on the [[Web Demo]] page.
- On your browser, set the proxy to IP address (with port number 8080) of the client host that you specified as CLIENT in the run_demo script. 
- (If you're using firefox, the foxyproxy plug-in is useful. It provides url matching to support multiple proxies. 
- You can insert a pattern like http://www_* , http://xia.* ,and http://dag/* to go through our proxy.)
- Navigate to the file applications/demo/web_demo/web_demo.html
- Browse the links
-
-'''Ending the XIA web demo'''
-<pre>
-./run_demo stop
-</pre>
+* Web Demo
+** Start the demo services on host0
+  ssh pc295
+  ~/xia-core/bin/run_web_demo -s start
+** Start the XIA proxy serviceon host1
+  ssh pc314
+  ~/xia-core/run_web_demo -p start
+** Configure your browser to proxy connections to the XIA proxy
+ proxy host: pc314.emulab.net (substitute your host1 here)
+ proxy port: 8080
+** Open the [http://htmlpreview.github.com/?https://github.com/XIA-Project/xia-core/blob/master/applications/demo/web_demo/web_demo.html demo page]. Open this in a new window before changing your proxy settings.
+*** If you're using firefox, the foxyproxy plug-in is useful. It provides url matching to support multiple proxies. You can insert a pattern like http://www_* , http://xia.* ,and http://dag/* to go through our proxy.)
+** Stop the web demo
+  ssh pc295
+  ~/xia-core/bin/run_web_demo stop
+  ssh pc314
+  ~/xia-core/run_web_demo stop
