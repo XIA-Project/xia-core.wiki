@@ -57,5 +57,6 @@ The [[XIA FAQ]] contains answers to commonly asked questions on building and run
 * [[Known Issues]]
 
 == Contact ==
-
-Support questions should be mailed to: xia-users-help@cs.cmu.edu
+* [https://mailman.srv.cs.cmu.edu/mailman/listinfo/xia-announce XIA announcement mailing list]
+* [https://mailman.srv.cs.cmu.edu/mailman/listinfo/xia-users XIA discussion list]
+* Support questions should be mailed to: xia-users-help@cs.cmu.edu
