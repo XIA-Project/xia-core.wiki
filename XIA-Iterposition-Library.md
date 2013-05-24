@@ -42,6 +42,8 @@ See the list of non-supported functions at the end of this wiki page.
 
 Although we have tried to eliminate code changes for XIA, some modifications to the source code must be made. Applications that need to use content chunks require more extensive changes and are probably better off being ported to use the Xsockets API.
 
+Aside from including the xia.h header file when needed and the changes mentioned below, no other changes to the source code or Makefile are required. 
+
 The [`socket()`](http://man7.org/linux/man-pages/man2/socket.2.html) function call must be modified to specify the XIA family. Programs that need to operate as a standard sockets applicatiton, or in dual mode should use a command line switch or other method to determine the socket family.
 
     #include "xia.h"
