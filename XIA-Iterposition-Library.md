@@ -3,7 +3,7 @@ The [XSockets API](http://xia.cs.cmu.edu/api/c) provides an interface similar to
 Currently the inperpostion library is an an alpha state and has not been merged to the master XIA branch. It can be found in the [develop branch](https://github.com/XIA-Project/xia-core/tree/develop). Feedback on its usefulness and any problems or suggestions for improvement are apreciated and should be sent to <xia-users-help@cs.cmu.edu>.
 
 ## How Does It Work?
-`xwrap.so` is a shared library object this is loaded into the process space via `LD_PRELOAD` before the standard C libraries allowing it to replace the standard function calls. Each wrapped function checks the function parameters (usually the file descriptor) to determine if the call should be redirected to the Xsockets API, or if can be passed through to the default API.
+`xwrap.so` is a shared library object this is loaded into the process space via `LD_PRELOAD` before the standard C libraries, allowing it to replace the standard function calls. Each wrapped function checks the function parameters (usually the file descriptor) to determine if the call should be redirected to the Xsockets API, or if can be passed through to the default API.
 
 * The `socket()` call examines the family parameter for the value AF_XIA and if found, creates an Xsocket rather than a standard one.
 
