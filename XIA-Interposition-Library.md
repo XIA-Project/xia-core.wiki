@@ -40,6 +40,8 @@ See the list of non-supported functions at the end of this wiki page.
 
 ### Writing / Porting Your Application
 
+Example code for a simple http server is available [here](https://github.com/XIA-Project/xia-core/tree/develop/applications/tinyhttpd)
+
 Although we have tried to eliminate code changes for XIA, some modifications to the source code must be made. Applications that need to use content chunks require more extensive changes and are probably better off being ported to use the Xsockets API.
 
 Aside from including the xia.h header file when needed and the changes mentioned below, no other changes to the source code or Makefile are required. 
