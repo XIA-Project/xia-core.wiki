@@ -59,8 +59,9 @@ git pull
 '''6 Compilation'''
 <br />Create a dynamically linked release build of XIA:
 <pre>
- cd xia-core
- make
+cd xia-core
+./configure
+make
 </pre>
 Optional builds:
 <pre>
