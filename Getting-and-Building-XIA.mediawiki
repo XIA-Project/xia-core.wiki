@@ -17,7 +17,7 @@ If using one of the XIA virtual machines, skip ahead to step 5 'Staying up to da
 '''1 Dependencies'''
 <br /> Install the necessary support packages:
 <pre>
-sudo apt-get install libprotobuf-dev protobuf-compiler openssl python-tk python-dev python-requests swig
+sudo apt-get install libprotobuf-dev protobuf-compiler openssl libssl-dev python-tk python-dev python-requests swig
 </pre>
 
 '''NOTE:''' If python-requests fails to install with apt-get, use this command instead.
