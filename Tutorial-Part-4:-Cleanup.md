@@ -10,8 +10,8 @@ Please release your resources once you have completed your experiment to make th
 2 Logout from your test nodes.
 
 3 Delete the resources using omni.<br>
-AGC_NICKNAME is the aggregate you chose in Part 1<br>
-slicename is the name you chose for your test slice in Part 1
+<code>AGC_NICKNAME</code> is the aggregate you chose in Part 1<br>
+<code>slice name</code> is the name you chose for your test slice in Part 1
 ```
 omni deletesliver -a AGG_NICKNAME <slicename>
 ```
