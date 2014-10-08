@@ -1,2 +1,2 @@
 ### [[XIA Geni Tutorial Oct 21, 2014]]
-[[Part 3: Add]]
+* [[Tutorial Part 3: Add the new principal type]]
