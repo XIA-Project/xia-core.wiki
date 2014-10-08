@@ -13,6 +13,6 @@ TBD: Add better description of the tutorial and an graphic of the test network
 ## Tutorial Instructions
 
 * [[Part 1: Setup]]
-* [[XIA introduction]]
-* [[Add the new principal type]]
-* [[Cleanup]]
+* [[Part 2: XIA introduction]]
+* [[Part 3: Add the new principal type]]
+* [[Part 4: Cleanup]]
