@@ -30,7 +30,7 @@ bin/xroute
 </pre>
 The output should look like the following:
 [[tutorial-routes.png |thumb|right|alt text| Routing table]]
-The routing table output shows the routes for each of the 5 default principal types supported by XIA. In the next portion of the tutorial we will add a new principal type and corresponding route table.
+The routing table output shows the routes for each of the 5 default principal types supported by XIA. In Part 4 of the tutorial we will add a new principal type and corresponding route table.
 
 <li>run some applications <strong>TODO</strong> what do we want to show?
 </ol>
