@@ -12,7 +12,7 @@ The XIA source code and rspec used for this tutorial can be found at the followi
 
 Other XIA resources
 * [XIA Home Page](http://cs.cmu.edu/~xia)
-* See the [README](https://github.com/XIA-Project/xia-core/blob/master/README.md) page for more information
+* See the XIA [README](https://github.com/XIA-Project/xia-core/blob/master/README.md) for more information
 
 ## Tutorial Instructions
 * [[Tutorial Part 1: Setup]]
