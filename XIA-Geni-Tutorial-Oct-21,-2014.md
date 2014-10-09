@@ -4,6 +4,8 @@ In this tutorial, you will configure and run an XIA network and add a new XIA pr
 
 **TODO** Write some descriptive text about the tutorial and possible include an image or two.
 
+Normally XIA hosts and ADs are assigned random cryptographically assigned identifiers. To make things easier in the tutorial, we are using demo configurations with easy to read identifiers.
+
 The XIA source code and rspec used for this tutorial can be found at the following locations:
 * [XIA Tutorial source branch](https://github.com/XIA-Project/xia-core/tree/tutorial)
 * [XIA tutorial.rspec file](https://raw.githubusercontent.com/XIA-Project/xia-core/tutorial/tools/geni/tutorial.rspec)
