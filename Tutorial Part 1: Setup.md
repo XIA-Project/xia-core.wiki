@@ -28,7 +28,7 @@ omni createsliver -a agg-nickname slicename https://raw.githubusercontent.com/XI
 <li>Check the status of your sliver<br>
 Creating the XIA network will take approximately 15 minutes.
 <pre>
-readyToLogin slicename --useSliceAggregates
+readyToLogin slicename --useSliceAggregates --no-keys
 </pre>
 
 Once all the nodes are up and running the output from readyToLogin should resemble the following:
