@@ -8,6 +8,29 @@ Please ensure the rolling are installed and configured correctly before the tuto
 
 ## Setup Steps
 **Note:** The command line steps on the following pages are not simple cut and paste commands. Required changes will be listed in the text. 
+<ol>
+<li>Create a slice<br>
+Where <code>&lt;slicename&gt;</code> is <code>xiatutorial-&lt;your initials&gt;</code>.
+<pre>
+omni createslice &lt;slicename&gt;
+</pre>
 
+<li>Create a sliver<br>
+Where <code>AGG_NICKNAME</code> should be one of the following aggregates that have the xia disk image pre-loaded.
+ <ul>
+ <li>utahddc-ig
+ <li>nyc...
+ <li><strong>TODO</strong> add more aggregates!
+ </ul>
+<pre>
+omni createsliver -a AGG_NICKNAME &lt;slicename&gt; https://raw.githubusercontent.com/XIA-Project/xia-core/tutorial/tools/geni/tutorial.rspec
+<pre>
+<li>Check the status of your sliver<br>
+Creating the XIA network will take approximately 15 minutes.
+<pre>
+readyToLogin &lt;slicename&gt; --useSliceAggregates
+</pre>
+<strong>TODO</strong> should we include a screenshot of what omni looks like when everything is up and running?
+</ol>
 
-[[Tutorial Part 2: XIA Introduction]]
+Next [[Tutorial Part 2: XIA Introduction]]
