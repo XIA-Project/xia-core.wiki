@@ -11,10 +11,10 @@ Please release your resources once you have completed your experiment to make th
 <li>Logout from your test nodes.
 
 <li>Delete the resources using omni.<br>
-<code>AGC_NICKNAME</code> is the aggregate you chose in Part 1<br>
-<code>slice name</code> is the name you chose for your test slice in Part 1
+<code>agg-nickname</code> is the aggregate you chose in Part 1<br>
+<code>slicename</code> is the name you chose for your test slice in Part 1
 <pre>
-omni deletesliver -a AGG_NICKNAME <slicename>
+omni deletesliver -a agg-nickname slicename
 </pre>
 
 <li>Restore your ssh configuration file
