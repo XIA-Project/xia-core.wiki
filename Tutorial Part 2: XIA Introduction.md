@@ -1,4 +1,4 @@
-## [[XIA Geni Tutorial Oct 21, 2014]]
+## [[XIA GENI Tutorial Oct 21, 2014]]
 
 ## Start and Test the Network
 Once all of the network nodes are in the ready state we can boot the xia network.
