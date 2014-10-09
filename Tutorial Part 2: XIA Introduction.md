@@ -4,10 +4,9 @@
 Once all of the network nodes are in the ready state we can boot the xia network.
 
 <ol>
-<li>Log into Router1<br>
-The <code>.ssh/config</code> file is case sensitive so lower case host names won't work here.
+<li>Log into router1<br>
 <pre>
-ssh -A Router1
+ssh -A router1
 </pre>
 
 <li>Boot the network<br>
