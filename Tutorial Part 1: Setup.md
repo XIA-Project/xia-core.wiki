@@ -32,7 +32,7 @@ readyToLogin slicename --useSliceAggregates
 </pre>
 
 Once all the nodes are up and running the output from readyToLogin should resemble the following:
-
+[[GENI-Ready.png |thumb|right|alt text| readyToLogin output]]
 </ol>
 
 Next [[Tutorial Part 2: XIA Introduction]]
