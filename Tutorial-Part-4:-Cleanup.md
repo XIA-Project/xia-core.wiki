@@ -1,4 +1,4 @@
-## [[XIA Geni Tutorial Oct 21, 2014]]
+## [[XIA GENI Tutorial Oct 21, 2014]]
 
 ## Cleanup Resources
 Please release your resources once you have completed your experiment to make them available to other GENI experimenters.
