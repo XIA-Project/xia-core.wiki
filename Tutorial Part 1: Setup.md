@@ -2,7 +2,7 @@
 
 ## Requirements
 Please ensure the rolling are installed and configured correctly before the tutorial session.
-* [Omni Tool](http://trac.gpolab.bbn.com/gcf/wiki/Omni)
+* [Omni Tool](http://trac.gpolab.bbn.com/gcf/wiki/Omni) version 2.6 or later
 * Make sure your ssl keys are correctly installed. The tutorial uses ssh port forwarding to log into and control the XIA nodes. See the [GENI  forwarding page](http://groups.geni.net/geni/wiki/HowTo/ForwardSSHAgent) for information on how this works.
 * Windows users may wish to install [cygwin](http://cygwin.com) or the [Git Bash Shell](http://groups.geni.net/geni/wiki/HowTo/LoginToNodes#GitBashShell) so that they have a command prompt available. Alternately [Putty](http://www.putty.org) or similar graphical ssh client may be used.
 
