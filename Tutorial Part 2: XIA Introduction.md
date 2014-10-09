@@ -34,7 +34,7 @@ The routing table output shows the routes for each of the 5 default principal ty
 
 <li>run some applications <strong>TODO</strong> what do we want to show?
 
-<li>Discuss DAGs and visualize them in the [DAGtool](http://www.cs.cmu.edu/~dnaylor/dagtool/)?
+<li>Discuss DAGs and visualize them in the <a href="http://www.cs.cmu.edu/~dnaylor/dagtool">DAGtool</a>?
 
 </ol>
 
