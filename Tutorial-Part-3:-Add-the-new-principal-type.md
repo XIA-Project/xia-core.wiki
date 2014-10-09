@@ -1,4 +1,4 @@
-## [[XIA Geni Tutorial Oct 21, 2014]]
+## [[XIA GENI Tutorial Oct 21, 2014]]
 
 TBD
 
