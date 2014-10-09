@@ -1,14 +1,19 @@
 ## Tutorial Description
 
-In this tutorial, you will configure and run an XIA network and add a new XIA principal type that provides limited load-balancing support. Using:
+In this tutorial, you will configure and run an XIA network and add a new XIA principal type that provides limited load-balancing support.
 
+**TODO** Write some descriptive text about the tutorial and possible include an image or two.
+
+The XIA source code and rspec used for this tutorial can be found at the following locations:
 * [XIA Tutorial source branch](https://github.com/XIA-Project/xia-core/tree/tutorial)
 * [XIA tutorial.rspec file](https://raw.githubusercontent.com/XIA-Project/xia-core/tutorial/tools/geni/tutorial.rspec)
-* [InstaGENI racks](http://groups.geni.net/geni/wiki/GENIRacksHome#InstaGENIRacks)
+
+Other XIA resources
+* [XIA Home Page](http://cs.cmu.edu/~xia)
+
 
 **Note:** The command line steps on the following pages are not simple cut and paste commands. Required changes will be listed in the text. 
 
-**TBD:** Add better description of the tutorial and an graphic of the test network
 
 ## Tutorial Instructions
 * [[Tutorial Part 1: Setup]]
