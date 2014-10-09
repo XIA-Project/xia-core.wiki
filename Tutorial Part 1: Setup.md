@@ -30,7 +30,41 @@ Creating the XIA network will take approximately 15 minutes.
 <pre>
 readyToLogin slicename --useSliceAggregates
 </pre>
-<strong>TODO</strong> should we include a screenshot of what omni looks like when everything is up and running?
+
+Once all the nodes are up and running the output from readyToLogin should resemble the following:
+<pre>
+...
+
+Router0's geni_status is: ready (am_status:ready)
+User barrettd logs in to Router0 using:
+	ssh -p 33851  -i /Users/dbarrett/.ssh/geni_key_portal barrettd@pc4.utahddc.geniracks.net
+	ssh -p 33851  -i /Users/dbarrett/.ssh/id_rsa barrettd@pc4.utahddc.geniracks.net
+	ssh -p 33851  -i /Users/dbarrett/.ssh/geni_cert_portal_key barrettd@pc4.utahddc.geniracks.net
+
+Router1's geni_status is: ready (am_status:ready)
+User barrettd logs in to Router1 using:
+	ssh -p 33852  -i /Users/dbarrett/.ssh/geni_key_portal barrettd@pc4.utahddc.geniracks.net
+	ssh -p 33852  -i /Users/dbarrett/.ssh/id_rsa barrettd@pc4.utahddc.geniracks.net
+	ssh -p 33852  -i /Users/dbarrett/.ssh/geni_cert_portal_key barrettd@pc4.utahddc.geniracks.net
+
+Server0's geni_status is: ready (am_status:ready)
+User barrettd logs in to Server0 using:
+	ssh -p 33853  -i /Users/dbarrett/.ssh/geni_key_portal barrettd@pc4.utahddc.geniracks.net
+	ssh -p 33853  -i /Users/dbarrett/.ssh/id_rsa barrettd@pc4.utahddc.geniracks.net
+	ssh -p 33853  -i /Users/dbarrett/.ssh/geni_cert_portal_key barrettd@pc4.utahddc.geniracks.net
+
+Server1's geni_status is: ready (am_status:ready)
+User barrettd logs in to Server1 using:
+	ssh -p 33854  -i /Users/dbarrett/.ssh/geni_key_portal barrettd@pc4.utahddc.geniracks.net
+	ssh -p 33854  -i /Users/dbarrett/.ssh/id_rsa barrettd@pc4.utahddc.geniracks.net
+	ssh -p 33854  -i /Users/dbarrett/.ssh/geni_cert_portal_key barrettd@pc4.utahddc.geniracks.net
+
+Host0's geni_status is: ready (am_status:ready)
+User barrettd logs in to Host0 using:
+	ssh -p 33850  -i /Users/dbarrett/.ssh/geni_key_portal barrettd@pc4.utahddc.geniracks.net
+	ssh -p 33850  -i /Users/dbarrett/.ssh/id_rsa barrettd@pc4.utahddc.geniracks.net
+	ssh -p 33850  -i /Users/dbarrett/.ssh/geni_cert_portal_key barrettd@pc4.utahddc.geniracks.net
+</pre>
 </ol>
 
 Next [[Tutorial Part 2: XIA Introduction]]
