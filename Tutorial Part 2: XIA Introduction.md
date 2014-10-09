@@ -17,7 +17,7 @@ Valid <code>xiacontrol</code> arguments are:
 <li><code>start</code>
 <li><code>restart</code>
 <li><code>stop</code>
-<li><code>restart</code>
+<li><code>check</code>
 </ul>
 <pre>
 cd /xia-core
