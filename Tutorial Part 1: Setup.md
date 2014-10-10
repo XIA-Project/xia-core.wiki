@@ -34,18 +34,6 @@ readyToLogin slicename --useSliceAggregates --no-keys
 
 Once all the nodes are up and running the output from readyToLogin should resemble the following:
 [[GENI-Ready.png |thumb|right|alt text| readyToLogin output]]
-<li>Switch to the tutorial specific <code>.ssh/config</code> file.
- <ul>
-  <li>Save your present config file
-<pre>
-mv ~/.ssh/config ~/.ssh/config.keep
-</pre>
-  <li>Create a tutorial specific config file and copy it to the .ssh directory.
-<pre>
-readyToLogin <slicename> --useSliceAggregates -o
-mv ./sshconfig.txt ~/.ssh/config
-</pre>
-</ul>
 </ol>
 
 Next [[Tutorial Part 2: XIA Introduction]]
