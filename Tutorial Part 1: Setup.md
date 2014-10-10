@@ -16,10 +16,10 @@ omni createslice slicename
 </pre>
 
 <li>Create a sliver<br>
-Where <code>agg-nickname</code> is one of the following aggregates that has the xia disk image pre-loaded.
+Where <code>agg-nickname</code> is one of the following aggregates that has the xia disk image pre-loaded. Building the network will take ~15 minutes. Using a different aggregate will require copying the ixia disk image over and will take longer to complete.
  <ul>
  <li>utahddc-ig
- <li>nyc...
+ <li>nyu-ig
  <li><strong>TODO</strong> add more aggregates!
  </ul>
 <pre>
