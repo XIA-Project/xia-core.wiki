@@ -15,7 +15,7 @@ Other XIA resources
 * See the XIA [README](https://github.com/XIA-Project/xia-core/blob/master/README.md) for more information
 
 ## Tutorial Instructions
-* [[Tutorial Part 1: Setup]]
-* [[Tutorial Part 2: XIA introduction]]
-* [[Tutorial Part 3: Add the new principal type]]
-* [[Tutorial Part 4: Cleanup]]
+* [[Tutorial Part 1: Setup your topology]]
+* [[Tutorial Part 2A: XIA introduction]]
+* [[Tutorial Part 2B: Add the new principal type]]
+* [[Tutorial Part 3: Finish/Cleanup]]
