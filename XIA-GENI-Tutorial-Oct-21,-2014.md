@@ -18,4 +18,4 @@ Other XIA resources
 * [[Tutorial Part 1: Setup your topology]]
 * [[Tutorial Part 2A: XIA introduction]]
 * [[Tutorial Part 2B: Add the new principal type]]
-* [[Tutorial Part 3: Finish/Cleanup]]
+* [[Tutorial Part 3: Cleanup]]
