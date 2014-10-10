@@ -8,14 +8,14 @@ Normally XIA hosts and ADs are assigned random cryptographically assigned identi
 
 The XIA source code and rspec used for this tutorial can be found at the following locations:
 * [XIA Tutorial source branch](https://github.com/XIA-Project/xia-core/tree/tutorial)
-* [XIA tutorial.rspec file](https://raw.githubusercontent.com/XIA-Project/xia-core/tutorial/tools/geni/tutorial.rspec)
+* [XIA tutorial.rspec file](https://github.com/XIA-Project/GENI/blob/master/xiatutorial.rspec)
 
 Other XIA resources
 * [XIA Home Page](http://cs.cmu.edu/~xia)
 * See the XIA [README](https://github.com/XIA-Project/xia-core/blob/master/README.md) for more information
 
 ## Tutorial Instructions
-* [[Tutorial Part 1: Setup]]
-* [[Tutorial Part 2: XIA introduction]]
-* [[Tutorial Part 3: Add the new principal type]]
-* [[Tutorial Part 4: Cleanup]]
+* [[Tutorial Part 1: Setup your topology]]
+* [[Tutorial Part 2A: XIA introduction]]
+* [[Tutorial Part 2B: Add the new principal type]]
+* [[Tutorial Part 3: Cleanup]]

@@ -4,10 +4,21 @@
 Once all of the network nodes are in the ready state we can boot the xia network.
 
 <ol>
-<li>Log into Router1<br>
-The <code>.ssh/config</code> file is case sensitive so lower case host names won't work here.
+<li>Switch to the tutorial specific <code>.ssh/config</code> file.
+ <ul>
+  <li>Save your present config file
 <pre>
-ssh -A Router1
+mv ~/.ssh/config ~/.ssh/config.keep
+</pre>
+  <li>Create a tutorial specific config file and copy it to the .ssh directory.
+<pre>
+readyToLogin <slicename> --useSliceAggregates -o
+mv ./sshconfig.txt ~/.ssh/config
+</pre>
+</ul>
+<li>Log into router1<br>
+<pre>
+ssh -A router1
 </pre>
 
 <li>Boot the network<br>
@@ -21,7 +32,7 @@ Valid <code>xiacontrol</code> arguments are:
 </ul>
 <pre>
 cd /xia-core
-bin/xiacontrol start
+bin/xiacontrol restart
 </pre>
 
 <li>Examine the routing table
@@ -38,4 +49,4 @@ The routing table output shows the routes for each of the 5 default principal ty
 
 </ol>
 
-[[Tutorial Part 3: Add the new principal type]]
+[[Tutorial Part 2B: Add the new principal type]]
