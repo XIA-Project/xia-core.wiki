@@ -8,7 +8,7 @@ Normally XIA hosts and ADs are assigned random cryptographically assigned identi
 
 The XIA source code and rspec used for this tutorial can be found at the following locations:
 * [XIA Tutorial source branch](https://github.com/XIA-Project/xia-core/tree/tutorial)
-* [XIA tutorial.rspec file](https://raw.githubusercontent.com/XIA-Project/xia-core/tutorial/tools/geni/tutorial.rspec)
+* [XIA tutorial.rspec file](https://github.com/XIA-Project/GENI/blob/master/xiatutorial.rspec)
 
 Other XIA resources
 * [XIA Home Page](http://cs.cmu.edu/~xia)
