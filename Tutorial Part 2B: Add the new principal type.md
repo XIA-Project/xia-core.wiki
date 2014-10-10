@@ -2,4 +2,4 @@
 
 TBD
 
-[[Tutorial Part 3: Finish/Cleanup]]
+[[Tutorial Part 3: Cleanup]]
