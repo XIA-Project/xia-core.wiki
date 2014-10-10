@@ -24,7 +24,7 @@ Where <code>agg-nickname</code> is one of the following aggregates that has the 
  <li> <strong>TODO</strong> host the rspec somewhere outside the source tree.
  </ul>
 <pre>
-omni createsliver -a agg-nickname slicename https://raw.githubusercontent.com/XIA-Project/xia-core/tutorial/tools/geni/tutorial.rspec
+omni createsliver -a agg-nickname slicename https://github.com/XIA-Project/GENI/raw/master/xiatutorial.rspec
 <pre>
 <li>Check the status of your sliver<br>
 Creating the XIA network will take approximately 15 minutes.
