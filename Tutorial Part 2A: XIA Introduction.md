@@ -60,11 +60,11 @@ cd /xia-core/applications/examples
 Transfer a file.<br>
 <strong>NOTE:</strong> The first time the file is transferred, it will be cached at intervening routers and on the destination host in case it will be requested again.
 <pre>
-get sample.txt
+get sample.txt sample.txt.1
 </pre>
 <li>Transfer the file again and note how caching speeds up the process.
 <pre>
-get sample.txt
+get sample.txt sample.txt.2
 </pre>
 </ul>
 
