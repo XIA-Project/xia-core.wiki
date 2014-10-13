@@ -43,7 +43,30 @@ The output should look like the following:
 [[tutorial-routes.png |thumb|right|alt text| Routing table]]
 The routing table output shows the routes for each of the 5 default principal types supported by XIA. In Part 4 of the tutorial we will add a new principal type and corresponding route table.
 
-<li>run some applications <strong>TODO</strong> what do we want to show?
+<li>Transfer files using the XIA CID principal type and use fallbacks in the DAG.
+<ul>
+<li>Log into <code>server0</code> and start the <code>xftp_basic_server</code>.
+<pre>
+ssh server0
+cd /xia-core/applications/example
+./xftp_basic_server
+</pre>
+<li>Log into <code>host0</code> and start the <code>ftp_basic_client</code>.
+<pre>
+ssh host0
+cd /xia-core/applications/examples
+./xftp_basic_client
+</pre>
+Transfer a file.<br>
+<strong>NOTE:</strong> The first time the file is transferred, it will be cached at intervening routers and on the destination host in case it will be requested again.
+<pre>
+get sample.txt
+</pre>
+<li>Transfer the file again and note how caching speeds up the process.
+<pre>
+get sample.txt
+</pre>
+</ul>
 
 <li>Discuss DAGs and visualize them in the <a href="http://www.cs.cmu.edu/~dnaylor/dagtool">DAGtool</a>?
 
