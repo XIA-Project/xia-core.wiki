@@ -114,9 +114,38 @@ rt_SID :: XIANEWXIDRouteTable($local_addr, $num_ports);
 </pre>
 Save it.
 </ul>
-<li>Compile and restart the network (just router1 or all of them??)
-<li>Use this new engine: add route
-<li>Test the load balancing SID
+<li>Compile and restart the network<br>
+On router1
+<pre>
+cd /xia-core
+make
+bin/xiacontrol restart
+</pre>
+<li>Use this new engine: add route<br>
+Now the new SID is deployed. We need to add routes telling router1 there are two service replicas.<br>
+We know server0 connects to port <code>1</code> of router1 and server1 connects to port <code>2</code>. Then our hybrid port number should be 
+<pre>
+int port = 00000000 00000001  00000010  00000001 = 66049
+           unused   two ports portB = 2 portA = 1
+</pre>
+Hence we could add a new route of the SID we use with a port number <code>66049</code>
+<pre>
+/xia-core/bin/xroute -a router1,SID,SID:0f00000000000000000000000000000123456789,66049
+</pre>
+Then we can see the route is added into router1
+<pre>
+/xia-core/bin/xroute
+</pre>
+<li>Test the load balancing SID<br>
+Now we login to host0.
+<pre>
+ssh -A host0
+</pre>
+Then we run the lb_client multiple times
+<pre>
+/xia-core/tutorial/lb_client
+</pre>
+You should see that about 50% of the requests are served by server0, the other 50% are served by server1.
 </ol>
 
 [[Tutorial Part 3: Cleanup]]
