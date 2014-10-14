@@ -41,8 +41,11 @@ To this end, service ID is nothing but an identifier of the service. It works th
 <li>Add a new forwarding engine: the binary load balancer
 <ul>
 We already prepared skeleton codes of a new forwarding engine at <code>/xia-core/click/elements/xia/xianewxidroutetable.cc</code>. This source file is identical to the table based forwarding engine we've been using in XIA.
-<li>Update the engine<br>
-<ul>
+<li> Login to router1
+<pre>
+ssh -A router1
+</pre>
+All the updates should be done in router1.
 <li>The goal of the new engine for SID is to balance the load between two service replicas. 
 <li>As the forwarding table stores SID to port mapping. We randomly pick one port out of two when the engine looks up a SID from the table. 
 <li>So, we open the file <code>xianewxidroutetable.cc</code> for editing. Go to line 582 in that source file
@@ -63,14 +66,54 @@ return port;
 </pre>
 <li>We leverage the bits in variable <code>port</code>. We use its lowest 8 bits to store the port number of the service replica on server0 and the next lowest 8 bit for port number of server1.
 <pre>
-int port : 00000000      00000000      00000000     00000000
-           unused 8 bits unused 8 bits portA 8 bits portB 8 bits
+int port : 00000000      00000000          00000000     00000000
+           unused 8 bits indicator 8 bits  portB 8 bits portA 8 bits
+                         if portB is set
 </pre>
 <li>We assume the hybrid port variable is set by some routing protocol and here we just try to interpret it.
-</ul>
-
+<li>The basic logic goes like this
+<pre>
+IF port &gt;= (1&lt;&lt;16) THEN both portA and portB are used, randomly choose one from them
+ELSE only portA is used, just select it
+</pre>
+<li>The C code of such logic is
+<pre>
+if(port &lt; (1&lt;&lt;16) && xrd->port != DESTINED_FOR_LOCALHOST && xrd->port != FALLBACK && xrd->nexthop != NULL) {
+    p->set_nexthop_neighbor_xid_anno(*(xrd->nexthop));
+}
+else if (port >= (1&lt;&lt;16)){
+    click_chatter("Load balancing");
+    int random = rand();
+    port = port & 0xFFFF; //clean high 16 bits
+    if (random%2 == 0){   //random selection
+        port = port & 0xFF; //use lowest 8 bits
+    }
+    else{
+        port = port >> 8; //use lowest 9-16 bits
+    }
+    p->set_nexthop_neighbor_xid_anno(_bcast_xid); // next hop could be any host
+    click_chatter("go to port %d", port);
+}
+</pre>
+That is all for the forwarding engine of the new load balancing SID. Save that file.
 </ul>
 <li>Use this new engine for SID
+<ul>Which XID uses which forwarding engine is defined in <code>/xia-core/etc/click/xia_router_lib.click</code>
+<li>Open <code>xia_router_lib.click</code> to upgrade to the new engine. Starting at line 50:
+<pre>
+//GENI TUTORIAL: EDIT BEGIN
+rt_AD, rt_HID, rt_SID, rt_CID, rt_IP :: XIAXIDRouteTable($local_addr, $num_ports);
+//GENI TUTORIAL: EDIT END
+</pre>
+<li>Tell XIA to use <code>XIANEWXIDRouteTable</code> for SID. Change the code to 
+<pre>
+//GENI TUTORIAL: EDIT BEGIN
+rt_AD, rt_HID, rt_CID, rt_IP :: XIAXIDRouteTable($local_addr, $num_ports);
+rt_SID :: XIANEWXIDRouteTable($local_addr, $num_ports);
+//GENI TUTORIAL: EDIT END
+</pre>
+Save it.
+</ul>
 <li>Compile and restart the network (just router1 or all of them??)
 <li>Use this new engine: add route
 <li>Test the load balancing SID
