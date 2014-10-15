@@ -16,12 +16,7 @@ omni createslice slicename
 </pre>
 
 <li>Create a sliver<br>
-Where <code>agg-nickname</code> is one of the following aggregates that has the xia disk image pre-loaded. Building the network will take ~15 minutes. Using a different aggregate will require copying the ixia disk image over and will take longer to complete.
- <ul>
- <li>utahddc-ig
- <li>nyu-ig
- <li><strong>TODO</strong> add more aggregates!
- </ul>
+<code>agg-nickname</code> is the name of the rack you were provided with for use in the tutorials. Building the network will take ~15 minutes. 
 <pre>
 omni createsliver -a agg-nickname slicename https://raw.githubusercontent.com/XIA-Project/GENI/master/xiatutorial.rspec
 <pre>
