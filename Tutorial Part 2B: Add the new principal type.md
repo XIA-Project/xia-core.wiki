@@ -35,7 +35,18 @@ then executing
 <pre>
 /xia-net/tutorial/lb_client
 </pre>
-will show you the server's response of datetime with its host name.
+The server side will print the DAG (address) of the client:
+<pre>
+request from:
+DAG 0 - 
+AD:1000000000000000000000000000000000000000 1 - 
+HID:0000000000000000000000000000000000000000 2 - 
+SID:30000ff0000000000000000000000000c8c1f026
+</pre>
+The client side will print the response of date and time
+<pre>
+server0: Wed Oct 15 20:27:12 2014 GMT
+</pre>
 <li>Bring up another replica of that service on server1
 <pre>
 ssh -A server1
@@ -43,9 +54,12 @@ ssh -A server1
 <pre>
 nohup /xia-net/tutorial/lb_server &
 </pre>
-Now you can see from host0 the service replica on server1 responds all the request because it overwrite the service ID record on the name server. 
+Now you can see from host0 the service replica on server1 responds all the request because it overwrite the service ID record on the name server. <br>
+
+The name, lb.tutorial.xia, recorded on the name server is
+[[SID_DAG_conventional.png |thumb|right|alt text| SID DAG]]
 </ul>
-To this end, service ID is nothing but an identifier of the service. It works the same as a port number in TCP/IP network. Next, we will add more principle into SID.
+To this end, only on server is accessible if we use the fixed address. 
 <li>Add a new forwarding engine: the binary load balancer
 <ul>
 We already prepared skeleton codes of a new forwarding engine at <code>/xia-core/click/elements/xia/xianewxidroutetable.cc</code>. This source file is identical to the table based forwarding engine we've been using in XIA.
