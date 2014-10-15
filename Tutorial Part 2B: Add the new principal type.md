@@ -203,7 +203,7 @@ We know server0 connects to port <code>1</code> of router1 and server1 connects 
 int port = 00000000 00000001  00000010  00000001 = 66049
            unused   two ports portB = 2 portA = 1
 </pre>
-Hence we could add a new route of the SID we use with a port number <code>66049</code>
+Hence we could add a new route of the LID we use with a port number <code>66049</code>. We just choose the value for that LID the same as the SID the servers use. They could be different though.
 <pre>
 /xia-core/bin/xroute -a router1,LID,LID:0f00000000000000000000000000000123456789,66049
 </pre>
