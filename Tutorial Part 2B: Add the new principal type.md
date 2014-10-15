@@ -79,13 +79,19 @@ int port : ?0000000           00000000 00000000 00000000
 </pre>
 <li>We could use the rest bits to store a second port number. We use the lowest 8 bits to store the port number of the service replica on server0 and the next lowest 8 bit for port number of server1.
 <pre>
-int port : ?0000000  00000000        00000000     00000000
-           unchanged indicator 8bits portB 8bits  portA 8bits
-                     if portB used
+int port : ?0000000  00000000   00000000     00000000
+           unchanged indicator  portB 8bits  portA 8bits
+                     portB used
 </pre>
-We randomly pick one port out of two when the engine looks up a SID from the table. 
+<li>We randomly pick one port out of two when the engine looks up a LID from the table. <br>
+for example, if we want to load balance between port 1 and port 2, the port number should be:
+<pre>
+int port = 00000000 00000001  00000010  00000001 = 66049
+                    two ports portB = 2 portA = 1
+</pre>
 </ul>
-<li>So, we open the file <code>/xia-core/click/elements/xia/xianewxidroutetable.cc</code>. for editing. Go to line 582 in that source file
+Next we implement this idea.
+<li>We open the file <code>/xia-core/click/elements/xia/xianewxidroutetable.cc</code> for editing. Go to line 582 in that source file
 <pre>
 /* GENI TUTORIAL: EDIT BEGIN
 * route entry found
@@ -100,12 +106,6 @@ if(xrd->port != DESTINED_FOR_LOCALHOST && xrd->port != FALLBACK && xrd->nexthop 
 return port;
 /* GENI TUTORIAL: EDIT END
 */
-</pre>
-<li>We leverage the bits in variable <code>port</code>. We use its lowest 8 bits to store the port number of the service replica on server0 and the next lowest 8 bit for port number of server1.
-<pre>
-int port : 00000000      00000000          00000000     00000000
-           unused 8 bits indicator 8 bits  portB 8 bits portA 8 bits
-                         if portB is set
 </pre>
 <li>We assume the hybrid port variable is set by some routing protocol and here we just try to interpret it.
 <li>The basic logic goes like this
