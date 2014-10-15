@@ -14,7 +14,7 @@ We will go through the following steps
 * Add a new forwarding semantic on the forwarding engine. It randomly selects next hop out of two candidates
 * Add the new principal type: LID. Associate it with the new load balancing forwarding engine.
 * Manually add a route of that type on router1 as we have no routing protocol for it yet.
-* Run the client on host0 to see the load balancing behavior.
+* Run the client on host0. Contact the service via LID to see the load balancing behavior.
 
 <ol>
 <li>Bring up two replicas of a simple UDP based service.
@@ -26,10 +26,6 @@ ssh -A server0
 <li>Start the simple GetTimeOfDay service
 <pre>
 nohup /xia-net/tutorial/lb_server &
-</pre>
-Now we can find service ID  <code>SID:0f00000000000000000000000000000123456789</code> is binded to <code>self</code> by executing
-<pre>
-/xia-net/bin/xroute
 </pre>
 <li>Login to host0 to see it working
 <pre>
