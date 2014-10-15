@@ -7,6 +7,10 @@ Please ensure the following are installed and configured correctly before the tu
 * Windows users may wish to install [cygwin](http://cygwin.com) or the [Git Bash Shell](http://groups.geni.net/geni/wiki/HowTo/LoginToNodes#GitBashShell) so that they have a command prompt available. Alternately [Putty](http://www.putty.org) or similar graphical ssh client may be used.
 
 ## Setup Steps
+
+Here we will be building a simple 5 node topology from an rspec file that we provide. The topology is as follows:
+<b>TODO: Image of topo</b>
+
 **Note:** The command line steps on the following pages are not simple cut and paste commands. Required changes will be listed in the text. 
 <ol>
 <li>Create a slice<br>
@@ -16,12 +20,7 @@ omni createslice slicename
 </pre>
 
 <li>Create a sliver<br>
-Where <code>agg-nickname</code> is one of the following aggregates that has the xia disk image pre-loaded. Building the network will take ~15 minutes. Using a different aggregate will require copying the ixia disk image over and will take longer to complete.
- <ul>
- <li>utahddc-ig
- <li>nyu-ig
- <li><strong>TODO</strong> add more aggregates!
- </ul>
+<code>agg-nickname</code> is the name of the rack you were provided with for use in the tutorials. Building the network will take ~15 minutes. 
 <pre>
 omni createsliver -a agg-nickname slicename https://raw.githubusercontent.com/XIA-Project/GENI/master/xiatutorial.rspec
 <pre>
@@ -35,4 +34,4 @@ Once all the nodes are up and running the output from readyToLogin should resemb
 [[GENI-Ready.png |thumb|right|alt text| readyToLogin output]]
 </ol>
 
-Next [[Tutorial Part 2A: XIA Introduction]]
+Next [[Tutorial Part 2A: Running XIA over GENI]]

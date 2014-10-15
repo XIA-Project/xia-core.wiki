@@ -35,7 +35,18 @@ then executing
 <pre>
 /xia-net/tutorial/lb_client
 </pre>
-will show you the server's response of datetime with its host name.
+The server side will print the DAG (address) of the client:
+<pre>
+request from:
+DAG 0 - 
+AD:1000000000000000000000000000000000000000 1 - 
+HID:0000000000000000000000000000000000000000 2 - 
+SID:30000ff0000000000000000000000000c8c1f026
+</pre>
+The client side will print the response of date and time
+<pre>
+server0: Wed Oct 15 20:27:12 2014 GMT
+</pre>
 <li>Bring up another replica of that service on server1
 <pre>
 ssh -A server1
@@ -43,20 +54,44 @@ ssh -A server1
 <pre>
 nohup /xia-net/tutorial/lb_server &
 </pre>
-Now you can see from host0 the service replica on server1 responds all the request because it overwrite the service ID record on the name server. 
+Now you can see from host0 the service replica on server1 responds all the request because it overwrite the service ID record on the name server. <br>
+
+The name, <code>lb.tutorial.xia</code>, recorded on the name server is
+[[SID_DAG_conventional.png |thumb|right|alt text| SID DAG]]
 </ul>
-To this end, service ID is nothing but an identifier of the service. It works the same as a port number in TCP/IP network. Next, we will add more principle into SID.
+To this end, only on server is accessible if we use the fixed address with conventional principle types. Next, we will add the load balancing principle type to distributed load to both servers.
+
 <li>Add a new forwarding engine: the binary load balancer
 <ul>
-We already prepared skeleton codes of a new forwarding engine at <code>/xia-core/click/elements/xia/xianewxidroutetable.cc</code>. This source file is identical to the table based forwarding engine we've been using in XIA.
+We already prepared skeleton codes of a new forwarding engine for you. This source file is identical to the table based forwarding engine we've been using in XIA.
 <li> Login to router1
 <pre>
 ssh -A router1
 </pre>
-All the updates should be done in router1.
-<li>The goal of the new engine for SID is to balance the load between two service replicas. 
-<li>As the forwarding table stores SID to port mapping. We randomly pick one port out of two when the engine looks up a SID from the table. 
-<li>So, we open the file <code>xianewxidroutetable.cc</code> for editing. Go to line 582 in that source file
+All the updates should be done in router1.<br>
+<li>Design
+<ul>
+<li>The goal of the new engine is to balance the load between two service replicas. 
+<li>The forwarding engine looks up the next hop port number for a XID. The port number is stored in a integer but only the several lowest bits are use because there are number of physical ports are usually less than 100.
+<pre>
+int port : ?0000000           00000000 00000000 00000000
+           ?=0 Physical ports zero     zeros    port number(0-255)
+</pre>
+<li>We could use the rest bits to store a second port number. We use the lowest 8 bits to store the port number of the service replica on server0 and the next lowest 8 bit for port number of server1.
+<pre>
+int port : ?0000000  00000000   00000000     00000000
+           unchanged indicator  portB 8bits  portA 8bits
+                     portB used
+</pre>
+<li>We randomly pick one port out of two when the engine looks up a LID from the table. <br>
+for example, if we want to load balance between port 1 and port 2, the port number should be:
+<pre>
+int port = 00000000 00000001  00000010  00000001 = 66049
+                    two ports portB = 2 portA = 1
+</pre>
+</ul>
+Next we implement this idea.
+<li>We open the file <code>/xia-core/click/elements/xia/xianewxidroutetable.cc</code> for editing. Go to line 582 in that source file
 <pre>
 /* GENI TUTORIAL: EDIT BEGIN
 * route entry found
@@ -72,17 +107,11 @@ return port;
 /* GENI TUTORIAL: EDIT END
 */
 </pre>
-<li>We leverage the bits in variable <code>port</code>. We use its lowest 8 bits to store the port number of the service replica on server0 and the next lowest 8 bit for port number of server1.
-<pre>
-int port : 00000000      00000000          00000000     00000000
-           unused 8 bits indicator 8 bits  portB 8 bits portA 8 bits
-                         if portB is set
-</pre>
 <li>We assume the hybrid port variable is set by some routing protocol and here we just try to interpret it.
 <li>The basic logic goes like this
 <pre>
-IF port &gt;= (1&lt;&lt;16) THEN both portA and portB are used, randomly choose one from them
-ELSE only portA is used, just select it
+IF port &lt; (1&lt;&lt;16) THEN only portA is used, just select it
+ELSE both portA and portB are used, randomly choose one from them
 </pre>
 <li>The C code of such logic is
 <pre>
@@ -102,35 +131,73 @@ else if (port >= (1&lt;&lt;16)){
     p->set_nexthop_neighbor_xid_anno(_bcast_xid); // next hop could be any host
     click_chatter("go to port %d", port);
 }
+return port;
 </pre>
-That is all for the forwarding engine of the new load balancing SID. Save that file.
+That is all for the forwarding engine of the new load balancing LID. Save that file.
 </ul>
-<li>Use this new engine for SID
-<ul>Which XID uses which forwarding engine is defined in <code>/xia-core/etc/click/xia_router_lib.click</code>
-<li>Open <code>xia_router_lib.click</code> to upgrade to the new engine. Starting at line 50:
+<li>Adding the new principle type LID.
+<ul>Which XID uses which forwarding engine is defined in <code>/xia-core/etc/click/xia_router_lib.click</code>. <br>
+<li>Open <code>/xia-core/etc/click/xia_router_lib.click</code> to upgrade to the new engine. 
+<ul>
+<li>At line 44:
 <pre>
-//GENI TUTORIAL: EDIT BEGIN
+c :: XIAXIDTypeClassifier(next AD, next HID, next SID, next CID, next IP, -);
+</pre>
+Change it to 
+<pre>
+c :: XIAXIDTypeClassifier(next AD, next HID, next SID, next CID, next IP, next LID, -);
+</pre>
+<li>At line 70 and 71:
+<pre>
 rt_AD, rt_HID, rt_SID, rt_CID, rt_IP :: XIAXIDRouteTable($local_addr, $num_ports);
-//GENI TUTORIAL: EDIT END
+c => rt_AD, rt_HID, rt_SID, rt_CID, rt_IP, [2]output;
 </pre>
-<li>Tell XIA to use <code>XIANEWXIDRouteTable</code> for SID. Change the code to 
+Tell XIA to use <code>XIANEWXIDRouteTable</code> for LID. Change the code to 
 <pre>
-//GENI TUTORIAL: EDIT BEGIN
-rt_AD, rt_HID, rt_CID, rt_IP :: XIAXIDRouteTable($local_addr, $num_ports);
-rt_SID :: XIANEWXIDRouteTable($local_addr, $num_ports);
-//GENI TUTORIAL: EDIT END
+rt_AD, rt_HID, rt_SID, rt_CID, rt_IP :: XIAXIDRouteTable($local_addr, $num_ports);
+rt_LID :: XIANEWXIDRouteTable($local_addr, $num_ports);
+c => rt_AD, rt_HID, rt_SID, rt_CID, rt_IP, rt_LID, [2]output;
 </pre>
-Save it.
+<li>At line 80 or 81
+<pre>
+rt_AD[0], rt_HID[0], rt_SID[0], rt_CID[0], rt_IP[0] -> GPRP;         
+rt_AD[1], rt_HID[1],            rt_CID[1], rt_IP[1] -> XIANextHop -> check_dest;
+                     rt_SID[1]                      -> XIANextHop -> XIAPaint($DESTINED_FOR_LOCALHOST) -> [1]output;
+rt_AD[2], rt_HID[2], rt_SID[2], rt_CID[2], rt_IP[2] -> consider_next_path;
+rt_AD[3], rt_HID[3],            rt_CID[3], rt_IP[3] -> Discard;
+                     rt_SID[3]                      -> [3]output;
+rt_AD[4], rt_HID[4], rt_SID[4], rt_CID[4], rt_IP[4] -> x; // xcmp redirect message
+</pre>
+Added rt_LID[0,1,2,3,4] to the first, second, fourth, fifth, and seventh line. Change it to
+<pre>
+rt_AD[0], rt_HID[0], rt_SID[0], rt_CID[0], rt_IP[0], rt_LID[0] -> GPRP;         
+rt_AD[1], rt_HID[1], rt_LID[1], rt_CID[1], rt_IP[1] -> XIANextHop -> check_dest;
+                     rt_SID[1]                      -> XIANextHop -> XIAPaint($DESTINED_FOR_LOCALHOST) -> [1]output;
+rt_AD[2], rt_HID[2], rt_SID[2], rt_CID[2], rt_IP[2], rt_LID[2] -> consider_next_path;
+rt_AD[3], rt_HID[3], rt_LID[3], rt_CID[3], rt_IP[3] -> Discard;
+                     rt_SID[3]                      -> [3]output;
+rt_AD[4], rt_HID[4], rt_SID[4], rt_CID[4], rt_IP[4], rt_LID[4] -> x; // xcmp redirect message
+</pre>
+<li> At line 278, add a line of code
+<pre>
+Script(write n/proc/rt_LID.add - $FALLBACK); 
+</pre>
+</ul>
+Save this file.
+<li> Finally, give the new type a unique type number by
+<pre>
+echo "0x50 LID" > /xia-core/etc/xids
+</pre>
 </ul>
 <li>Compile and restart the network<br>
 On router1
 <pre>
 cd /xia-core
 make
-bin/xiacontrol restart
+tutorial/xnode restart
 </pre>
 <li>Use this new engine: add route<br>
-Now the new SID is deployed. We need to add routes telling router1 there are two service replicas.<br>
+Now the new LID is deployed. We need to add routes telling router1 there are two service replicas.<br>
 We know server0 connects to port <code>1</code> of router1 and server1 connects to port <code>2</code>. Then our hybrid port number should be 
 <pre>
 int port = 00000000 00000001  00000010  00000001 = 66049
@@ -138,18 +205,39 @@ int port = 00000000 00000001  00000010  00000001 = 66049
 </pre>
 Hence we could add a new route of the SID we use with a port number <code>66049</code>
 <pre>
-/xia-core/bin/xroute -a router1,SID,SID:0f00000000000000000000000000000123456789,66049
+/xia-core/bin/xroute -a router1,LID,LID:0f00000000000000000000000000000123456789,66049
 </pre>
-Then we can see the route is added into router1
+Then we can see the route is added into router1 by
 <pre>
 /xia-core/bin/xroute
 </pre>
-<li>Test the load balancing SID<br>
-Now we login to host0.
+It should show
+<pre>
+router1
+TYPE  XID                                           PORT          FLAGS    NEXT HOP
+----------------------------------------------------------------------------------------------------------
+
+...
+LID   (default)                                     -7 (fallback) 00000000 
+LID   lid:0f00000000000000000000000000000123456789  66049 (2|1)      00000000 
+</pre>
+That means your LID <code>lid:0f00000000000000000000000000000123456789</code> is balancing the load between port 1 and 2.
+
+<li>Using the LID to access your service<br>
+<ul>
+<li>Now we login to host0.
 <pre>
 ssh -A host0
 </pre>
-Then we run the lb_client multiple times
+<li>we update the name <code>lb.tutorial.xia</code>, associating it with a new DAG
+<pre>
+/xia-core/tutorial/addname lb.tutorial.xia "DAG 3 0 - AD:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 3 2 - LID:0f00000000000000000000000000000123456789 3 - HID:6666666666666666666666666666666666666666 1 3 - SID:0f00000000000000000000000000000123456789"
+</pre>
+This DAG basically means To reach that Service ID (SID), one needs to go to router1 first (AD,HID), then use Load balancing ID (LID) to choose which service replica to go to.
+
+[[new_LID_DAG.png|thumb|right|alt text| LID DAG]]
+
+<li>Finally we verify the LID by running the lb_client multiple times
 <pre>
 /xia-core/tutorial/lb_client
 </pre>
