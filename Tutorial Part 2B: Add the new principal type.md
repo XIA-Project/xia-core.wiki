@@ -56,7 +56,7 @@ nohup /xia-net/tutorial/lb_server &
 </pre>
 Now you can see from host0 the service replica on server1 responds all the request because it overwrite the service ID record on the name server. <br>
 
-The name, <code>lb.tutorial.xia<code>, recorded on the name server is
+The name, <code>lb.tutorial.xia</code>, recorded on the name server is
 [[SID_DAG_conventional.png |thumb|right|alt text| SID DAG]]
 </ul>
 To this end, only on server is accessible if we use the fixed address with conventional principle types. Next, we will add the load balancing principle type to distributed load to both servers.
@@ -110,8 +110,8 @@ return port;
 <li>We assume the hybrid port variable is set by some routing protocol and here we just try to interpret it.
 <li>The basic logic goes like this
 <pre>
-IF port &gt;= (1&lt;&lt;16) THEN both portA and portB are used, randomly choose one from them
-ELSE only portA is used, just select it
+IF port &lt; (1&lt;&lt;16) THEN only portA is used, just select it
+ELSE both portA and portB are used, randomly choose one from them
 </pre>
 <li>The C code of such logic is
 <pre>
@@ -131,24 +131,54 @@ else if (port >= (1&lt;&lt;16)){
     p->set_nexthop_neighbor_xid_anno(_bcast_xid); // next hop could be any host
     click_chatter("go to port %d", port);
 }
+return port;
 </pre>
-That is all for the forwarding engine of the new load balancing SID. Save that file.
+That is all for the forwarding engine of the new load balancing LID. Save that file.
 </ul>
-<li>Use this new engine for SID
-<ul>Which XID uses which forwarding engine is defined in <code>/xia-core/etc/click/xia_router_lib.click</code>
-<li>Open <code>xia_router_lib.click</code> to upgrade to the new engine. Starting at line 50:
+<li>Adding the new principle type LID.
+<ul>Which XID uses which forwarding engine is defined in <code>/xia-core/etc/click/xia_router_lib.click</code>. <br>
+<li>Open <code>/xia-core/etc/click/xia_router_lib.click</code> to upgrade to the new engine. 
+<ul>
+<li>At line 44:
 <pre>
-//GENI TUTORIAL: EDIT BEGIN
+c :: XIAXIDTypeClassifier(next AD, next HID, next SID, next CID, next IP, -);
+</pre>
+Change it to 
+<pre>
+c :: XIAXIDTypeClassifier(next AD, next HID, next SID, next CID, next IP, next LID, -);
+</pre>
+<li>At line 70 and 71:
+<pre>
 rt_AD, rt_HID, rt_SID, rt_CID, rt_IP :: XIAXIDRouteTable($local_addr, $num_ports);
-//GENI TUTORIAL: EDIT END
+c => rt_AD, rt_HID, rt_SID, rt_CID, rt_IP, [2]output;
 </pre>
-<li>Tell XIA to use <code>XIANEWXIDRouteTable</code> for SID. Change the code to 
+Tell XIA to use <code>XIANEWXIDRouteTable</code> for LID. Change the code to 
 <pre>
-//GENI TUTORIAL: EDIT BEGIN
-rt_AD, rt_HID, rt_CID, rt_IP :: XIAXIDRouteTable($local_addr, $num_ports);
-rt_SID :: XIANEWXIDRouteTable($local_addr, $num_ports);
-//GENI TUTORIAL: EDIT END
+rt_AD, rt_HID, rt_SID, rt_CID, rt_IP :: XIAXIDRouteTable($local_addr, $num_ports);
+rt_LID :: XIANEWXIDRouteTable($local_addr, $num_ports);
+c => rt_AD, rt_HID, rt_SID, rt_CID, rt_IP, rt_LID, [2]output;
 </pre>
+<li>At line 80 or 81
+<pre>
+ rt_AD[0], rt_HID[0], rt_SID[0], rt_CID[0], rt_IP[0] -> GPRP;         
+ rt_AD[1], rt_HID[1],            rt_CID[1], rt_IP[1] -> XIANextHop -> check_dest;
+                      rt_SID[1]                      -> XIANextHop -> XIAPaint($DESTINED_FOR_LOCALHOST) -> [1]o    utput;
+ rt_AD[2], rt_HID[2], rt_SID[2], rt_CID[2], rt_IP[2] -> consider_next_path;
+ rt_AD[3], rt_HID[3],            rt_CID[3], rt_IP[3] -> Discard;
+                      rt_SID[3]                      -> [3]output;
+ rt_AD[4], rt_HID[4], rt_SID[4], rt_CID[4], rt_IP[4] -> x; // xcmp redirect message
+</pre>
+Change it to
+<pre>
+ rt_AD[0], rt_HID[0], rt_SID[0], rt_CID[0], rt_IP[0], rt_LID[0] -> GPRP;         
+ rt_AD[1], rt_HID[1], rt_LID[1], rt_CID[1], rt_IP[1] -> XIANextHop -> check_dest;
+                      rt_SID[1]                      -> XIANextHop -> XIAPaint($DESTINED_FOR_LOCALHOST) -> [1]o    utput;
+ rt_AD[2], rt_HID[2], rt_SID[2], rt_CID[2], rt_IP[2], rt_LID[2] -> consider_next_path;
+ rt_AD[3], rt_HID[3], rt_LID[0], rt_CID[3], rt_IP[3] -> Discard;
+                      rt_SID[3]                      -> [3]output;
+ rt_AD[4], rt_HID[4], rt_SID[4], rt_CID[4], rt_IP[4], rt_LID[4]-> x; // xcmp redirect message
+</pre>
+</ul>
 Save it.
 </ul>
 <li>Compile and restart the network<br>
