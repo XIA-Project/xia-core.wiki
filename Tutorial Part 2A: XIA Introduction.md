@@ -22,17 +22,9 @@ ssh -A router1
 </pre>
 
 <li>Boot the network<br>
-The <code>xiacontrol</code> script logs into each of the nodes in the network and starts the XIA stack.<br>
-Valid <code>xiacontrol</code> arguments are:
-<ul>
-<li><code>start</code>
-<li><code>restart</code>
-<li><code>stop</code>
-<li><code>check</code>
-</ul>
 <pre>
 cd /xia-core
-bin/xiacontrol restart
+tutorial/xboot
 </pre>
 
 <li>Examine the routing table
@@ -62,6 +54,9 @@ Transfer a file.<br>
 <pre>
 get sample.txt sample.txt.1
 </pre>
+<li><strong>TODO</strong> Discuss caching and DAG fallbacks here?<br>
+Examine the route table on router1 to verify the content has been cached.<br>
+<strong>TODO</strong>Insert image of updated route table.
 <li>Transfer the file again and note how caching speeds up the process.
 <pre>
 get sample.txt sample.txt.2
