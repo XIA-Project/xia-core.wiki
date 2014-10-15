@@ -229,7 +229,7 @@ That means your LID <code>lid:0f00000000000000000000000000000123456789</code> is
 <pre>
 ssh -A host0
 </pre>
-<li>we update the name <code>lb.tutorial.xia</code>, associating it with a new DAG
+<li>We want the client to reach the service replicas via the load balancing LID. So we update the name <code>lb.tutorial.xia</code>, associating it with a new DAG
 <pre>
 /xia-core/tutorial/addname lb.tutorial.xia "DAG 3 0 - AD:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 3 2 - LID:0f00000000000000000000000000000123456789 3 - HID:6666666666666666666666666666666666666666 1 3 - SID:0f00000000000000000000000000000123456789"
 </pre>
