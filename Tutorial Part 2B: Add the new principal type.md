@@ -237,6 +237,8 @@ This DAG basically means To reach that Service ID (SID), one needs to go to rout
 
 [[new_LID_DAG.png|thumb|right|alt text| LID DAG]]
 
+If the servers want clients to use the LID, they should use this DAG at the first place. But in this tutorial, we just update it for them.
+
 <li>Finally we verify the LID by running the lb_client multiple times
 <pre>
 /xia-core/tutorial/lb_client
