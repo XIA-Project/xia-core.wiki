@@ -56,21 +56,36 @@ nohup /xia-net/tutorial/lb_server &
 </pre>
 Now you can see from host0 the service replica on server1 responds all the request because it overwrite the service ID record on the name server. <br>
 
-The name, lb.tutorial.xia, recorded on the name server is
+The name, <code>lb.tutorial.xia<code>, recorded on the name server is
 [[SID_DAG_conventional.png |thumb|right|alt text| SID DAG]]
 </ul>
-To this end, only on server is accessible if we use the fixed address. 
+To this end, only on server is accessible if we use the fixed address with conventional principle types. Next, we will add the load balancing principle type to distributed load to both servers.
+
 <li>Add a new forwarding engine: the binary load balancer
 <ul>
-We already prepared skeleton codes of a new forwarding engine at <code>/xia-core/click/elements/xia/xianewxidroutetable.cc</code>. This source file is identical to the table based forwarding engine we've been using in XIA.
+We already prepared skeleton codes of a new forwarding engine for you. This source file is identical to the table based forwarding engine we've been using in XIA.
 <li> Login to router1
 <pre>
 ssh -A router1
 </pre>
-All the updates should be done in router1.
-<li>The goal of the new engine for SID is to balance the load between two service replicas. 
-<li>As the forwarding table stores SID to port mapping. We randomly pick one port out of two when the engine looks up a SID from the table. 
-<li>So, we open the file <code>xianewxidroutetable.cc</code> for editing. Go to line 582 in that source file
+All the updates should be done in router1.<br>
+<li>Design
+<ul>
+<li>The goal of the new engine is to balance the load between two service replicas. 
+<li>The forwarding engine looks up the next hop port number for a XID. The port number is stored in a integer but only the several lowest bits are use because there are number of physical ports are usually less than 100.
+<pre>
+int port : ?0000000           00000000    00000000     00000000
+           ?=0 Physical ports zeros 8bits zeros 8bits  port number(0-255)
+</pre>
+<li>We could use the rest bits to store a second port number. We use the lowest 8 bits to store the port number of the service replica on server0 and the next lowest 8 bit for port number of server1.
+<pre>
+int port : 00000000  00000000         00000000     00000000
+           unchanged indicator 8 bits portB 8 bits portA 8 bits
+                     if portB is set
+</pre>
+We randomly pick one port out of two when the engine looks up a SID from the table. 
+</ul>
+<li>So, we open the file <code>/xia-core/click/elements/xia/xianewxidroutetable.cc</code>. for editing. Go to line 582 in that source file
 <pre>
 /* GENI TUTORIAL: EDIT BEGIN
 * route entry found
