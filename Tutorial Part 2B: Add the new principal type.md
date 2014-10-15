@@ -1,8 +1,20 @@
 ## [[XIA GENI Tutorial Oct 21, 2014]]
 
-## Add the new principal type: Load Balancing Server ID
+## Add the new principal type: Load Balancing ID (LID)
 
 Prerequisites: A running XIA network described in the previous part.
+
+In this part we will show you how to add a new principle type, Load Balancing ID (LID), and a new forwarding semantic associated with it.
+
+The goal of LID is to balance requests between service replicas. In this tutorial, we will just implement load balancing between two replicas of a simple UDP-based service.
+
+We will go through the following steps
+
+* Start the service on both server0 and server1. Run the client on host0 to see the unicast output.
+* Add a new forwarding semantic on the forwarding engine. It randomly selects next hop out of two candidates
+* Add the new principal type: LID. Associate the new load balancing forwarding engine to it.
+* Manually add a route of that type on router1 as we have no routing protocol for it yet.
+* Run the client on host0 to see the load balancing behavior.
 
 <ol>
 <li>Bring up two replicas of a simple UDP based service.
