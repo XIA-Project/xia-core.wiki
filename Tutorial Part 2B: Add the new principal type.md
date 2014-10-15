@@ -74,14 +74,14 @@ All the updates should be done in router1.<br>
 <li>The goal of the new engine is to balance the load between two service replicas. 
 <li>The forwarding engine looks up the next hop port number for a XID. The port number is stored in a integer but only the several lowest bits are use because there are number of physical ports are usually less than 100.
 <pre>
-int port : ?0000000           00000000    00000000     00000000
-           ?=0 Physical ports zeros 8bits zeros 8bits  port number(0-255)
+int port : ?0000000           00000000 00000000 00000000
+           ?=0 Physical ports zero     zeros    port number(0-255)
 </pre>
 <li>We could use the rest bits to store a second port number. We use the lowest 8 bits to store the port number of the service replica on server0 and the next lowest 8 bit for port number of server1.
 <pre>
-int port : 00000000  00000000         00000000     00000000
-           unchanged indicator 8 bits portB 8 bits portA 8 bits
-                     if portB is set
+int port : ?0000000  00000000        00000000     00000000
+           unchanged indicator 8bits portB 8bits  portA 8bits
+                     if portB used
 </pre>
 We randomly pick one port out of two when the engine looks up a SID from the table. 
 </ul>
