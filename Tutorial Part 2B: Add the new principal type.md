@@ -12,7 +12,7 @@ We will go through the following steps
 
 * Start the service on both server0 and server1. Run the client on host0 to see the unicast output.
 * Add a new forwarding semantic on the forwarding engine. It randomly selects next hop out of two candidates
-* Add the new principal type: LID. Associate the new load balancing forwarding engine to it.
+* Add the new principal type: LID. Associate it with the new load balancing forwarding engine.
 * Manually add a route of that type on router1 as we have no routing protocol for it yet.
 * Run the client on host0 to see the load balancing behavior.
 
