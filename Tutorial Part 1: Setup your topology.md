@@ -30,4 +30,4 @@ Once all the nodes are up and running the output from readyToLogin should resemb
 [[GENI-Ready.png |thumb|right|alt text| readyToLogin output]]
 </ol>
 
-Next [[Tutorial Part 2A: XIA Introduction]]
+Next [[Tutorial Part 2A: Running XIA over GENI]]
