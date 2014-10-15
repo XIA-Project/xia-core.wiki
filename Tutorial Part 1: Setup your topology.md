@@ -7,6 +7,10 @@ Please ensure the following are installed and configured correctly before the tu
 * Windows users may wish to install [cygwin](http://cygwin.com) or the [Git Bash Shell](http://groups.geni.net/geni/wiki/HowTo/LoginToNodes#GitBashShell) so that they have a command prompt available. Alternately [Putty](http://www.putty.org) or similar graphical ssh client may be used.
 
 ## Setup Steps
+
+Here we will be building a simple 5 node topology from an rspec file that we provide. The topology is as follows:
+<b>TODO: Image of topo</b>
+
 **Note:** The command line steps on the following pages are not simple cut and paste commands. Required changes will be listed in the text. 
 <ol>
 <li>Create a slice<br>
