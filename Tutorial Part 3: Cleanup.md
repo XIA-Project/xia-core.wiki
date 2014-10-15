@@ -5,7 +5,7 @@ Please release your resources once you have completed your experiment to make th
 <ol>
 <li>From one of the nodes in your network, issue the XIA shutdown command.
 <pre>
-/xia-core/bin/xiacontrol stop
+/xia-core/tutorial/xnet stop
 </pre>
 
 <li>Logout from your test nodes.
