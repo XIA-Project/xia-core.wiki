@@ -231,10 +231,11 @@ ssh -A host0
 </pre>
 <li>we update the name <code>lb.tutorial.xia</code>, associating it with a new DAG
 <pre>
-./addname lb.tutorial.xia "DAG 3 0 - AD:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 3 2 - LID:0f00000000000000000000000000000123456789 3 - HID:6666666666666666666666666666666666666666 1 3 - SID:0f00000000000000000000000000000123456789"
+/xia-core/tutorial/addname lb.tutorial.xia "DAG 3 0 - AD:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 3 2 - LID:0f00000000000000000000000000000123456789 3 - HID:6666666666666666666666666666666666666666 1 3 - SID:0f00000000000000000000000000000123456789"
 </pre>
 This DAG basically means To reach that Service ID (SID), one needs to go to router1 first (AD,HID), then use Load balancing ID (LID) to choose which service replica to go to.
-[[new_LID_DAG.png |thumb|right|alt text| LID DAG]]
+
+[[new_LID_DAG.png|thumb|right|alt text| LID DAG]]
 
 <li>Finally we verify the LID by running the lb_client multiple times
 <pre>
