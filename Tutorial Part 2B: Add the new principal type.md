@@ -160,26 +160,30 @@ c => rt_AD, rt_HID, rt_SID, rt_CID, rt_IP, rt_LID, [2]output;
 </pre>
 <li>At line 80 or 81
 <pre>
- rt_AD[0], rt_HID[0], rt_SID[0], rt_CID[0], rt_IP[0] -> GPRP;         
- rt_AD[1], rt_HID[1],            rt_CID[1], rt_IP[1] -> XIANextHop -> check_dest;
-                      rt_SID[1]                      -> XIANextHop -> XIAPaint($DESTINED_FOR_LOCALHOST) -> [1]o    utput;
- rt_AD[2], rt_HID[2], rt_SID[2], rt_CID[2], rt_IP[2] -> consider_next_path;
- rt_AD[3], rt_HID[3],            rt_CID[3], rt_IP[3] -> Discard;
-                      rt_SID[3]                      -> [3]output;
- rt_AD[4], rt_HID[4], rt_SID[4], rt_CID[4], rt_IP[4] -> x; // xcmp redirect message
+rt_AD[0], rt_HID[0], rt_SID[0], rt_CID[0], rt_IP[0] -> GPRP;         
+rt_AD[1], rt_HID[1],            rt_CID[1], rt_IP[1] -> XIANextHop -> check_dest;
+                     rt_SID[1]                      -> XIANextHop -> XIAPaint($DESTINED_FOR_LOCALHOST) -> [1]output;
+rt_AD[2], rt_HID[2], rt_SID[2], rt_CID[2], rt_IP[2] -> consider_next_path;
+rt_AD[3], rt_HID[3],            rt_CID[3], rt_IP[3] -> Discard;
+                     rt_SID[3]                      -> [3]output;
+rt_AD[4], rt_HID[4], rt_SID[4], rt_CID[4], rt_IP[4] -> x; // xcmp redirect message
 </pre>
-Change it to
+Added rt_LID[0,1,2,3,4] to the first, second, fourth, fifth, and seventh line. Change it to
 <pre>
- rt_AD[0], rt_HID[0], rt_SID[0], rt_CID[0], rt_IP[0], rt_LID[0] -> GPRP;         
- rt_AD[1], rt_HID[1], rt_LID[1], rt_CID[1], rt_IP[1] -> XIANextHop -> check_dest;
-                      rt_SID[1]                      -> XIANextHop -> XIAPaint($DESTINED_FOR_LOCALHOST) -> [1]o    utput;
- rt_AD[2], rt_HID[2], rt_SID[2], rt_CID[2], rt_IP[2], rt_LID[2] -> consider_next_path;
- rt_AD[3], rt_HID[3], rt_LID[0], rt_CID[3], rt_IP[3] -> Discard;
-                      rt_SID[3]                      -> [3]output;
- rt_AD[4], rt_HID[4], rt_SID[4], rt_CID[4], rt_IP[4], rt_LID[4]-> x; // xcmp redirect message
+rt_AD[0], rt_HID[0], rt_SID[0], rt_CID[0], rt_IP[0], rt_LID[0] -> GPRP;         
+rt_AD[1], rt_HID[1], rt_LID[1], rt_CID[1], rt_IP[1] -> XIANextHop -> check_dest;
+                     rt_SID[1]                      -> XIANextHop -> XIAPaint($DESTINED_FOR_LOCALHOST) -> [1]output;
+rt_AD[2], rt_HID[2], rt_SID[2], rt_CID[2], rt_IP[2], rt_LID[2] -> consider_next_path;
+rt_AD[3], rt_HID[3], rt_LID[3], rt_CID[3], rt_IP[3] -> Discard;
+                     rt_SID[3]                      -> [3]output;
+rt_AD[4], rt_HID[4], rt_SID[4], rt_CID[4], rt_IP[4], rt_LID[4]-> x; // xcmp redirect message
+</pre>
+<li> At line 278, add a line of code
+<pre>
+Script(write n/proc/rt_LID.add - $FALLBACK); 
 </pre>
 </ul>
-Save it.
+Save this file and quit.
 </ul>
 <li>Compile and restart the network<br>
 On router1
