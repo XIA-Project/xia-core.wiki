@@ -176,24 +176,28 @@ rt_AD[1], rt_HID[1], rt_LID[1], rt_CID[1], rt_IP[1] -> XIANextHop -> check_dest;
 rt_AD[2], rt_HID[2], rt_SID[2], rt_CID[2], rt_IP[2], rt_LID[2] -> consider_next_path;
 rt_AD[3], rt_HID[3], rt_LID[3], rt_CID[3], rt_IP[3] -> Discard;
                      rt_SID[3]                      -> [3]output;
-rt_AD[4], rt_HID[4], rt_SID[4], rt_CID[4], rt_IP[4], rt_LID[4]-> x; // xcmp redirect message
+rt_AD[4], rt_HID[4], rt_SID[4], rt_CID[4], rt_IP[4], rt_LID[4] -> x; // xcmp redirect message
 </pre>
 <li> At line 278, add a line of code
 <pre>
 Script(write n/proc/rt_LID.add - $FALLBACK); 
 </pre>
 </ul>
-Save this file and quit.
+Save this file.
+<li> Finally, give the new type a unique type number by
+<pre>
+echo "0x50 LID" > /xia-core/etc/xids
+</pre>
 </ul>
 <li>Compile and restart the network<br>
 On router1
 <pre>
 cd /xia-core
 make
-bin/xiacontrol restart
+tutorial/xnode restart
 </pre>
 <li>Use this new engine: add route<br>
-Now the new SID is deployed. We need to add routes telling router1 there are two service replicas.<br>
+Now the new LID is deployed. We need to add routes telling router1 there are two service replicas.<br>
 We know server0 connects to port <code>1</code> of router1 and server1 connects to port <code>2</code>. Then our hybrid port number should be 
 <pre>
 int port = 00000000 00000001  00000010  00000001 = 66049
@@ -201,18 +205,38 @@ int port = 00000000 00000001  00000010  00000001 = 66049
 </pre>
 Hence we could add a new route of the SID we use with a port number <code>66049</code>
 <pre>
-/xia-core/bin/xroute -a router1,SID,SID:0f00000000000000000000000000000123456789,66049
+/xia-core/bin/xroute -a router1,LID,LID:0f00000000000000000000000000000123456789,66049
 </pre>
-Then we can see the route is added into router1
+Then we can see the route is added into router1 by
 <pre>
 /xia-core/bin/xroute
 </pre>
-<li>Test the load balancing SID<br>
-Now we login to host0.
+It should show
+<pre>
+router1
+TYPE  XID                                           PORT          FLAGS    NEXT HOP
+----------------------------------------------------------------------------------------------------------
+
+...
+LID   (default)                                     -7 (fallback) 00000000 
+LID   lid:0f00000000000000000000000000000123456789  66049 (2|1)      00000000 
+</pre>
+That means your LID <code>lid:0f00000000000000000000000000000123456789</code> is balancing the load between port 1 and 2.
+
+<li>Using the LID to access your service<br>
+<ul>
+<li>Now we login to host0.
 <pre>
 ssh -A host0
 </pre>
-Then we run the lb_client multiple times
+<li>we update the name <code>lb.tutorial.xia</code>, associating it with a new DAG
+<pre>
+./addname lb.tutorial.xia "DAG 3 0 - AD:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 3 2 - LID:0f00000000000000000000000000000123456789 3 - HID:6666666666666666666666666666666666666666 1 3 - SID:0f00000000000000000000000000000123456789"
+</pre>
+This DAG basically means To reach that Service ID (SID), one needs to go to router1 first (AD,HID), then use Load balancing ID (LID) to choose which service replica to go to.
+[[new_LID_DAG.png |thumb|right|alt text| LID DAG]]
+
+<li>Finally we verify the LID by running the lb_client multiple times
 <pre>
 /xia-core/tutorial/lb_client
 </pre>
