@@ -221,7 +221,7 @@ TYPE  XID                                           PORT          FLAGS    NEXT 
 LID   (default)                                     -7 (fallback) 00000000 
 LID   lid:0f00000000000000000000000000000123456789  66049 (2|1)   00000000 
 </pre>
-That <code>(2|1)</code> means your LID <code>lid:0f00000000000000000000000000000123456789</code> is balancing the load between port 1 and 2. We already prepared the script to print both port for you.
+That <code>(2|1)</code> means your LID <code>lid:0f00000000000000000000000000000123456789</code> is balancing the load between port 1 and 2. We already prepared the script to print both ports for you.
 
 <li>Using the LID to access your service<br>
 <ul>
