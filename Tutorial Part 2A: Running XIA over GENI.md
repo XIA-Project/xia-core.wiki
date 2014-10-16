@@ -10,6 +10,15 @@ Here's our 5 node topology once again:
 **TODO** Topo screenshot
 
 <ol>
+<li>Check the status of your sliver<br>
+Creating the XIA network will take approximately 15 minutes.
+<pre>
+readyToLogin slicename --useSliceAggregates --no-keys
+</pre>
+
+Once all the nodes are up and running the output from readyToLogin should resemble the following:
+[[GENI-Ready.png |thumb|right|alt text| readyToLogin output]]
+
 <li>Switch to the tutorial specific <code>.ssh/config</code> file.
  <ul>
   <li>Save your present config file
