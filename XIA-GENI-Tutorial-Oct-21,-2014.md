@@ -2,14 +2,17 @@
 
 In this tutorial, you will configure and run an XIA network and add a new XIA principal type that provides limited load-balancing support.
 
-**TODO** Write some descriptive text about the tutorial and possible include an image or two.
+We walk you through setting up a simple 5 node topology and then run a simple file transfer across the network. We then show how XIA enables opportunistic file caching using <b>Content Identifiers</b> (CIDs) by fetching the same content from (now populated) caches within the network. We'll see how these transfers work in detail by examining packets on the wire. 
 
-Normally XIA hosts and ADs are assigned random cryptographically assigned identifiers. To make things easier in the tutorial, we are using demo configurations with easy to read identifiers.
+In the second segment of this tutorial we'll look at extending XIA with a new principal type (method of communication) that allows for load-balancing within the network. We again use a simple 5 node topology to show that supporting a new means of communication can be accomplished in XIA by modifying < 20 lines of code on a single node in the network. We use this example as a springboard for discussion using XIA as a platform in your research. 
 
 The XIA source code and rspec used for this tutorial can be found at the following locations:
 * [XIA Tutorial source branch](https://github.com/XIA-Project/xia-core/tree/tutorial)
 * [XIA tutorial.rspec file](https://github.com/XIA-Project/GENI/blob/master/xiatutorial.rspec)
-* <b>TODO:</b> [XIA Tutorial Slides](...) 
+* **TODO** [XIA Tutorial Slides](...) 
+
+Notes:
+Normally XIA hosts and ADs are assigned random cryptographically assigned identifiers. To make things easier in the tutorial, we are using demo configurations with easy to read identifiers.
 
 Other XIA resources
 * [XIA Home Page](http://cs.cmu.edu/~xia)
