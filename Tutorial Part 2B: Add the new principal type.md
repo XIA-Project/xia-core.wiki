@@ -233,7 +233,7 @@ ssh -A host0
 <pre>
 /xia-core/tutorial/addname lb.tutorial.xia "DAG 3 0 - AD:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 3 2 - LID:0f00000000000000000000000000000123456789 3 - HID:6666666666666666666666666666666666666666 1 3 - SID:0f00000000000000000000000000000123456789"
 </pre>
-This DAG basically means To reach that Service ID (SID), one needs to go to router1 first (AD,HID), then use Load balancing ID (LID) to choose which service replica to go to.
+This DAG basically means that to reach that Service ID (SID), one needs to go to router1 first (AD,HID), then use Load balancing ID (LID) to choose which service replica (SID) to go to.
 
 [[new_LID_DAG.png|thumb|right|alt text| LID DAG]]
 
