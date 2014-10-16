@@ -40,13 +40,13 @@ The routing table output shows the routes for each of the 5 default principal ty
 
 <li>Transfer files using the XIA CID principal type and use fallbacks in the DAG.
 <ul>
-<li>Log into <code>server0</code> and start the <code>xftp_basic_server</code>.
+<li>Open a new terminal window, log into <code>server0</code> and start the <code>xftp_basic_server</code>.
 <pre>
 ssh server0
 cd /xia-core/applications/example
 ./xftp_basic_server
 </pre>
-<li>Log into <code>host0</code> and start the <code>ftp_basic_client</code>.
+ <li>Open a new terminal window, og into <code>host0</code> and start the <code>ftp_basic_client</code>.
 <pre>
 ssh host0
 cd /xia-core/applications/example
