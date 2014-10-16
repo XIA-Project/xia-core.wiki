@@ -4,7 +4,7 @@
 
 Prerequisites: A running XIA network described in the previous part.
 
-In this part we will show you how to add a new principle type, Load Balancing ID (LID), and a new forwarding semantic associated with it.
+In this part we will show you how to add a new principal type, Load Balancing ID (LID), and a new forwarding semantic associated with it.
 
 The goal of LID is to balance requests between service replicas. In this tutorial, we will just implement load balancing between two replicas of a simple UDP-based service.
 
@@ -59,7 +59,7 @@ Now you can see from host0 the service replica on server1 responds all the reque
 The name, <code>lb.tutorial.xia</code>, recorded on the name server is
 [[SID_DAG_conventional.png |thumb|right|alt text| SID DAG]]
 </ul>
-To this end, only on server is accessible if we use the fixed address with conventional principle types. Next, we will add the load balancing principle type to distributed load to both servers.
+To this end, only on server is accessible if we use the fixed address with conventional principal types. Next, we will add the load balancing principal type to distributed load to both servers.
 
 <li>Add a new forwarding engine: the binary load balancer
 <ul>
@@ -135,7 +135,7 @@ return port;
 </pre>
 That is all for the forwarding engine of the new load balancing LID. Save that file.
 </ul>
-<li>Adding the new principle type LID.
+<li>Adding the new principal type LID.
 <ul>Which XID uses which forwarding engine is defined in <code>/xia-core/etc/click/xia_router_lib.click</code>. <br>
 <li>Open <code>/xia-core/etc/click/xia_router_lib.click</code> to upgrade to the new engine. 
 <ul>
