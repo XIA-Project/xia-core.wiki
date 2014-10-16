@@ -46,7 +46,7 @@ ssh server0
 cd /xia-core/applications/example
 ./xftp_basic_server
 </pre>
- <li>Open a new terminal window, og into <code>host0</code> and start the <code>ftp_basic_client</code>.
+ <li>Open a new terminal window, log into <code>host0</code> and start the <code>ftp_basic_client</code>.
 <pre>
 ssh host0
 cd /xia-core/applications/example
