@@ -15,7 +15,7 @@ mv ~/.ssh/config ~/.ssh/config.keep
 </pre>
   <li>Create a tutorial specific config file and copy it to the .ssh directory.
 <pre>
-readyToLogin <slicename> --useSliceAggregates -o
+readyToLogin <slicename> --useSliceAggregates -o slicename
 mv ./sshconfig.txt ~/.ssh/config
 </pre>
 </ul>
@@ -37,9 +37,17 @@ bin/xroute
 The output should look like the following:
 [[tutorial-routes.png |thumb|right|alt text| Routing table]]
 The routing table output shows the routes for each of the 5 default principal types supported by XIA. In Part 2B of the tutorial we will add a new principal type and corresponding route table.
+Run the following command to see the routing table without using human-readable names
+<pre>
+bin/xroute -v
+</pre>
 
 <li>Transfer files using the XIA CID principal type and use fallbacks in the DAG.
 <ul>
+<li>Run tcpdump on <code>router1</code>.
+<pre>
+tcpdump -i ...
+</pre>
 <li>Open a new terminal window, log into <code>server0</code> and start the <code>xftp_basic_server</code>.
 <pre>
 ssh server0
@@ -57,17 +65,23 @@ Transfer a file.<br>
 <pre>
 get sample.txt sample.txt.1
 </pre>
-<li><strong>TODO</strong> Discuss caching and DAG fallbacks here?<br>
-Examine the route table on router1 to verify the content has been cached.<br>
-<strong>TODO</strong>Insert image of updated route table.
-<li>Transfer the file again and note how caching speeds up the process.
+<li>Note how CID requests have gone through <code>router1</code> to reach <code>server0</code> (by means of the output of tcpdump) **TODO** tcpdump image
+<li>Note how the network (e.g., <code>router1</code>) has opportunistically cached this content.
+<pre>
+C-c
+bin/xroute
+</pre>
+**TODO** screenshot
+<li>Relaunch tcpdump on <code>router1</code>
+<pre>
+tcpdump -i ...
+</pre
+<li>Transfer the file again (requesting from <code>host0</code)) and note how caching speeds up the process.
 <pre>
 get sample.txt sample.txt.2
 </pre>
+<li>Note how CID requests have <b>not</b> gone through <code>router1</code> to reach <code>server0</code> (by means of the output of tcpdump) **TODO** screenshot
 </ul>
-
-<li>Discuss DAGs and visualize them in the <a href="http://www.cs.cmu.edu/~dnaylor/dagtool">DAGtool</a>?
-
 </ol>
 
 [[Tutorial Part 2B: Add the new principal type]]
