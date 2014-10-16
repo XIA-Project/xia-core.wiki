@@ -49,7 +49,7 @@ cd /xia-core/applications/example
 <li>Log into <code>host0</code> and start the <code>ftp_basic_client</code>.
 <pre>
 ssh host0
-cd /xia-core/applications/examples
+cd /xia-core/applications/example
 ./xftp_basic_client
 </pre>
 Transfer a file.<br>
