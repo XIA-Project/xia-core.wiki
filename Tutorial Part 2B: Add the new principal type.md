@@ -143,7 +143,7 @@ That is all for the forwarding engine of the new load balancing LID. Save that f
 <pre>
 c :: XIAXIDTypeClassifier(next AD, next HID, next SID, next CID, next IP, -);
 </pre>
-Change it to 
+Change it by inserting <code>next LID</code>, to
 <pre>
 c :: XIAXIDTypeClassifier(next AD, next HID, next SID, next CID, next IP, next LID, -);
 </pre>
@@ -152,7 +152,7 @@ c :: XIAXIDTypeClassifier(next AD, next HID, next SID, next CID, next IP, next L
 rt_AD, rt_HID, rt_SID, rt_CID, rt_IP :: XIAXIDRouteTable($local_addr, $num_ports);
 c => rt_AD, rt_HID, rt_SID, rt_CID, rt_IP, [2]output;
 </pre>
-Tell XIA to use <code>XIANEWXIDRouteTable</code> for LID. Change the code to 
+Tell XIA to use <code>XIANEWXIDRouteTable</code> for LID. Change the code by inserting <code>rt_LID :: XIANEWXIDRouteTable($local_addr, $num_ports);</code> in the middle line and add <code>rt_LID</code> to the last line.
 <pre>
 rt_AD, rt_HID, rt_SID, rt_CID, rt_IP :: XIAXIDRouteTable($local_addr, $num_ports);
 rt_LID :: XIANEWXIDRouteTable($local_addr, $num_ports);
