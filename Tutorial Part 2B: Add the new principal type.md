@@ -203,11 +203,11 @@ We know server0 connects to port <code>1</code> of router1 and server1 connects 
 int port = 00000000 00000001  00000010  00000001 = 66049
            unused   two ports portB = 2 portA = 1
 </pre>
-Hence we could add a new route of the LID we use with a port number <code>66049</code>. We just choose the value for that LID the same as the SID the servers use. They could be different though.
+Hence we add a new route of the LID we use with a port number <code>66049</code>. We just choose a handy value for the LID we want to use.
 <pre>
 /xia-core/bin/xroute -a router1,LID,LID:0f00000000000000000000000000000123456789,66049
 </pre>
-Then we can see the route is added into router1 by
+Then we will see the route is added into router1
 <pre>
 /xia-core/bin/xroute
 </pre>
@@ -215,13 +215,13 @@ It should show
 <pre>
 router1
 TYPE  XID                                           PORT          FLAGS    NEXT HOP
-----------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
 
 ...
 LID   (default)                                     -7 (fallback) 00000000 
-LID   lid:0f00000000000000000000000000000123456789  66049 (2|1)      00000000 
+LID   lid:0f00000000000000000000000000000123456789  66049 (2|1)   00000000 
 </pre>
-That means your LID <code>lid:0f00000000000000000000000000000123456789</code> is balancing the load between port 1 and 2.
+That <code>(2|1)</code> means your LID <code>lid:0f00000000000000000000000000000123456789</code> is balancing the load between port 1 and 2. We already prepared the script to print both port for you.
 
 <li>Using the LID to access your service<br>
 <ul>
