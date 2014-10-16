@@ -2,9 +2,9 @@
 
 In this tutorial, you will configure and run an XIA network and add a new XIA principal type that provides limited load-balancing support.
 
-We walk you through setting up a simple 5 node topology and then run a simple file transfer across the network. We then show how XIA enables opportunistic file caching using <b>Content Identifiers</b> (CIDs) by fetching the same content from (now populated) caches within the network. We'll see how these transfers work in detail by examining packets on the wire. 
+We walk you through setting up a simple 5 node topology and then running a simple file transfer across the network. We show how XIA enables opportunistic file caching using <b>Content Identifiers</b> (CIDs) by fetching the same content from (now populated) content caches within the network. We'll see how these transfers work in detail by examining packets on the wire. 
 
-In the second segment of this tutorial we'll look at extending XIA with a new principal type (method of communication) that allows for load-balancing within the network. We again use a simple 5 node topology to show that supporting a new means of communication can be accomplished in XIA by modifying < 20 lines of code on a single node in the network. We use this example as a springboard for discussion using XIA as a platform in your research. 
+In the second segment of this tutorial we'll look at extending XIA with a new principal type (method of communication) that allows load-balancing within the network. We show that supporting a new means of communication can be accomplished in XIA by modifying < 20 lines of code on a single node in the network. We use this example as a springboard for discussing using XIA as a platform in your research. 
 
 The XIA source code and rspec used for this tutorial can be found at the following locations:
 * [XIA Tutorial source branch](https://github.com/XIA-Project/xia-core/tree/tutorial)
