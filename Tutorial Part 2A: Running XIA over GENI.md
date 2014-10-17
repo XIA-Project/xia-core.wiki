@@ -7,7 +7,7 @@ In this part of the tutorial we will walk you through setting up a simple 5 node
 Once all of the network nodes are in the ready state we can boot the xia network.
 
 Here's our 5 node topology once again:
-[[XIA-tutorial-topo.png |thumb|right|alt text| XIA Topology]]
+[[XIA-tutorial-topo.jpg |thumb|right|alt text| XIA Topology]]
 
 <ol>
 <li>Check the status of your sliver<br>
