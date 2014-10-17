@@ -94,25 +94,33 @@ Note how CID requests have gone through <code>router1</code> to reach <code>serv
 </ul>
 
 
-<li>See the effects of opportunistic caching.
-<strong>NOTE:</strong> The first time the file is transferred, it will be cached at intervening routers and on the destination host in case it will be requested again.
+<li>See the effects of opportunistic caching.<br>
+When the content (CIDs) were being transferred through the network, routers opportunistically cached them. Now when future requests for these CIDs are sent, the fallback to <code>server0</code> does not need to be used, and the requests can be satisfied by the network itself. This means that there should be much less traffic on the link between <code>router1</code> and <code>server0</code>, verified using tcpdump.
 
 <ul>
-<li>Note how the network (e.g., <code>router1</code>) has opportunistically cached this content.
+<li>First, verify that the network (e.g., <code>router1</code>) has opportunistically cached this content.
 <pre>
-C-c
 bin/xroute
 </pre>
-**TODO** screenshot
+**TODO** screenshot<br>
+Note the many CIDs with "self" routes indicating the content is cached in <code>router1</code>
+
 <li>Relaunch tcpdump on <code>router1</code>
 <pre>
 sudo tcpdump -i eth1 "not ether dst ff:ff:ff:ff:ff:ff"
-</pre
-<li>Transfer the file again (requesting from <code>host0</code>) and note how caching speeds up the process.
+</pre>
+
+<li>Transfer the file again on <code>host0</code>.
 <pre>
 get sample.txt sample.txt.2
 </pre>
-<li>Note how CID requests have <b>not</b> gone through <code>router1</code> to reach <code>server0</code> (by means of the output of tcpdump) **TODO** screenshot
+
+<li>Close tcpdump on <code>router1</code>
+<pre>
+C-c
+</pre> 
+**TODO** tcpdump image
+Note how CID requests have <b>not</b> gone through <code>router1</code> to reach <code>server0</code> by looking at the number of packets transmitted.
 </ul>
 </ol>
 
