@@ -59,7 +59,7 @@ bin/xroute -v
 It will look like:
 [[XIA-router1-fib-v.jpg |thumb|right|alt text| Routing table -v]]
 
-<li>We're going to transfer a file from <code>server0</code> to <code>host0</code> using an ftp-like protocol. To do this over XIA, we first send a request to an service (SID) residing on <code>sever0</code> that returns us a list of content (CIDs) to fetch. We then request these CIDs from the network (providing a fallback to the HID for <code>server0</code>). Since the network does not know about these CIDs, the fallback to <code>server0</code> is used and the content is returned from <code>server0</code>. Thus all content is transferred from <code>server0</code>. We will verify this by using tcpdump on the link between <code>router1</code> and <code>server1</code>.
+<li>We're going to transfer a file from <code>server0</code> to <code>host0</code> using an ftp-like protocol. To do this over XIA, we first send a request to an service (SID) residing on <code>sever0</code> that returns us a list of content (CIDs) to fetch. We then request these CIDs from the network (providing a fallback to the HID for <code>server0</code>). Since the network does not know about these CIDs, the fallback to <code>server0</code> is used and the content is returned from <code>server0</code>. Thus all content is transferred from <code>server0</code>. We will verify this by using tcpdump on the link between <code>router1</code> and <code>server0</code>.
 
 <ul>
 <li>Run tcpdump on <code>router1</code>.
