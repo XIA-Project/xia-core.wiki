@@ -121,6 +121,16 @@ C-c
 </pre> 
 [[XIA-router1-tcpdump-cache.jpg |thumb|right|alt text| tcpdump image]]
 Note how CID requests have <b>not</b> gone through <code>router1</code> to reach <code>server0</code> by looking at the number of packets transmitted.
+
+<li>Close xftp on <code>server0</code>
+<pre>
+C-c
+</pre>
+
+<li>Close xftp on <code>host0</code>
+<pre>
+C-c
+</pre>
 </ul>
 </ol>
 
