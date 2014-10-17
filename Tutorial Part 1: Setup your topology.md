@@ -9,7 +9,7 @@ Please ensure the following are installed and configured correctly before the tu
 ## Setup Steps
 
 Here we will be building a simple 5 node topology from an rspec file that we provide. The topology is as follows:<br>
-[[XIA-tutorial-topo.jpg |thumb|right|alt text| readyToLogin output]]
+[[XIA-tutorial-topo.jpg |thumb|right|alt text| XIA topology]]
 
 **Note:** The command line steps on the following pages are not simple cut and paste commands. Required changes will be listed in the text. 
 <ol>
