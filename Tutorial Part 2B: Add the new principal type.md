@@ -237,7 +237,7 @@ TYPE  XID                                           PORT          FLAGS    NEXT 
 LID   (default)                                     -7 (fallback) 00000000 
 LID   lid:0f00000000000000000000000000000123456789  65792 (1|0)   00000000 
 <code></pre>
-That <code>(1|0)</code> means your LID <code>lid:0f00000000000000000000000000000123456789</code> is balancing the load between port 1 and 2. We already prepared the script to print both ports for you.
+That <code>(1|0)</code> means your LID <code>lid:0f00000000000000000000000000000123456789</code> is balancing the load between port 0 and 1. We already prepared the script to print both ports for you.
 <li>We want the client to reach the service replicas via the load balancing LID. So we update the name <code>lb.tutorial.xia</code>, associating it with a new DAG
 <pre><code>
 /xia-core/tutorial/addname lb.tutorial.xia "DAG 3 0 - AD:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 3 2 - LID:0f00000000000000000000000000000123456789 3 - HID:6666666666666666666666666666666666666666 3 1 - SID:0f00000000000000000000000000000123456789"
@@ -252,10 +252,6 @@ If the servers want clients to use the LID, they should use this DAG at the firs
 <li>Using the LID to access your service<br>
 <ul>
 <li>Now we login to host0.
-<pre>
-ssh -A host0
-</pre>
-
 <li>Finally we verify the LID by running the lb_client multiple times
 <pre>
 /xia-core/tutorial/lb_client
