@@ -89,7 +89,7 @@ get sample.txt sample.txt.1
 <pre>
 C-c
 </pre> 
-**TODO** tcpdump image
+[[XIA-router1-tcpdump-nocache.jpg |thumb|right|alt text| tcpdump image]]
 Note how CID requests have gone through <code>router1</code> to reach <code>server0</code> by looking at the number of packets transmitted.
 </ul>
 
@@ -102,7 +102,7 @@ When the content (CIDs) were being transferred through the network, routers oppo
 <pre>
 bin/xroute
 </pre>
-**TODO** screenshot<br>
+[[XIA-router1-fib-cache.jpg |thumb|right|alt text| router cached]]
 Note the many CIDs with "self" routes indicating the content is cached in <code>router1</code>
 
 <li>Relaunch tcpdump on <code>router1</code>
@@ -119,7 +119,7 @@ get sample.txt sample.txt.2
 <pre>
 C-c
 </pre> 
-**TODO** tcpdump image
+[[XIA-router1-tcpdump-cache.jpg |thumb|right|alt text| tcpdump image]]
 Note how CID requests have <b>not</b> gone through <code>router1</code> to reach <code>server0</code> by looking at the number of packets transmitted.
 </ul>
 </ol>
