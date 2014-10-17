@@ -127,16 +127,25 @@ We already prepared skeleton codes of a new forwarding engine for you. This sour
 <ul>
 <li>The goal of the new engine is to balance the load between two service replicas. 
 <li>The forwarding engine looks up the next hop port number for a XID. The port number is stored in a integer but only the several lowest bits are use because there are number of physical ports are usually less than 100.
-<pre>
-int port : ?0000000           00000000 00000000 00000000
-           ?=0 Physical ports zero     zeros    port number(0-255)
-</pre>
+<pre><code>
+int port
+               3               2               1               0
+ 7 6 5 4 3 2 1 0 7 6 5 4 3 2 1 0 7 6 5 4 3 2 1 0 7 6 5 4 3 2 1 0
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|C|                      Unused                   | HextHop port|
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+C= Control bit
+</code></pre>
 <li>We could use the rest bits to store a second port number. We use the lowest 8 bits to store the port number of the service replica on server0 and the next lowest 8 bit for port number of server1.
-<pre>
-int port : ?0000000  00000000   00000000     00000000
-           unchanged indicator  portB 8bits  portA 8bits
-                     portB used
-</pre>
+<pre><code>
+int port
+               3               2               1               0
+ 7 6 5 4 3 2 1 0 7 6 5 4 3 2 1 0 7 6 5 4 3 2 1 0 7 6 5 4 3 2 1 0
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|C|                           |I| HextHop port 2| HextHop port 1|
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+C= Control bit, I= Indicator bit
+</code></pre>
 <li>We randomly pick one port out of two when the engine looks up a LID from the table. <br>
 for example, if we want to load balance between port 1 and port 2, the port number should be:
 <pre>
