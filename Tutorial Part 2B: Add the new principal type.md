@@ -61,14 +61,69 @@ The name, <code>lb.tutorial.xia</code>, recorded on the name server is
 </ul>
 To this end, only on server is accessible if we use the fixed address with conventional principal types. Next, we will add the load balancing principal type to distributed load to both servers.
 
-<li>Add a new forwarding engine: the binary load balancer
+<li>Adding the new principal type LID.<br>
+All the updates should be done in router1.<br>
 <ul>
-We already prepared skeleton codes of a new forwarding engine for you. This source file is identical to the table based forwarding engine we've been using in XIA.
 <li> Login to router1
 <pre>
 ssh -A router1
 </pre>
-All the updates should be done in router1.<br>
+Which XID uses which forwarding engine is defined in <code>/xia-core/etc/click/xia_router_lib.click</code>. <br>
+<li>Open <code>/xia-core/etc/click/xia_router_lib.click</code> to upgrade to the new engine. 
+<ul>
+<li>At line 44:
+<pre>
+c :: XIAXIDTypeClassifier(next AD, next HID, next SID, next CID, next IP, -);
+</pre>
+Change it by inserting <code>next LID</code>, to
+<pre>
+c :: XIAXIDTypeClassifier(next AD, next HID, next SID, next CID, next IP, next LID, -);
+</pre>
+<li>At line 70 and 71:
+<pre>
+rt_AD, rt_HID, rt_SID, rt_CID, rt_IP :: XIAXIDRouteTable($local_addr, $num_ports);
+c => rt_AD, rt_HID, rt_SID, rt_CID, rt_IP, [2]output;
+</pre>
+Tell XIA to use <code>XIANEWXIDRouteTable</code> for LID. Change the code by inserting <code>rt_LID :: XIANEWXIDRouteTable($local_addr, $num_ports);</code> in the middle line and add <code>rt_LID</code> to the last line.
+<pre>
+rt_AD, rt_HID, rt_SID, rt_CID, rt_IP :: XIAXIDRouteTable($local_addr, $num_ports);
+rt_LID :: XIANEWXIDRouteTable($local_addr, $num_ports);
+c => rt_AD, rt_HID, rt_SID, rt_CID, rt_IP, rt_LID, [2]output;
+</pre>
+<li>At line 80 or 81
+<pre>
+rt_AD[0], rt_HID[0], rt_SID[0], rt_CID[0], rt_IP[0] -> GPRP;         
+rt_AD[1], rt_HID[1],            rt_CID[1], rt_IP[1] -> XIANextHop -> check_dest;
+                     rt_SID[1]                      -> XIANextHop -> XIAPaint($DESTINED_FOR_LOCALHOST) -> [1]output;
+rt_AD[2], rt_HID[2], rt_SID[2], rt_CID[2], rt_IP[2] -> consider_next_path;
+rt_AD[3], rt_HID[3],            rt_CID[3], rt_IP[3] -> Discard;
+                     rt_SID[3]                      -> [3]output;
+rt_AD[4], rt_HID[4], rt_SID[4], rt_CID[4], rt_IP[4] -> x; // xcmp redirect message
+</pre>
+Added rt_LID[0,1,2,3,4] to the first, second, fourth, fifth, and seventh line. Change it to
+<pre>
+rt_AD[0], rt_HID[0], rt_SID[0], rt_CID[0], rt_IP[0], rt_LID[0] -> GPRP;         
+rt_AD[1], rt_HID[1], rt_LID[1], rt_CID[1], rt_IP[1] -> XIANextHop -> check_dest;
+                     rt_SID[1]                      -> XIANextHop -> XIAPaint($DESTINED_FOR_LOCALHOST) -> [1]output;
+rt_AD[2], rt_HID[2], rt_SID[2], rt_CID[2], rt_IP[2], rt_LID[2] -> consider_next_path;
+rt_AD[3], rt_HID[3], rt_LID[3], rt_CID[3], rt_IP[3] -> Discard;
+                     rt_SID[3]                      -> [3]output;
+rt_AD[4], rt_HID[4], rt_SID[4], rt_CID[4], rt_IP[4], rt_LID[4] -> x; // xcmp redirect message
+</pre>
+<li> At line 278, add a line of code
+<pre>
+Script(write n/proc/rt_LID.add - $FALLBACK); 
+</pre>
+</ul>
+Save this file.
+<li> Finally, give the new type a unique type number by
+<pre>
+echo "0x50 LID" > /xia-core/etc/xids
+</pre>
+</ul>
+<li>Add a new forwarding engine: the binary load balancer
+<ul>
+We already prepared skeleton codes of a new forwarding engine for you. This source file is identical to the table based forwarding engine we've been using in XIA.
 <li>Design
 <ul>
 <li>The goal of the new engine is to balance the load between two service replicas. 
@@ -135,60 +190,7 @@ return port;
 </pre>
 That is all for the forwarding engine of the new load balancing LID. Save that file.
 </ul>
-<li>Adding the new principal type LID.
-<ul>Which XID uses which forwarding engine is defined in <code>/xia-core/etc/click/xia_router_lib.click</code>. <br>
-<li>Open <code>/xia-core/etc/click/xia_router_lib.click</code> to upgrade to the new engine. 
-<ul>
-<li>At line 44:
-<pre>
-c :: XIAXIDTypeClassifier(next AD, next HID, next SID, next CID, next IP, -);
-</pre>
-Change it by inserting <code>next LID</code>, to
-<pre>
-c :: XIAXIDTypeClassifier(next AD, next HID, next SID, next CID, next IP, next LID, -);
-</pre>
-<li>At line 70 and 71:
-<pre>
-rt_AD, rt_HID, rt_SID, rt_CID, rt_IP :: XIAXIDRouteTable($local_addr, $num_ports);
-c => rt_AD, rt_HID, rt_SID, rt_CID, rt_IP, [2]output;
-</pre>
-Tell XIA to use <code>XIANEWXIDRouteTable</code> for LID. Change the code by inserting <code>rt_LID :: XIANEWXIDRouteTable($local_addr, $num_ports);</code> in the middle line and add <code>rt_LID</code> to the last line.
-<pre>
-rt_AD, rt_HID, rt_SID, rt_CID, rt_IP :: XIAXIDRouteTable($local_addr, $num_ports);
-rt_LID :: XIANEWXIDRouteTable($local_addr, $num_ports);
-c => rt_AD, rt_HID, rt_SID, rt_CID, rt_IP, rt_LID, [2]output;
-</pre>
-<li>At line 80 or 81
-<pre>
-rt_AD[0], rt_HID[0], rt_SID[0], rt_CID[0], rt_IP[0] -> GPRP;         
-rt_AD[1], rt_HID[1],            rt_CID[1], rt_IP[1] -> XIANextHop -> check_dest;
-                     rt_SID[1]                      -> XIANextHop -> XIAPaint($DESTINED_FOR_LOCALHOST) -> [1]output;
-rt_AD[2], rt_HID[2], rt_SID[2], rt_CID[2], rt_IP[2] -> consider_next_path;
-rt_AD[3], rt_HID[3],            rt_CID[3], rt_IP[3] -> Discard;
-                     rt_SID[3]                      -> [3]output;
-rt_AD[4], rt_HID[4], rt_SID[4], rt_CID[4], rt_IP[4] -> x; // xcmp redirect message
-</pre>
-Added rt_LID[0,1,2,3,4] to the first, second, fourth, fifth, and seventh line. Change it to
-<pre>
-rt_AD[0], rt_HID[0], rt_SID[0], rt_CID[0], rt_IP[0], rt_LID[0] -> GPRP;         
-rt_AD[1], rt_HID[1], rt_LID[1], rt_CID[1], rt_IP[1] -> XIANextHop -> check_dest;
-                     rt_SID[1]                      -> XIANextHop -> XIAPaint($DESTINED_FOR_LOCALHOST) -> [1]output;
-rt_AD[2], rt_HID[2], rt_SID[2], rt_CID[2], rt_IP[2], rt_LID[2] -> consider_next_path;
-rt_AD[3], rt_HID[3], rt_LID[3], rt_CID[3], rt_IP[3] -> Discard;
-                     rt_SID[3]                      -> [3]output;
-rt_AD[4], rt_HID[4], rt_SID[4], rt_CID[4], rt_IP[4], rt_LID[4] -> x; // xcmp redirect message
-</pre>
-<li> At line 278, add a line of code
-<pre>
-Script(write n/proc/rt_LID.add - $FALLBACK); 
-</pre>
-</ul>
-Save this file.
-<li> Finally, give the new type a unique type number by
-<pre>
-echo "0x50 LID" > /xia-core/etc/xids
-</pre>
-</ul>
+
 <li>Compile and restart the network<br>
 On router1
 <pre>
