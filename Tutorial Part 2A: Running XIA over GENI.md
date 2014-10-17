@@ -64,7 +64,7 @@ It will look like:
 <ul>
 <li>Run tcpdump on <code>router1</code>.
 <pre>
-sudo tcpdump -i eth1 "not ether dst ff:ff:ff:ff:ff:ff"
+sudo tcpdump -i `ifconfig | awk '/10.10.3.1/ {print $1}' RS="\n\n"` "not ether dst ff:ff:ff:ff:ff:ff"
 </pre>
 This monitors all traffic between <code>router1</code> and <code>server0</code>, ignoring broadcast traffic.
 
@@ -107,7 +107,7 @@ Note the many CIDs with "self" routes indicating the content is cached in <code>
 
 <li>Relaunch tcpdump on <code>router1</code>
 <pre>
-sudo tcpdump -i eth1 "not ether dst ff:ff:ff:ff:ff:ff"
+sudo tcpdump -i `ifconfig | awk '/10.10.3.1/ {print $1}' RS="\n\n"` "not ether dst ff:ff:ff:ff:ff:ff"
 </pre>
 
 <li>Transfer the file again on <code>host0</code>.
