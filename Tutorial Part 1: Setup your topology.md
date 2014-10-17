@@ -32,6 +32,7 @@ readyToLogin slicename --useSliceAggregates --no-keys
 </pre>
 
 If the network is building you should see some lines with "changing" like the one below
+<br>
 [[XIA-changing.jpg |thumb|right|alt text| readyToLogin output]]
 
 </ol>
