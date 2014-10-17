@@ -19,19 +19,11 @@ We will go through the following steps
 <ol>
 <li>Bring up two replicas of a simple UDP based service.
 <ul>
-<li>Login to server0
-<pre>
-ssh -A server0
-</pre>
-<li>Start the simple GetTimeOfDay service
+<li>Start the simple GetTimeOfDay service in <code>server0</code> window.
 <pre>
 nohup /xia-core/tutorial/lb_server &
 </pre>
-<li>Login to host0 to see it working
-<pre>
-ssh -A host0
-</pre>
-then executing
+<li>executing this in <code>host0</code> window.
 <pre>
 /xia-core/tutorial/lb_client
 </pre>
@@ -47,7 +39,7 @@ The client side will print the response of date and time
 <pre>
 server0: Wed Oct 15 20:27:12 2014 GMT
 </pre>
-<li>Bring up another replica of that service on server1
+<li>Bring up another replica of that service on <code>server1</code> in a new window
 <pre>
 ssh -A server1
 </pre>
