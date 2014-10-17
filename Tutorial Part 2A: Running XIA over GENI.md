@@ -41,6 +41,7 @@ ssh -A router1
 cd /xia-core
 tutorial/xboot
 </pre>
+Once you see many lines that say "running" at the end, hit enter.
 
 <li>Examine the routing table
 <pre>
