@@ -66,9 +66,9 @@ Which XID uses which forwarding engine is defined in <code>/xia-core/etc/click/x
 c :: XIAXIDTypeClassifier(next AD, next HID, next SID, next CID, next IP, -);
 </samp><br><br>
 Change it by inserting <code>next LID</code>, to
-<pre>
+<pre><code>
 c :: XIAXIDTypeClassifier(next AD, next HID, next SID, next CID, next IP, next LID, -);
-</pre>
+</code></pre>
 This step basically tells XIA to identify the new XID type. 
 <li>At line 70 and 71:
 <br><br><samp>
@@ -77,11 +77,11 @@ rt_AD, rt_HID, rt_SID, rt_CID, rt_IP :: XIAXIDRouteTable($local_addr, $num_ports
 c => rt_AD, rt_HID, rt_SID, rt_CID, rt_IP, [2]output;
 </samp><br><br>
 Change the code by inserting <code>rt_LID :: XIANEWXIDRouteTable($local_addr, $num_ports);</code> in the middle line and add <code>rt_LID</code> to the last line.
-<pre>
+<pre><code>
 rt_AD, rt_HID, rt_SID, rt_CID, rt_IP :: XIAXIDRouteTable($local_addr, $num_ports);
 rt_LID :: XIANEWXIDRouteTable($local_addr, $num_ports);
 c => rt_AD, rt_HID, rt_SID, rt_CID, rt_IP, rt_LID, [2]output;
-</pre>
+</code></pre>
 This code basically tell XIA to use a new routing,<code>XIANEWXIDRouteTable</code>, table for LID. We will define the table later.
 <li>At line 80 or 81
 <br><br><samp>
