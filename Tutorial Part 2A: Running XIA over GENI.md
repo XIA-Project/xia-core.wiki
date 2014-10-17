@@ -43,17 +43,21 @@ tutorial/xboot
 </pre>
 Once you see many lines that say "running" at the end, hit enter.
 
-<li>Examine the routing table
+<li>Examine the routing table on <code>router1</code>
 <pre>
 bin/xroute
 </pre>
 The output should look like the following:
+**TODO** Update screen
 [[tutorial-routes.png |thumb|right|alt text| Routing table]]
-The routing table output shows the routes for each of the 5 default principal types supported by XIA. In Part 2B of the tutorial we will add a new principal type and corresponding route table.
+The routing table output shows the routes for each of the 5 default principal types supported by XIA. Notice specific routes for each device connected directly to <code>router1</code>, as well as some control router (e.g., routes with negative port values) and default routes. In Part 2B of the tutorial we will add a new principal type to this forwarding table.<br>
+<br>
 Run the following command to see the routing table without using human-readable names
 <pre>
 bin/xroute -v
 </pre>
+It will look like:
+**TODO** screenshot
 
 <li>Transfer files using the XIA CID principal type and use fallbacks in the DAG.
 <ul>
