@@ -83,6 +83,11 @@ Transfer a file.<br>
 get sample.txt sample.txt.1
 </pre>
 <li>Note how CID requests have gone through <code>router1</code> to reach <code>server0</code> (by means of the output of tcpdump) **TODO** tcpdump image
+</ul>
+
+
+<li>See the effects of opportunistic caching.
+<ul>
 <li>Note how the network (e.g., <code>router1</code>) has opportunistically cached this content.
 <pre>
 C-c
