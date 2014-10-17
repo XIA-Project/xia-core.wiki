@@ -48,8 +48,8 @@ Once you see many lines that say "running" at the end, hit enter.
 bin/xroute
 </pre>
 The output should look like the following:
-**TODO** Update screen
-[[tutorial-routes.png |thumb|right|alt text| Routing table]]
+
+[[XIA-router1-fib.png |thumb|right|alt text| Routing table]]
 The routing table output shows the routes for each of the 5 default principal types supported by XIA. Notice specific routes for each device connected directly to <code>router1</code>, as well as some control router (e.g., routes with negative port values) and default routes. In Part 2B of the tutorial we will add a new principal type to this forwarding table.<br>
 <br>
 Run the following command to see the routing table without using human-readable names
@@ -57,7 +57,7 @@ Run the following command to see the routing table without using human-readable 
 bin/xroute -v
 </pre>
 It will look like:
-**TODO** screenshot
+[[XIA-router1-fib-v.png |thumb|right|alt text| Routing table -v]]
 
 <li>We're going to transfer a file from <code>server0</code> to <code>host0</code> using an ftp-like protocol. To do this over XIA, we first send a request to an service (SID) residing on <code>sever0</code> that returns us a list of content (CIDs) to fetch. We then request these CIDs from the network (providing a fallback to the HID for <code>server0</code>). Since the network does not know about these CIDs, the fallback to <code>server0</code> is used and the content is returned from <code>server0</code>. Thus all content is transferred from <code>server0</code>. We will verify this by using tcpdump on the link between <code>router1</code> and <code>server1</code>.
 
