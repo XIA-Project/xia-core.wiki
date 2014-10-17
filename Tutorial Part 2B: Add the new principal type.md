@@ -198,14 +198,16 @@ cd /xia-core
 make
 tutorial/xnode restart
 </pre>
-<li>Use this new engine: add route<br>
+
+<li>Use this new engine: add route
+<ul>
 Now the new LID is deployed. We need to add routes telling router1 there are two service replicas.<br>
 We know server0 connects to port <code>1</code> of router1 and server1 connects to port <code>2</code>. Then our hybrid port number should be 
 <pre>
 int port = 00000000 00000001  00000010  00000001 = 66049
            unused   two ports portB = 2 portA = 1
 </pre>
-Hence we add a new route of the LID we use with a port number <code>66049</code>. We just choose a handy value for the LID we want to use.
+<li> Hence we add a new route of the LID we use with a port number <code>66049</code>. We just choose a handy value for the LID we want to use.
 <pre>
 /xia-core/bin/xroute -a router1,LID,LID:0f00000000000000000000000000000123456789,66049
 </pre>
@@ -224,13 +226,6 @@ LID   (default)                                     -7 (fallback) 00000000
 LID   lid:0f00000000000000000000000000000123456789  66049 (2|1)   00000000 
 </pre>
 That <code>(2|1)</code> means your LID <code>lid:0f00000000000000000000000000000123456789</code> is balancing the load between port 1 and 2. We already prepared the script to print both ports for you.
-
-<li>Using the LID to access your service<br>
-<ul>
-<li>Now we login to host0.
-<pre>
-ssh -A host0
-</pre>
 <li>We want the client to reach the service replicas via the load balancing LID. So we update the name <code>lb.tutorial.xia</code>, associating it with a new DAG
 <pre>
 /xia-core/tutorial/addname lb.tutorial.xia "DAG 3 0 - AD:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 3 2 - LID:0f00000000000000000000000000000123456789 3 - HID:6666666666666666666666666666666666666666 1 3 - SID:0f00000000000000000000000000000123456789"
@@ -240,12 +235,21 @@ This DAG basically means that to reach that Service ID (SID), one needs to go to
 [[new_LID_DAG.png|thumb|right|alt text| LID DAG]]
 
 If the servers want clients to use the LID, they should use this DAG at the first place. But in this tutorial, we just update it for them.
+</ul>
+
+<li>Using the LID to access your service<br>
+<ul>
+<li>Now we login to host0.
+<pre>
+ssh -A host0
+</pre>
 
 <li>Finally we verify the LID by running the lb_client multiple times
 <pre>
 /xia-core/tutorial/lb_client
 </pre>
 You should see that about 50% of the requests are served by server0, the other 50% are served by server1.
+</ul>
 </ol>
 
 [[Tutorial Part 3: Cleanup]]
