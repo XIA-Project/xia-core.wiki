@@ -59,34 +59,44 @@ bin/xroute -v
 It will look like:
 **TODO** screenshot
 
-<li>Transfer files using the XIA CID principal type and use fallbacks in the DAG.
+<li>We're going to transfer a file from <code>server0</code> to <code>host0</code> using an ftp-like protocol. To do this over XIA, we first send a request to an service (SID) residing on <code>sever0</code> that returns us a list of content (CIDs) to fetch. We then request these CIDs from the network (providing a fallback to the HID for <code>server0</code>). Since the network does not know about these CIDs, the fallback to <code>server0</code> is used and the content is returned from <code>server0</code>. Thus all content is transferred from <code>server0</code>. We will verify this by using tcpdump on the link between <code>router1</code> and <code>server1</code>.
+
 <ul>
 <li>Run tcpdump on <code>router1</code>.
 <pre>
 sudo tcpdump -i eth1 "not ether dst ff:ff:ff:ff:ff:ff"
 </pre>
+This monitors all traffic between <code>router1</code> and <code>server0</code>, ignoring broadcast traffic.
+
 <li>Open a new terminal window, log into <code>server0</code> and start the <code>xftp_basic_server</code>.
 <pre>
 ssh server0
 cd /xia-core/applications/example
 ./xftp_basic_server
 </pre>
- <li>Open a new terminal window, log into <code>host0</code> and start the <code>ftp_basic_client</code>.
+
+<li>Open a new terminal window, log into <code>host0</code> and start the <code>ftp_basic_client</code>.
 <pre>
 ssh host0
 cd /xia-core/applications/example
 ./xftp_basic_client
 </pre>
-Transfer a file.<br>
-<strong>NOTE:</strong> The first time the file is transferred, it will be cached at intervening routers and on the destination host in case it will be requested again.
+<li>Transfer a file.<br>
 <pre>
 get sample.txt sample.txt.1
 </pre>
-<li>Note how CID requests have gone through <code>router1</code> to reach <code>server0</code> (by means of the output of tcpdump) **TODO** tcpdump image
+<li>Close tcpdump on <code>router1</code>
+<pre>
+C-c
+</pre> 
+**TODO** tcpdump image
+Note how CID requests have gone through <code>router1</code> to reach <code>server0</code> by looking at the number of packets transmitted.
 </ul>
 
 
 <li>See the effects of opportunistic caching.
+<strong>NOTE:</strong> The first time the file is transferred, it will be cached at intervening routers and on the destination host in case it will be requested again.
+
 <ul>
 <li>Note how the network (e.g., <code>router1</code>) has opportunistically cached this content.
 <pre>
