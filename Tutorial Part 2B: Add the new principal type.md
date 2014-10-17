@@ -25,7 +25,7 @@ ssh -A server0
 </pre>
 <li>Start the simple GetTimeOfDay service
 <pre>
-nohup /xia-net/tutorial/lb_server &
+nohup /xia-core/tutorial/lb_server &
 </pre>
 <li>Login to host0 to see it working
 <pre>
@@ -33,7 +33,7 @@ ssh -A host0
 </pre>
 then executing
 <pre>
-/xia-net/tutorial/lb_client
+/xia-core/tutorial/lb_client
 </pre>
 The server side will print the DAG (address) of the client:
 <pre>
@@ -52,7 +52,7 @@ server0: Wed Oct 15 20:27:12 2014 GMT
 ssh -A server1
 </pre>
 <pre>
-nohup /xia-net/tutorial/lb_server &
+nohup /xia-core/tutorial/lb_server &
 </pre>
 Now you can see from host0 the service replica on server1 responds all the request because it overwrite the service ID record on the name server. <br>
 
