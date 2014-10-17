@@ -21,32 +21,33 @@ We will go through the following steps
 <ul>
 <li>Start the simple GetTimeOfDay service in <code>server0</code> window.
 <pre>
-nohup /xia-core/tutorial/lb_server &
+/xia-core/tutorial/lb_server &
 </pre>
 <li>executing this in <code>host0</code> window.
 <pre>
 /xia-core/tutorial/lb_client
 </pre>
+The client side will print the response of date and time:
+<br><br><samp>
+server0: Wed Oct 15 20:27:12 2014 GMT
+</samp><br><br>
 The server side will print the DAG (address) of the client:
-<pre>
+<br><br><samp>
 request from:
 DAG 0 - 
 AD:1000000000000000000000000000000000000000 1 - 
 HID:0000000000000000000000000000000000000000 2 - 
-SID:30000ff0000000000000000000000000c8c1f026
-</pre>
-The client side will print the response of date and time
-<pre>
-server0: Wed Oct 15 20:27:12 2014 GMT
-</pre>
+SID:30000ff0000000000000000000000000c8c1f026 (This SID is random)
+</samp><br><br>
 <li>Bring up another replica of that service on <code>server1</code> in a new window
 <pre>
 ssh -A server1
 </pre>
+Then
 <pre>
-nohup /xia-core/tutorial/lb_server &
+/xia-core/tutorial/lb_server &
 </pre>
-Now you can see from host0 the service replica on server1 responds all the request because it overwrite the service ID record on the name server. <br>
+Now you can see from <code>host0</code> the service replica on server1 responds all the request because it overwrite the service ID record on the name server. <br>
 
 The name, <code>lb.tutorial.xia</code>, recorded on the name server is
 [[SID_DAG_conventional.png |thumb|right|alt text| SID DAG]]
@@ -54,19 +55,16 @@ The name, <code>lb.tutorial.xia</code>, recorded on the name server is
 To this end, only on server is accessible if we use the fixed address with conventional principal types. Next, we will add the load balancing principal type to distributed load to both servers.
 
 <li>Adding the new principal type LID.<br>
-All the updates should be done in router1.<br>
+All the updates should be done in <code>router1</code>.<br>
 <ul>
-<li> Login to router1
-<pre>
-ssh -A router1
-</pre>
+<li> Login to <code>router1</code>
 Which XID uses which forwarding engine is defined in <code>/xia-core/etc/click/xia_router_lib.click</code>. <br>
 <li>Open <code>/xia-core/etc/click/xia_router_lib.click</code> to upgrade to the new engine. 
 <ul>
 <li>At line 44:
-<pre>
+<br><br><samp>
 c :: XIAXIDTypeClassifier(next AD, next HID, next SID, next CID, next IP, -);
-</pre>
+</samp><br><br>
 Change it by inserting <code>next LID</code>, to
 <pre>
 c :: XIAXIDTypeClassifier(next AD, next HID, next SID, next CID, next IP, next LID, -);
