@@ -24,6 +24,16 @@ omni createslice slicename
 <pre>
 omni createsliver -a agg-nickname slicename https://raw.githubusercontent.com/XIA-Project/GENI/master/xiatutorial.rspec
 <pre>
+
+<li>Check the status of your sliver<br>
+Creating the XIA network will take approximately 15 minutes.
+<pre>
+readyToLogin slicename --useSliceAggregates --no-keys
+</pre>
+
+If the network is building you should see some lines with "changing" like the one below
+[[XIA-changing.jpg |thumb|right|alt text| readyToLogin output]]
+
 </ol>
 
 Next [[Tutorial Part 2A: Running XIA over GENI]]
