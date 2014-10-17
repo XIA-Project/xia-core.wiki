@@ -150,25 +150,26 @@ C= Control bit, I= Indicator bit
 for example, if we want to load balance between port 1 and port 2, the port number should be:
 <pre>
 int port = 00000000 00000001  00000010  00000001 = 66049
-                    two ports portB = 2 portA = 1
+                    two ports port2 = 2 port1 = 1
 </pre>
 </ul>
 Next we implement this idea.
 <li>We open the file <code>/xia-core/click/elements/xia/xianewxidroutetable.cc</code> for editing. Go to line 582 in that source file
-<pre>
-/* GENI TUTORIAL: EDIT BEGIN
-* route entry found
-* start forwarding
-*/
-XIARouteData *xrd = (*it).second;
-int port = xrd->port;
-// check if outgoing packet
-if(xrd->port != DESTINED_FOR_LOCALHOST && xrd->port != FALLBACK && xrd->nexthop != NULL) {
-    p->set_nexthop_neighbor_xid_anno(*(xrd->nexthop));
-}
-return port;
-/* GENI TUTORIAL: EDIT END
-*/
+<br><br><samp>
+/* GENI TUTORIAL: EDIT BEGIN<br>
+* route entry found<br>
+* start forwarding<br>
+*/<br>
+XIARouteData *xrd = (*it).second;<br>
+int port = xrd->port;<br>
+// check if outgoing packet<br>
+if(xrd->port != DESTINED_FOR_LOCALHOST && xrd->port != FALLBACK && xrd->nexthop != NULL) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;p->set_nexthop_neighbor_xid_anno(*(xrd->nexthop));<br>
+}<br>
+return port;<br>
+/* GENI TUTORIAL: EDIT END<br>
+*/<br>
+<samp><br><br>
 </pre>
 <li>We assume the hybrid port variable is set by some routing protocol and here we just try to interpret it.
 <li>The basic logic goes like this
@@ -177,7 +178,10 @@ IF port &lt; (1&lt;&lt;16) THEN only portA is used, just select it
 ELSE both portA and portB are used, randomly choose one from them
 </pre>
 <li>The C code of such logic is
-<pre>
+<pre><code>
+XIARouteData *xrd = (*it).second;
+int port = xrd->port;
+// check if outgoing packet
 if(port &lt; (1&lt;&lt;16) && xrd->port != DESTINED_FOR_LOCALHOST && xrd->port != FALLBACK && xrd->nexthop != NULL) {
     p->set_nexthop_neighbor_xid_anno(*(xrd->nexthop));
 }
@@ -195,7 +199,7 @@ else if (port >= (1&lt;&lt;16)){
     click_chatter("go to port %d", port);
 }
 return port;
-</pre>
+</code></pre>
 That is all for the forwarding engine of the new load balancing LID. Save that file.
 </ul>
 
@@ -212,13 +216,13 @@ Now the new LID is deployed. We need to add routes telling router1 there are two
 We know server0 connects to port <code>1</code> of router1 and server1 connects to port <code>2</code>. Then our hybrid port number should be 
 <pre>
 int port = 00000000 00000001  00000001  00000000 = 65792
-           unused   two ports portB = 1 portA = 0
+           0s       two ports port2 = 1 port1 = 0
 </pre>
 <ul>
 <li> Hence we add a new route of the LID we use with a port number <code>65792</code>. We just choose a handy value for the LID we want to use.
-<pre>
+<pre><code>
 /xia-core/bin/xroute -a router1,LID,LID:0f00000000000000000000000000000123456789,65792
-</pre>
+</code></pre>
 Then we will see the route is added into router1
 <pre>
 /xia-core/bin/xroute
