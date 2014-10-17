@@ -58,7 +58,7 @@ bin/xroute -v
 <ul>
 <li>Run tcpdump on <code>router1</code>.
 <pre>
-sudo tcpdump -i eth1
+sudo tcpdump -i eth1 "not ether dst ff:ff:ff:ff:ff:ff"
 </pre>
 <li>Open a new terminal window, log into <code>server0</code> and start the <code>xftp_basic_server</code>.
 <pre>
@@ -86,9 +86,9 @@ bin/xroute
 **TODO** screenshot
 <li>Relaunch tcpdump on <code>router1</code>
 <pre>
-sudo tcpdump -i eth1
+sudo tcpdump -i eth1 "not ether dst ff:ff:ff:ff:ff:ff"
 </pre
-<li>Transfer the file again (requesting from <code>host0</code)) and note how caching speeds up the process.
+<li>Transfer the file again (requesting from <code>host0</code>) and note how caching speeds up the process.
 <pre>
 get sample.txt sample.txt.2
 </pre>
