@@ -203,13 +203,13 @@ tutorial/xnode restart
 Now the new LID is deployed. We need to add routes telling router1 there are two service replicas.<br>
 We know server0 connects to port <code>1</code> of router1 and server1 connects to port <code>2</code>. Then our hybrid port number should be 
 <pre>
-int port = 00000000 00000001  00000010  00000001 = 66049
-           unused   two ports portB = 2 portA = 1
+int port = 00000000 00000001  00000001  00000000 = 65792
+           unused   two ports portB = 1 portA = 0
 </pre>
 <ul>
-<li> Hence we add a new route of the LID we use with a port number <code>66049</code>. We just choose a handy value for the LID we want to use.
+<li> Hence we add a new route of the LID we use with a port number <code>65792</code>. We just choose a handy value for the LID we want to use.
 <pre>
-/xia-core/bin/xroute -a router1,LID,LID:0f00000000000000000000000000000123456789,66049
+/xia-core/bin/xroute -a router1,LID,LID:0f00000000000000000000000000000123456789,65792
 </pre>
 Then we will see the route is added into router1
 <pre>
@@ -223,7 +223,7 @@ TYPE  XID                                           PORT          FLAGS    NEXT 
 
 ...
 LID   (default)                                     -7 (fallback) 00000000 
-LID   lid:0f00000000000000000000000000000123456789  66049 (2|1)   00000000 
+LID   lid:0f00000000000000000000000000000123456789  65792 (1|0)   00000000 
 </pre>
 That <code>(2|1)</code> means your LID <code>lid:0f00000000000000000000000000000123456789</code> is balancing the load between port 1 and 2. We already prepared the script to print both ports for you.
 <li>We want the client to reach the service replicas via the load balancing LID. So we update the name <code>lb.tutorial.xia</code>, associating it with a new DAG
