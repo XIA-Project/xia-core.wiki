@@ -252,9 +252,18 @@ If the servers want clients to use the LID, they should use this DAG at the firs
 <li>Using the LID to access your service<br>
 <ul>
 <li>Now we login to host0.
+<li>Declear the new LID number.
+<pre>
+cd /xia-core
+echo "0x50 LID" > /xia-core/etc/xids
+</pre>
+<li>Restart the local network stack on host0 to make it effective.
+<pre>
+tutorial/xnode restart
+</pre>
 <li>Finally we verify the LID by running the lb_client multiple times
 <pre>
-/xia-core/tutorial/lb_client
+tutorial/lb_client
 </pre>
 You should see that about 50% of the requests are served by server0, the other 50% are served by server1.
 </ul>
