@@ -31,6 +31,10 @@ readyToLogin <slicename> --useSliceAggregates -o slicename
 mv ./sshconfig.txt ~/.ssh/config
 </pre>
 </ul>
+<li>Add private key (associated with your public key on the GENI portal) to ssh-agent so ssh can forward your credentials.
+<pre>
+ssh-add /path/to/private_key
+</pre>
 <li>Log into router1<br>
 <pre>
 ssh -A router1
