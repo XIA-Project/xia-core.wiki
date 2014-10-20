@@ -219,9 +219,9 @@ int port = 00000000 00000001  00000001  00000000 = 65792
            0s       two ports port2 = 1 port1 = 0
 </pre>
 <ul>
-<li> Hence we add a new route of the LID we use with a port number <code>65792</code>. We just choose a handy value for the LID we want to use.
+<li> Hence we add a new route of the LID we use with a port number <code>65792</code>. You can use any LID for the time being. We just pick a handy one for you.
 <pre><code>
-/xia-core/bin/xroute -a router1,LID,LID:0f00000000000000000000000000000123456789,65792
+/xia-core/bin/xroute -a router1,LID,LID:0e00000000000000000000000000009876543210,65792
 </code></pre>
 Then we will see the route is added into router1
 <pre>
@@ -235,12 +235,12 @@ TYPE  XID                                           PORT          FLAGS    NEXT 
 
 ...
 LID   (default)                                     -7 (fallback) 00000000 
-LID   lid:0f00000000000000000000000000000123456789  65792 (1|0)   00000000 
+LID   lid:0e00000000000000000000000000009876543210  65792 (1|0)   00000000 
 <code></pre>
-That <code>(1|0)</code> means your LID <code>lid:0f00000000000000000000000000000123456789</code> is balancing the load between port 0 and 1. We already prepared the script to print both ports for you.
+That <code>(1|0)</code> means your LID <code>lid:0e00000000000000000000000000009876543210</code> is balancing the load between port 0 and 1. We already prepared the script to print both ports for you.
 <li>We want the client to reach the service replicas via the load balancing LID. So we update the name <code>lb.tutorial.xia</code>, associating it with a new DAG
 <pre><code>
-/xia-core/tutorial/addname lb.tutorial.xia "DAG 3 0 - AD:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 3 2 - LID:0f00000000000000000000000000000123456789 3 - HID:6666666666666666666666666666666666666666 3 1 - SID:0f00000000000000000000000000000123456789"
+/xia-core/tutorial/addname lb.tutorial.xia "DAG 3 0 - AD:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 3 2 - LID:0e00000000000000000000000000009876543210 3 - HID:6666666666666666666666666666666666666666 3 1 - SID:0f00000000000000000000000000000123456789"
 </code></pre>
 This DAG basically means that to reach that Service ID (SID), one needs to go to router1 first (AD,HID), then use Load balancing ID (LID) to choose which service replica (SID) to go to.
 
