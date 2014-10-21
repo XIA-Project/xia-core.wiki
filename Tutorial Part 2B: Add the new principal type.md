@@ -204,7 +204,7 @@ else if (port >= (1&lt;&lt;16)){
 }
 return port;
 </code></pre>
-That is all for the forwarding engine of the new load balancing LID. Save that file.
+That is all for the forwarding engine of the new load balancing LID. Save that file. (If you have no time updating this file you can just <code>cp /xia-core/tutorial/xianewxidroutetable.cc /xia-core/click/elements/xia/xianewxidroutetable.cc</code> to use the file we prepared for you.)
 </ul>
 
 <li>Compile and restart the network<br>
