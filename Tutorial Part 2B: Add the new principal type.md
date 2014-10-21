@@ -230,6 +230,8 @@ router1
 TYPE  XID                                           PORT          FLAGS    NEXT HOP
 ------------------------------------------------------------------------------------------------------------------------
 ...
+AD    AD_NAMESERVER                                  0            0000ffff HID_ROUTER0
+...
 HID   HID_SERVER1                                    2            0000ffff HID_SERVER1
 HID   HID_SERVER0                                    1            0000ffff HID_SERVER0
 ...
@@ -255,12 +257,18 @@ It should show
 router1
 TYPE  XID                                           PORT          FLAGS    NEXT HOP
 ---------------------------------------------------------------------------------------
-
+...
+AD    AD_NAMESERVER                                  0            0000ffff HID_ROUTER0
 ...
 LID   (default)                                     -7 (fallback) 00000000 
 LID   lid:0e00000000000000000000000000009876543210  65792 (1|0)   00000000 
 <code></pre>
-That <code>(1|0)</code> means your LID <code>lid:0e00000000000000000000000000009876543210</code> is balancing the load between port 0 and 1. We already prepared the script to print both ports for you.
+That <code>(1|0)</code> means your LID <code>lid:0e00000000000000000000000000009876543210</code> is balancing the load between port 0 and 1. We already prepared the script to print both ports for you.<br>
+If <code> AD_NAMESERVER</code> is not shown in the routing table. you need to login to <code>router0</code> to restart that node
+<pre>
+ssh router0
+/xia-core/tutorial/xnode restart
+</pre>
 </ul>
 
 <li>Using the LID to access your service<br>
