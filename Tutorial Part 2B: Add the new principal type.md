@@ -217,10 +217,29 @@ tutorial/xnode restart
 
 <li>Use this new engine: add route
 Now the new LID is deployed. We need to add routes telling router1 there are two service replicas.<br>
-We know server0 connects to port <code>1</code> of router1 and server1 connects to port <code>2</code>. Then our hybrid port number should be 
+If we know server0 connects to port <code>0</code> of router1 and server1 connects to port <code>1</code>. Then our hybrid port number should be 
 <pre>
 int port = 00000000 00000001  00000001  00000000 = 65792
            0s       two ports port2 = 1 port1 = 0
+</pre>
+Use <code>bin/xroute</code> to tell which two ports of server0 and server1 should use.
+<pre><code>
+router1:/xia-core$ bin/xroute
+XIA Route version 0.9
+router1
+TYPE  XID                                           PORT          FLAGS    NEXT HOP
+------------------------------------------------------------------------------------------------------------------------
+...
+HID   HID_SERVER1                                    2            0000ffff HID_SERVER1
+HID   HID_SERVER0                                    1            0000ffff HID_SERVER0
+...
+</code></pre>
+In this case we should use port 1 and port 2.
+
+<pre>
+port (1|2) = 66049
+port (1|0) = 65792
+port (2|0) = 66048
 </pre>
 <ul>
 <li> Hence we add a new route of the LID we use with a port number <code>65792</code>. You can use any LID for the time being. We just pick a handy one for you.
