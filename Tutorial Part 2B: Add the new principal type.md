@@ -58,6 +58,10 @@ To this end, only on server is accessible if we use the fixed address with conve
 All the updates should be done in <code>router1</code>.<br>
 <ul>
 <li> Login to <code>router1</code><br>
+<li> First we fix some permissions.
+<pre>
+sudo chown -R `whoami` /xia-core
+</pre>
 Which XID uses which forwarding engine is defined in <code>/xia-core/etc/click/xia_router_lib.click</code>. <br>
 <li>Open <code>/xia-core/etc/click/xia_router_lib.click</code> to upgrade to the new engine. 
 <ul>
@@ -114,7 +118,7 @@ rt_AD[4], rt_HID[4], rt_SID[4], rt_CID[4], rt_IP[4], rt_LID[4] -> x; // xcmp red
 Script(write n/proc/rt_LID.add - $FALLBACK); 
 </pre>
 </ul>
-Save this file.
+Save this file. (If you have no time updating this file you could just <code>cp /xia-core/tutorial/xia_router_lib.click /xia-core/click/conf/xia_router_lib.click</code> to use the file we prepared for you.)
 <li> Finally, give the new type a unique type number by
 <pre>
 echo "0x50 LID" > /xia-core/etc/xids
@@ -200,7 +204,7 @@ else if (port >= (1&lt;&lt;16)){
 }
 return port;
 </code></pre>
-That is all for the forwarding engine of the new load balancing LID. Save that file.
+That is all for the forwarding engine of the new load balancing LID. Save that file. (If you have no time updating this file you can just <code>cp /xia-core/tutorial/xianewxidroutetable.cc /xia-core/click/elements/xia/xianewxidroutetable.cc</code> to use the file we prepared for you.)
 </ul>
 
 <li>Compile and restart the network<br>
@@ -213,13 +217,34 @@ tutorial/xnode restart
 
 <li>Use this new engine: add route
 Now the new LID is deployed. We need to add routes telling router1 there are two service replicas.<br>
-We know server0 connects to port <code>1</code> of router1 and server1 connects to port <code>2</code>. Then our hybrid port number should be 
+If we know server0 connects to port <code>0</code> of router1 and server1 connects to port <code>1</code>. Then our hybrid port number should be 
 <pre>
 int port = 00000000 00000001  00000001  00000000 = 65792
            0s       two ports port2 = 1 port1 = 0
 </pre>
+Use <code>bin/xroute</code> to tell which two ports of server0 and server1 should use.
+<pre><code>
+router1:/xia-core$ bin/xroute
+XIA Route version 0.9
+router1
+TYPE  XID                                           PORT          FLAGS    NEXT HOP
+------------------------------------------------------------------------------------------------------------------------
+...
+AD    AD_NAMESERVER                                  0            0000ffff HID_ROUTER0
+...
+HID   HID_SERVER1                                    2            0000ffff HID_SERVER1
+HID   HID_SERVER0                                    1            0000ffff HID_SERVER0
+...
+</code></pre>
+In this case we should use port 1 and port 2.
+
+<pre>
+port (1|2) = 66049
+port (1|0) = 65792
+port (2|0) = 66048
+</pre>
 <ul>
-<li> Hence we add a new route of the LID we use with a port number <code>65792</code>. You can use any LID for the time being. We just pick a handy one for you.
+<li> Use one of the three value above according to the ports you get. You can use any LID for the time being. We just pick a handy one for you.
 <pre><code>
 /xia-core/bin/xroute -a router1,LID,LID:0e00000000000000000000000000009876543210,65792
 </code></pre>
@@ -232,21 +257,18 @@ It should show
 router1
 TYPE  XID                                           PORT          FLAGS    NEXT HOP
 ---------------------------------------------------------------------------------------
-
+...
+AD    AD_NAMESERVER                                  0            0000ffff HID_ROUTER0
 ...
 LID   (default)                                     -7 (fallback) 00000000 
 LID   lid:0e00000000000000000000000000009876543210  65792 (1|0)   00000000 
 <code></pre>
-That <code>(1|0)</code> means your LID <code>lid:0e00000000000000000000000000009876543210</code> is balancing the load between port 0 and 1. We already prepared the script to print both ports for you.
-<li>We want the client to reach the service replicas via the load balancing LID. So we update the name <code>lb.tutorial.xia</code>, associating it with a new DAG
-<pre><code>
-/xia-core/tutorial/addname lb.tutorial.xia "DAG 4 0 - AD:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 4 2 - LID:0e00000000000000000000000000009876543210 4 - HID:6666666666666666666666666666666666666666 4 1 3 - HID:3333333333333333333333333333333333333333 4 - SID:0f00000000000000000000000000000123456789"
-</code></pre>
-This DAG basically means that to reach that Service ID (SID), one needs to go to router1 first (AD,HID), then use Load balancing ID (LID) to choose which service replica (SID) to go to and if LID is not supported, go to server0 as a fallback
-
-[[new_LID_DAG.png|thumb|right|alt text| LID DAG]]
-
-If the servers want clients to use the LID, they should use this DAG at the first place. But in this tutorial, we just update it for them.
+That <code>(1|0)</code> means your LID <code>lid:0e00000000000000000000000000009876543210</code> is balancing the load between port 0 and 1. We already prepared the script to print both ports for you.<br>
+If <code> AD_NAMESERVER</code> is not shown in the routing table. you need to login to <code>router0</code> to restart that node
+<pre>
+ssh router0
+/xia-core/tutorial/xnode restart
+</pre>
 </ul>
 
 <li>Using the LID to access your service<br>
@@ -261,6 +283,15 @@ echo "0x50 LID" > /xia-core/etc/xids
 <pre>
 tutorial/xnode restart
 </pre>
+<li>We want the client to reach the service replicas via the load balancing LID. So we update the name <code>lb.tutorial.xia</code>, associating it with a new DAG
+<pre><code>
+/xia-core/tutorial/addname lb.tutorial.xia "DAG 4 0 - AD:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 4 2 - LID:0e00000000000000000000000000009876543210 4 - HID:6666666666666666666666666666666666666666 4 1 3 - HID:3333333333333333333333333333333333333333 4 - SID:0f00000000000000000000000000000123456789"
+</code></pre>
+This DAG basically means that to reach that Service ID (SID), one needs to go to router1 first (AD,HID), then use Load balancing ID (LID) to choose which service replica (SID) to go to and if LID is not supported, go to server0 as a fallback
+
+[[new_LID_DAG.png|thumb|right|alt text| LID DAG]]
+
+If the servers want clients to use the LID, they should use this DAG at the first place. But in this tutorial, we just update it for them.
 <li>Finally we verify the LID by running the lb_client multiple times
 <pre>
 tutorial/lb_client

@@ -9,7 +9,7 @@ In the second segment of this tutorial we'll look at extending XIA with a new pr
 The XIA source code and rspec used for this tutorial can be found at the following locations:
 * [XIA Tutorial source branch](https://github.com/XIA-Project/xia-core/tree/tutorial)
 * [XIA tutorial.rspec file](https://github.com/XIA-Project/GENI/blob/master/xiatutorial.rspec)
-* [XIA Tutorial Slides](https://raw.githubusercontent.com/wiki/XIA-Project/xia-core/GEC-14-Slides.pptx)
+* [XIA Tutorial Slides](https://raw.githubusercontent.com/wiki/XIA-Project/xia-core/GEC-14-Slides-All.pdf)
 
 Notes:
 Normally XIA hosts and ADs are assigned random cryptographically assigned identifiers. To make things easier in the tutorial, we are using demo configurations with easy to read identifiers.
