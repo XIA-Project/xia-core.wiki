@@ -242,7 +242,7 @@ port (1|0) = 65792
 port (2|0) = 66048
 </pre>
 <ul>
-<li> Hence we add a new route of the LID we use with a port number <code>65792</code>. You can use any LID for the time being. We just pick a handy one for you.
+<li> Use one of the three value above according to the ports you get. You can use any LID for the time being. We just pick a handy one for you.
 <pre><code>
 /xia-core/bin/xroute -a router1,LID,LID:0e00000000000000000000000000009876543210,65792
 </code></pre>
