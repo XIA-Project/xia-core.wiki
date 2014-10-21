@@ -58,6 +58,10 @@ To this end, only on server is accessible if we use the fixed address with conve
 All the updates should be done in <code>router1</code>.<br>
 <ul>
 <li> Login to <code>router1</code><br>
+<li> First we fix some permissions.
+<pre>
+sudo chown -R `whoami` /xia-core
+</pre>
 Which XID uses which forwarding engine is defined in <code>/xia-core/etc/click/xia_router_lib.click</code>. <br>
 <li>Open <code>/xia-core/etc/click/xia_router_lib.click</code> to upgrade to the new engine. 
 <ul>
