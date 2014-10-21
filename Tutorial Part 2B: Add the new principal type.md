@@ -242,15 +242,6 @@ LID   (default)                                     -7 (fallback) 00000000
 LID   lid:0e00000000000000000000000000009876543210  65792 (1|0)   00000000 
 <code></pre>
 That <code>(1|0)</code> means your LID <code>lid:0e00000000000000000000000000009876543210</code> is balancing the load between port 0 and 1. We already prepared the script to print both ports for you.
-<li>We want the client to reach the service replicas via the load balancing LID. So we update the name <code>lb.tutorial.xia</code>, associating it with a new DAG
-<pre><code>
-/xia-core/tutorial/addname lb.tutorial.xia "DAG 4 0 - AD:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 4 2 - LID:0e00000000000000000000000000009876543210 4 - HID:6666666666666666666666666666666666666666 4 1 3 - HID:3333333333333333333333333333333333333333 4 - SID:0f00000000000000000000000000000123456789"
-</code></pre>
-This DAG basically means that to reach that Service ID (SID), one needs to go to router1 first (AD,HID), then use Load balancing ID (LID) to choose which service replica (SID) to go to and if LID is not supported, go to server0 as a fallback
-
-[[new_LID_DAG.png|thumb|right|alt text| LID DAG]]
-
-If the servers want clients to use the LID, they should use this DAG at the first place. But in this tutorial, we just update it for them.
 </ul>
 
 <li>Using the LID to access your service<br>
@@ -265,6 +256,15 @@ echo "0x50 LID" > /xia-core/etc/xids
 <pre>
 tutorial/xnode restart
 </pre>
+<li>We want the client to reach the service replicas via the load balancing LID. So we update the name <code>lb.tutorial.xia</code>, associating it with a new DAG
+<pre><code>
+/xia-core/tutorial/addname lb.tutorial.xia "DAG 4 0 - AD:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 4 2 - LID:0e00000000000000000000000000009876543210 4 - HID:6666666666666666666666666666666666666666 4 1 3 - HID:3333333333333333333333333333333333333333 4 - SID:0f00000000000000000000000000000123456789"
+</code></pre>
+This DAG basically means that to reach that Service ID (SID), one needs to go to router1 first (AD,HID), then use Load balancing ID (LID) to choose which service replica (SID) to go to and if LID is not supported, go to server0 as a fallback
+
+[[new_LID_DAG.png|thumb|right|alt text| LID DAG]]
+
+If the servers want clients to use the LID, they should use this DAG at the first place. But in this tutorial, we just update it for them.
 <li>Finally we verify the LID by running the lb_client multiple times
 <pre>
 tutorial/lb_client
