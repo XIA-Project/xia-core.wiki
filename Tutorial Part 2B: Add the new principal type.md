@@ -118,7 +118,7 @@ rt_AD[4], rt_HID[4], rt_SID[4], rt_CID[4], rt_IP[4], rt_LID[4] -> x; // xcmp red
 Script(write n/proc/rt_LID.add - $FALLBACK); 
 </pre>
 </ul>
-Save this file.
+Save this file. (If you have no time updating this file you could just <code>cp /xia_core/tutorial/xia_router_lib.click /xia-core/click/conf/xia_router_lib.click</code> to use the file we prepared for you.)
 <li> Finally, give the new type a unique type number by
 <pre>
 echo "0x50 LID" > /xia-core/etc/xids
