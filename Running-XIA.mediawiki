@@ -10,7 +10,7 @@ We also provide a script, <tt>xianet</tt>, that launches Click with this topolog
 
 '''Running and bootstrapping the sample XIA network'''
 <pre>
- cd /xia-core
+ cd ./xia-core
  bin/xianet start
 </pre>
 
