@@ -79,9 +79,9 @@ Here is a more detailed, step by step description of the rendezvous process:
 * Xtransport generates a control message signed by the HID private key - HID, newMobileHostDAG, timestamp.
 * This message is sent to the rendezvous service control port.
 * On receiving the control message, the rendezvous service:
-* * Verifies the sender's public key included in control message matches the sender's HID.
-* * Verifies that the signature is valid, using the public key in the message.
-* * Verifies that the timestamp is newer than the last seen timestamp from that sender.
-* * Record the new AD that the mobile host has migrated to.
+** Verifies the sender's public key included in control message matches the sender's HID.
+** Verifies that the signature is valid, using the public key in the message.
+** Verifies that the timestamp is newer than the last seen timestamp from that sender.
+** Record the new AD that the mobile host has migrated to.
 
 At this point, if a client tries to connect to a mobile service on the migrated host:
