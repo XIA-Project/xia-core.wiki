@@ -78,10 +78,52 @@ Here is a more detailed, step by step description of the rendezvous process:
 * In turn, XupdateRV() calls into Xtransport in Click with the rendezvous control port DAG.
 * Xtransport generates a control message signed by the HID private key - HID, newMobileHostDAG, timestamp.
 * This message is sent to the rendezvous service control port.
-* On receiving the control message, the rendezvous service:
-** Verifies the sender's public key included in control message matches the sender's HID.
-** Verifies that the signature is valid, using the public key in the message.
-** Verifies that the timestamp is newer than the last seen timestamp from that sender.
-** Record the new AD that the mobile host has migrated to.
+
+On receiving the control message, the rendezvous service:
+* Verifies the sender's public key included in control message matches the sender's HID.
+* Verifies that the signature is valid, using the public key in the message.
+* Verifies that the timestamp is newer than the last seen timestamp from that sender.
+* Record the new AD that the mobile host has migrated to.
 
 At this point, if a client tries to connect to a mobile service on the migrated host:
+* It looks up the mobile service DAG from the name service.
+* The name service returns the DAG with the rendezvous fallback.
+* The client sends a SYN packet to the mobile service with this DAG as the destination.
+* Since the mobile service is not at its home network, the packet takes the fallback path to rendezvous.
+
+The SYN packet now arrives at the host running the rendezvous service:
+* The transport on the rendezvous service host delivers the raw packet to the rendezvous service.
+* The rendezvous service looks up the destination HID from the mobile service destination DAG.
+* It then finds the latest AD known for that mobile host.
+* It replaces the original AD in the destination DAG with the latest known AD for the mobile host.
+* The "last" pointer that indicates the last node traversed in the DAG is reset to start from the beginning.
+* The modified raw packet is then sent back on the network.
+
+On the mobile host:
+* The modified SYN packet arrives at the mobile host and is destined to the mobile service.
+* The transport notices that the destination DAG in the packet is different from the one the service bound to.
+* The transport knows the current AD and the AD used for binding().
+* If the only change between SYN dest DAG and the bound DAG is the current AD vs. bound AD, the DAG is accepted.
+* A new DAGinfo state is created for the connection pair and a signed SYNACK message is generated.
+* The SYNACK contains, the modified DAG, timestamp, signature and public key of the mobile service SID.
+* This special SYNACK with the signed payload is then sent to the client.
+
+On the client:
+* A SYNACK is received from a DAG different from the one that the SYN was sent to.
+* The client looks for the signed payload and retrieves its contents for verification.
+* It verifies that the public key matches the mobile service SID.
+* That the signature is valid using the public key included in the SYNACK.
+* If the signature is valid, the new DAG is accepted as the remote destination.
+* All future packets for this connection go to the new AD where the mobile host is residing.
+
+Notes:
+* If the mobile service host moves before a SYN packet reaches it after rendezvous service modification, the SYN packet will return to the rendezvous service for another modification as long as the TTL doesn't expire.
+* If the TTL does expire the SYN retransmissions on the client may still allow for connection to mobile services that are offline for a short duration of time.
+* The rendezvous service can modify any transport packet, not just SYN. It just turns out that is the only packet that goes through the rendezvous service in practice.
+* In the unlikely event that both the host and service are mobile AND both migrate to a new network at the same time, the active session migration messages won't work but the rendezvous service may be able to help sustain the connection. This has not been tested but should be possible.
+
+## Migration using name service updates - deprecated
+
+The earlier prototype implementation has allowed for mobile service migration to a new network by actively updating the name service when a network change is detected by the XHCP client. Although this approach works well for the prototype, it is not scalable. If the name service is of a global scale, it is not easy to update it quickly, and the rendezvous approach seems like a much better fit to solve this problem.
+
+This functionality was implemented using the XHCP client updates. When the XHCP client notices a new router and registers with a new network, it notifies the name service of the change. The name service would then look for all DAGs using the moved host's HID and update the AD in them to reflect the new network. This involved walking down all the entries in the name service lookup table. This code is now disabled in the intrinsic_security branch that is slated for merge into "develop" branch in early 2015.
