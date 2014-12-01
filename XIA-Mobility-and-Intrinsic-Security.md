@@ -65,3 +65,23 @@ Notes:
 * If both ends moved, they would have to use the rendezvous service to maintain active connection. See below.
 
 ## Mobile service migration using Rendezvous service
+
+We use a rendezvous service to allow migration of hosts running mobile services. The mobile service registers a DAG with a fallback to a rendezvous service. The name service then presents the registered DAG to any clients that wish to connect with the mobile service. If the mobile service is not in its home network, SYN packets take a fallback and reach the rendezvous service. The rendezvous service rewrites the primary path in the SYN packet's destination DAG to reflect the latest known location of the mobile service. The "last" pointer is reset and the packet is sent on the network like a new SYN packet. The mobile service receives the SYN request and notices that it went through a rendezvous service. It verifies the changes in the DAG and returns a SYNACK with a signature confirming that the corresponding client can use this modified new DAG for future packets to the mobile service.
+
+Here is a more detailed, step by step description of the rendezvous process:
+* Mobile host is configured with a resolv.conf with rendezvous service control and data port DAGs.
+* The mobile service receives a DAG with the rendezvous service as a fallback on calling Xgetaddrinfo().
+* It registers this DAG with the name service.
+* At this point, the mobile service is free to migrate to a new AD as long as the rendezvous service is available.
+* On migration to a new AD, the XHCP client on the mobile host notices the change.
+* The XHCP client calls XupdateRV() to notify the rendezvous service of the new AD.
+* In turn, XupdateRV() calls into Xtransport in Click with the rendezvous control port DAG.
+* Xtransport generates a control message signed by the HID private key - HID, newMobileHostDAG, timestamp.
+* This message is sent to the rendezvous service control port.
+* On receiving the control message, the rendezvous service:
+* * Verifies the sender's public key included in control message matches the sender's HID.
+* * Verifies that the signature is valid, using the public key in the message.
+* * Verifies that the timestamp is newer than the last seen timestamp from that sender.
+* * Record the new AD that the mobile host has migrated to.
+
+At this point, if a client tries to connect to a mobile service on the migrated host:
