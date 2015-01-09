@@ -36,6 +36,8 @@ If a mobile host is providing a service, it utilizes a rendezvous service to hel
 
 # Mobility
 
+We implement support for mobility in the XIA prototype at two levels. First, active session migration supports migration of a session between two endpoints as a device/host hosting one of the sessions migrates to a new network. Second, we provide a Rendezvous service for clients to reach a mobile service. This allows a client to reach a service that has moved to a different network after registering itself with the name service using its old address.
+
 ## Active session migration
 For active stream sessions, if a host running the client or the service moves to a new network, the following actions take place:
 * XHCP client on the moved host receives an XHCP beacon from the router in the new network.
