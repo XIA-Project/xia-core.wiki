@@ -1,6 +1,8 @@
 # Intrinsic Security
+Security is intrinsic to the XIA architecture with hash of a host's public key as its address, hash of public key of a service as its identifier and hash of content chunk identifying the data chunk. In the following sections we explain how this intrinsic security is used in the implementation of the XIA prototype at various levels of the system. The current implementation covers usage of intrinsic security between hosts and routers, as well as between services.
+
 ## Host level
-The host level intrinsic security implementation is based on the Accountable Internet Protocol (AIP) paper. When a router facing end hosts receives a packet for the first time from a host, it drops the packet and sends a challenge back to the host. The host in turn responds by signing the challenge with its private key and including its public key with the response. The router verifies the host's response and adds it to the whitelist of allowed hosts.
+The host level intrinsic security implementation is based on the [Accountable Internet Protocol](https://www.cs.cmu.edu/~dga/papers/aip-sigcomm2008.pdf) (AIP) paper. When a router facing end hosts receives a packet for the first time from a host, it drops the packet and sends a challenge back to the host. The host in turn responds by signing the challenge with its private key and including its public key with the response. The router verifies the host's response and adds it to the whitelist of allowed hosts.
 Challenge includes - srcHID, dstHID, interface, Hash_of_pkt, HMAC_using_router_secret
 where,
 * srcHID - HID of the host that sent the packet being challenged.
