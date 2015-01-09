@@ -45,7 +45,7 @@ For active stream sessions, if a host running the client or the service moves to
 * The XHCP client also registers with the new router by sending it a registration request.
 * Finally, the XHCP client calls XupdateAD() to update the transport about this change.
 * The transport updates the local host DAG.
-* Then the transport sends a MIGRATE message to each remote endpoint for each active stream session and temporarily disables retransmission of DATA messages. Only MIGRATE messages will be retransmitted.
+* Then the transport sends a MIGRATE message to each remote endpoint for each active stream session and temporarily disables retransmission of DATA messages. MIGRATE messages will be retransmitted using the same reliable stream protocol that is used for data packets. MIGRATEACK messages are not re-transmitted.
 * The remote ends respond with MIGRATEACK messages indicating receipt of the MIGRATE message.
 * The DATA retransmission is resumed on receiving the MIGRATEACK messages for each of the sessions.
 
