@@ -33,7 +33,6 @@ We have a limited session level intrinsic security implementation that was neede
 
 ## Rendezvous level
 Please see the section [Mobile service migration using rendezvous service](https://github.com/XIA-Project/xia-core/wiki/XIA-Mobility-and-Intrinsic-Security#mobile-service-migration-using-rendezvous-service) below for a description of intrinsic security as it pertains to the rendezvous service.
-If a mobile host is providing a service, it utilizes a rendezvous service to help clients locate the mobile service. When the host moves to a new network, it notifies the rendezvous service of its new location with a control message signed by its HID private key. There is a timestamp included in the control message to discourage replay attacks. Once the control message has been received by the rendezvous service, it modifies the mobile service destination DAG for incoming SYN requests from clients, so the SYN can reach the mobile service. The mobile service in turn verifies the modified DAG for correctness and sends a signed SYNACK with the modified DAG. The client verifies the mobile service signature before accepting the new destination DAG. A detailed description of messages will be provided with the description of the Rendezvous service in the Mobility section below.
 
 # Mobility
 
