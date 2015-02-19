@@ -36,7 +36,8 @@ If a mobile host is providing a service, it utilizes a rendezvous service to hel
 
 # Mobility
 
-We implement support for mobility in the XIA prototype at two levels. First, active session migration supports migration of a session between two endpoints as a device/host hosting one of the sessions migrates to a new network. Second, we provide a Rendezvous service for clients to reach a mobile service. This allows a client to reach a service that has moved to a different network after registering itself with the name service using its old address.
+We implement support for mobility in the XIA prototype at two levels. First, active session migration supports migration of a session between two endpoints as a device/host hosting one of the sessions migrates to a new network. Our approach is fundamentally similar to that described in [An End-to-End Approach to Host Mobility](http://www.ai.mit.edu/projects/oxygen/oxygen-book2001/Section2-Network21/N21-05.pdf).
+ Second, we provide a Rendezvous service for clients to reach a mobile service. This allows a client to reach a service that has moved to a different network after registering itself with the name service using its old address.
 
 ## Active session migration
 For active stream sessions, if a host running the client or the service moves to a new network, the following actions take place:
@@ -68,6 +69,12 @@ Notes:
 * DATA transmission is only suspended on the migrated host. The other end can start sending DATA packets to the migrated host as soon as it receives and verifies the MIGRATE message.
 * If both ends moved, they would have to use the rendezvous service to maintain active connection. See below.
 
+### Differences from An End-to-End Approach to Host Mobility paper
+Here are the key differences in our implementation from the Snoeren paper on which this work is based:
+* Key registration is optional in the paper but our keys are a result of intrinsic security in XIA and are always used to verify migration messages.
+* A special Migrate-OK flag is set in SYN and SYNACK messages for negotiation of migration capability. We allow migration as a default with separate MIGRATE messages.
+* Sequence number in migrate SYN messages is used for supporting migration in the paper, but we have separate MIGRATE and MIGRATEACK transport headers with a message payload that include signatures and timestamp for verification.
+
 ## Mobile service migration using Rendezvous service
 
 We use a rendezvous service to allow migration of hosts running mobile services. The mobile service registers a DAG with a fallback to a rendezvous service. The name service then presents the registered DAG to any clients that wish to connect with the mobile service. If the mobile service is not in its home network, SYN packets take a fallback and reach the rendezvous service. The rendezvous service rewrites the primary path in the SYN packet's destination DAG to reflect the latest known location of the mobile service. The "last" pointer is reset and the packet is sent on the network like a new SYN packet. The mobile service receives the SYN request and notices that it went through a rendezvous service. It verifies the changes in the DAG and returns a SYNACK with a signature confirming that the corresponding client can use this modified new DAG for future packets to the mobile service.
@@ -78,10 +85,7 @@ Here is a more detailed, step by step description of the rendezvous process:
 * It registers this DAG with the name service.
 * At this point, the mobile service is free to migrate to a new AD as long as the rendezvous service is available.
 * On migration to a new AD, the XHCP client on the mobile host notices the change.
-* The XHCP client calls XupdateRV() to notify the rendezvous service of the new AD.
-* In turn, XupdateRV() calls into Xtransport in Click with the rendezvous control port DAG.
-* Xtransport generates a control message signed by the HID private key - HID, newMobileHostDAG, timestamp.
-* This message is sent to the rendezvous service control port.
+* The XHCP client calls XupdateRV() to notify the rendezvous service of the new AD via a control message signed by the HID private key - HID, newMobileHostDAG, timestamp. This control message is currently a datagram message that is transmitted once. It should be sent periodically instead. (TODO)
 
 On receiving the control message, the rendezvous service:
 * Verifies the sender's public key included in control message matches the sender's HID.
@@ -109,7 +113,7 @@ On the mobile host:
 * The transport knows the current AD and the AD used for binding().
 * If the only change between SYN dest DAG and the bound DAG is the current AD vs. bound AD, the DAG is accepted.
 * A new DAGinfo state is created for the connection pair and a signed SYNACK message is generated.
-* The SYNACK contains, the modified DAG, timestamp, signature and public key of the mobile service SID.
+* The SYNACK contains, the modified DAG, timestamp, signature and public key of the mobile service SID. This is essentially the same as Active Service Migration described in the section above.
 * This special SYNACK with the signed payload is then sent to the client.
 
 On the client:
@@ -119,6 +123,7 @@ On the client:
 * That the signature is valid using the public key included in the SYNACK.
 * If the signature is valid, the new DAG is accepted as the remote destination.
 * All future packets for this connection go to the new AD where the mobile host is residing.
+Note: The SYNACK is essentially a MIGRATE message in this case and is processed as such.
 
 Notes:
 * If the mobile service host moves before a SYN packet reaches it after rendezvous service modification, the SYN packet will return to the rendezvous service for another modification as long as the TTL doesn't expire.
