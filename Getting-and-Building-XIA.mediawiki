@@ -60,14 +60,14 @@ git pull
 <br />Create a dynamically linked release build of XIA:
 <pre>
 cd xia-core
-./configure
-make
+./configure [DEBUG]
+make [DEBUG = 1]
 </pre>
 Optional builds:
 <pre>
-make clean   # recursively delete binaries and object files
-make DEBUG=1 # build XIA for use with gdb
-make static  # build XIA statically linked for use on PlanetLab
+configure DEBUG # default to DEBUG mode for all builds
+make clean      # recursively delete binaries and object files
+make DEBUG=1    # build XIA for use with gdb
 </pre>
 
 
