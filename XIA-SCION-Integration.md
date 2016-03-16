@@ -1,6 +1,6 @@
 TBD: insert text on how to get SCION, and goals, etc
 
-== Scion Setup ==
+## Scion Setup
 * Install the SCION tree from github. The SCION repository is private, so you must first get read permission.
 * `export PATH=$PATH:~/.local/bin`
 * `cd scion`
@@ -10,20 +10,20 @@ TBD: insert text on how to get SCION, and goals, etc
 * `sudo cp zoo.cfg zoo.cfg.save`
 * `sudo cp ~/scion/docker/zoo.cfg zoo.cfg`
 
-== XIA setup ==
+## XIA Setup
 * checkout the `xia-scion` branch of the XIA repository
 * build normally
 * configure SCION with the sample topology file
   `bin/xscion scion config`
 
-== running the integration demo ==
+## Running the integration demo
 * start xia: 
 `bin/xscion start [params]`
 This starts XIA with the -S switch, and inserts the SID of the SCION gateway into `etc/resolv.conf`
 * stop xia: `bin/xscion stop`
 * check xia: `bin/xianet check`
 
-== Sample Apps ==
+## Sample Apps
 * run `applications/examples/echoserver` normally
 * `applications/example/echoclient -S`
 * `applications/example/echoclient-simple -S`
