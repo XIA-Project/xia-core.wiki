@@ -1,7 +1,0 @@
-
-'''Supplying an invalid DAG can cause click to crash with an unhandled exception in the Vector class.'''
-<br/>
-Workaround: Make sure you are using correctly formatted DAGs (spaces are important). They should be in the form of:
- RE AD:nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn HID:nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn SID:nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
- or
- RE ( AD:nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn HID:nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn ) CID:nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
