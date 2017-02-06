@@ -22,7 +22,7 @@ A detailed description of the prototype can be found in: [[XIA Prototype Overvie
 
 ==Guide to Using the Prototype==
 
-# [[Getting and Building XIA]]
+# [[Set Up An XIA Environment]]
 # [[Running XIA]]
 # [[Running Sample Applications]]
 # [[Writing XIA Applications]]
