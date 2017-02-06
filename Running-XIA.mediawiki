@@ -57,6 +57,6 @@ Instructions for running XIA on GENI can be found in the [[Running XIA on GENI |
 
 <br /><br />
 {|
-|[[Getting and Building XIA|Previous: Getting and Building XIA]]
+|[[Set Up An XIA Environment|Previous: Set Up An XIA Environment]]
 |[[Running Sample Applications|Next: Running Sample Applications]]
 |}
