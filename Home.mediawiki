@@ -54,7 +54,6 @@ The [[XIA FAQ]] contains answers to commonly asked questions on building and run
 
 == Miscellaneous ==
 * [[XIA Acronyms]] 
-* [[Known Issues]]
 
 == Contact ==
 * Support and general XIA usage questions should be sent to the support address xia-users-help@cs.cmu.edu. This address is monitored by several of the XIA developers and we strive to respond in a timely fashion.
