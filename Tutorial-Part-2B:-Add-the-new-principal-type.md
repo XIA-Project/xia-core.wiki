@@ -1,4 +1,4 @@
-## [[XIA GENI Tutorial Oct 21, 2014]]
+## [[XIA GENI Tutorial]]
 
 ## Add the new principal type: Load Balancing ID (LID)
 
