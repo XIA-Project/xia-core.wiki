@@ -1,4 +1,4 @@
-==XIA 1.0==
+==XIA 2.0==
 Version 1.0 of the eXpressive Internet Architecture (XIA) prototype was released on March 15, 2013. Release notes can be found in the [https://github.com/XIA-Project/xia-core/blob/master/README.md README] file.
 
 ==XIA Overview==
