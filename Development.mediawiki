@@ -1,8 +1,15 @@
+==Prerequisites==
 * [[Set Up An XIA Environment]]
 * [[Running XIA]]
-* [[Sample Applications]]
+
+==Writing XIA Enabled Applications==
 * [[Writing XIA Applications]]
 * [[XIA Interposition Library]]
+
+===Examples===
+* [[Sample Applications]]
 * [[C Example]]
 * [[Python Example]]
+
+==Debugging==
 * [[Debugging]]
