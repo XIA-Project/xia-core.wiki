@@ -50,13 +50,13 @@ Make sure the nameserver DAG in <code>etc/resolv.conf</code> has the IP address 
 You can of course still add the normal flags to any of these, such as -n for nameserver and -f to ignore certain interfaces. If you just run this between two hosts (the server and your laptop), you should only need to run the dual stack host command on each node.
 
 
-==GENI Topologies==
-Instructions for running XIA on GENI can be found in the [[Running XIA on GENI | XIA-on-GENI User Guide]].
-
+===Resources===
+* [[Utilities]]
+* [[Wireshark]]
 
 
 <br /><br />
 {|
 |[[Set Up An XIA Environment|Previous: Set Up An XIA Environment]]
-|[[Running Sample Applications|Next: Running Sample Applications]]
+|[[Running Sample Applications|Next: Sample Applications]]
 |}
