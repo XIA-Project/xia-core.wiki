@@ -1,4 +1,4 @@
-## [[XIA GENI Tutorial Oct 21, 2014]]
+## [[XIA GENI Tutorial]]
 
 ## Requirements
 Please ensure the following are installed and configured correctly before the tutorial session.
