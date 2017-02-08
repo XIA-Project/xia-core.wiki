@@ -58,5 +58,5 @@ You can of course still add the normal flags to any of these, such as -n for nam
 <br /><br />
 {|
 |[[Set Up An XIA Environment|Previous: Set Up An XIA Environment]]
-|[[Running Sample Applications|Next: Sample Applications]]
+|[[Sample Applications|Next: Sample Applications]]
 |}
