@@ -1,4 +1,4 @@
-## [[XIA GENI Tutorial Oct 21, 2014]]
+## [[XIA GENI Tutorial]]
 
 ## Overview
 In this part of the tutorial we will walk you through setting up a simple 5 node topology and then running a simple file transfer across the network. We show how XIA enables opportunistic file caching using Content Identifiers (CIDs) by fetching the same content from (now populated) content caches within the network. We'll see how these transfers work in detail by examining packets on the wire.
