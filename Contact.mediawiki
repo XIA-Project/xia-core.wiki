@@ -1,0 +1,10 @@
+===Web===
+*[http://cs.cmu.edu/~xia XIA] web site
+
+===E-Mail===
+* xia-users-help@cs.cmu.edu: For technical support and prototype usage questions.
+
+===Mailing Lists===
+* [https://mailman.srv.cs.cmu.edu/mailman/listinfo/xia-announce XIA-Announce] is a read-only list for announcements of new XIA releases and events. This list is open to everyone.
+
+* [https://mailman.srv.cs.cmu.edu/mailman/listinfo/xia-users XIA-Users] is an unmoderated general discussion mailing list for XIA. Everyone is welcome to join and participate in the discussion, whether you are an XIA user or developer, or are just curious about to know more about XIA.  This is the place to post ideas, share problems and solutions, and discuss the design and goals of XIA. 
