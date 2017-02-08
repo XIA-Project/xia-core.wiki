@@ -3,5 +3,5 @@
 ### [[Usage|Running XIA]]
 ### [[Development]]
 ### [[Tutorial|XIA GENI Tutorial]]
-### [[Contact|Home#contact]]
+### [[Contact]]
 ### [[Obsolete???]]
