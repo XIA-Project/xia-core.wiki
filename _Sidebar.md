@@ -1,5 +1,5 @@
 ## [[XIA Introduction|Home]]
-## [[Overview|XIA Prototype Overview]]
+## [[Overview|XIA Technical Overview]]
 ## [[Usage|Running XIA]]
 ## [[Development]]
 ## [[Tutorial|XIA GENI Tutorial]]
