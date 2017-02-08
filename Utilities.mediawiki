@@ -1,0 +1,16 @@
+* cachectl - Enable/disable content caching on an XIA host or router
+* psx - get list of XIA system process
+* xarp - manage & display the XIA arp table
+* xdag - print the nodes DAG to stdout
+* xdebug - launch gdb and attach to a running process
+* xianet - start/stop/configure XIA 
+* xinfo - generate a dump of all XIA system data to a text file
+* xlog - manipulate the click log level and output
+* xmakehosts - utility to generate hosts.xia. (uses ssh)
+* xnetstat - display the nodes socket table
+* xroute - display and manage the nodes routing tables
+* xtop - run top with only XIA processes displayed
+* xwrap - run a normal socket application using the XIA interposition library
+* xdocs - launch a browser with the Xsocket API web reference
+* xiaman - Display Xsocket API man pages (for when the xia man direxctory is not in the path)
+
