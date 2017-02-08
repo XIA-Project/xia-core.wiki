@@ -1,2 +1,22 @@
-===[[XIA Prototype Overview]]===
-===[[XIA Mobility and Intrinsic Security]]===
+==[[XIA Prototype Overview]]==
+
+==Features==
+===[[XIA Mobility and Intrinsic Security#mobility | Mobility]]===
+===[[XIA Mobility and Intrinsic Security#intrinsic-security | Intrinsic Security]]===
+==Principal Types==
+===AD===
+===HID===
+===SID===
+===CID===
+===FID===
+===4ID===
+==Protocols==
+===XIP===
+===XStream===
+===XDatagram===
+===XCMP===
+===XARP===
+===NetJoin===
+==Services==
+===routing===
+===name management===
