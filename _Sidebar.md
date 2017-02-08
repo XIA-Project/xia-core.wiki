@@ -2,7 +2,6 @@
 ## [[Overview|XIA Prototype Overview]]
 ## [[Usage|Running XIA]]
 ## [[Development]]
-## [[Debugging]]
 ## [[Tutorial|XIA GENI Tutorial]]
 ## [[Contact|Home#contact]]
 ##[[Obsolete???]]
