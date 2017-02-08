@@ -1,4 +1,4 @@
-## [[Introduction|Home]]
+## [[XIA Introduction|Home]]
 ## [[Overview|XIA Prototype Overview]]
 ## [[Usage|Running XIA]]
 ## [[Development]]
