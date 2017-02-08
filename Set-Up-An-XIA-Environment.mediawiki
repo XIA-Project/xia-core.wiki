@@ -1,6 +1,5 @@
-XIA is currently only distributed in source form. This page describes how to get get and build the code.
-
 ==Build XIA==
+XIA is currently only distributed in source form. This page describes how to get get and build the code.
 
 ===Preferred Platform===
 XIA is developed and has been tested on [https://www.ubuntu.com Ubuntu 16.04] or later. Other Linux distributions may also work but have not been tested.
