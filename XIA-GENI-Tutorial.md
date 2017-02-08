@@ -1,3 +1,5 @@
+**NOTE:** This tutorial was given at the [GENI](http://www.geni.net) conference at Indiana University on Oct 21, 2014. The code used in this tutorial is quite old, but can still be found in the [tutorial branch](https://github.com/XIA-Project/xia-core/tree/tutorial) of the repository. Because the tutorial was specific to the GENI environment, there is a fair amount of information on how to use GENI included.
+
 ## Tutorial Description
 
 In this tutorial, you will configure and run an XIA network and add a new XIA principal type that provides limited load-balancing support.
