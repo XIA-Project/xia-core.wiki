@@ -1,4 +1,14 @@
-## [[XIA Overview|Home#xia-overview]]
+## [[Introduction|Home]]
+## [[Overview|XIA Prototype Overview]]
 ## [[Tutorial|XIA GENI Tutorial]]
+## [[Usage|Running XIA]]
+## Development
+* Core XIA
+* Applications
+* Debugging
+  * Wireshark
+  * gdb
+  * logs
 
-baz
+## Resources
+[[Contact|Home#contact]]
