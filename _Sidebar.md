@@ -1,3 +1,3 @@
-XIA Introduction
+[[XIA Introduction]]
 
 baz
