@@ -1,11 +1,3 @@
-Section: XIA system utilities (1)
-Updated: February 2017
-
-
-------------------------------------------------------------------------
-
-[ ]()
-
 NAME
 ----
 
@@ -33,8 +25,3 @@ show this help message and exit
 **-v**, **--version**
 
 display version number
-
-------------------------------------------------------------------------
-
-This document was created by [man2html](/cgi-bin/man/man2html).
-Time: 21:30:08 GMT, February 13, 2017
