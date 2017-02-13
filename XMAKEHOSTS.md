@@ -1,4 +1,4 @@
-E
+NAME
 ----
 
 xmakehosts - create etc/hosts.xia [ ]()
