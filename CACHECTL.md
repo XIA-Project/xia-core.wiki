@@ -1,6 +1,3 @@
-CACHECTL
-========
-
 Section: XIA system utilities (1)
 Updated: February 2017
 
