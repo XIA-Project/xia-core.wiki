@@ -5,7 +5,7 @@ This WIKI is the main source of documentation for using XIA.
 
 XIA related papers are available on the [http://cs.cmu.edu/~xia/ XIA home page].
 
-Technical documentation for the XIA [http://cs.cmu.edu/~xia/api/ APIs] is also on the internet, but more up to date API documents can be generated locally on XIA nodes. See [] for instructions. 
+Technical documentation for the XIA [http://cs.cmu.edu/~xia/api/ APIs] is also on the internet, but more up to date API documents can be generated locally on XIA nodes. See [Generate-API-Documentation-optional] for instructions. 
 
 
 ==Multi-Node Topologies==
