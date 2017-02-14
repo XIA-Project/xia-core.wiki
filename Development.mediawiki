@@ -46,7 +46,7 @@ sudo bin/xdebug xrouted
 ===Valgrind===
 To run click under valgrind, use the <code>-g</code> switch for <code>xianet</code>.
 
-===Wireshark Plugin===
+===Wireshark for XIA===
 See the [[Wireshark]] page.
 
 ===Logs===
