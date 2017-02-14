@@ -12,19 +12,61 @@ Support for the Network Joining Protocol is not included as it uses Google proto
 
 ==Build Wireshark==
 ===Install dependencies===
+<pre>
+sudo apt-get install autogen autoconf libtool libtool-bin bison byacc flex libpcap-dev libgtk-3-dev
+</pre>
 
 ===Checkout Experimental Wireshark Code===
+<pre>
 git clone https://github.com/XIA-Project/wireshark
-cd woreshark
+cd wireshark
 git checkout xia
+</pre>
 
 ===Build Wireshark===
-
-===Install Wireshark===
-
+<pre>
+cd wireshark
+./autogen.sh
+./configure --with-dumpcap-group=wireshark --enable-setcap-install --with-libcap
+make
+make install
+</pre>
 
 ==Suggested Filters==
-
-===Display Filters===
+XIA Ethernet Protocols
+* XIP 0xc0de
+* XARP 0x9990
+* Xnetj 0x9991
 
 ===Capture Filters===
+Using capture filters will help cut down overall packet trace size.
+
+<pre>
+# all XIA related Traffic
+(ether proto 0xc0de) || (ether proto 0x9990) || (ether proto 0x9991)
+
+# XIA related traffic with broadcasts filtered out
+(ether proto 0xc0de) || (ether proto 0x9990) || (ether proto 0x9991) && !(ether dst ff:ff:ff:ff:ff:ff)
+
+# Just XIP and XARP with no broadcasts (most useful)
+(ether proto 0x9990) || ((ether proto 0xc0de) && !(ether dst ff:ff:ff:ff:ff:ff))
+</pre>
+
+===Display Filters===
+To trim down what is displayed in wireshark
+<pre>
+# all XIP and XARP packets
+xip && xarp
+
+# just streaming packets
+xstream
+
+# just datagram packets
+xdgram
+
+# just xcmp packets
+xcmp
+
+# to eliminate broadcast packets add the following to any of the other display filters
+&& !(eth.dst == ff:ff:ff:ff:ff:ff)
+</pre>
