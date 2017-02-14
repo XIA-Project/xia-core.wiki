@@ -1,5 +1,7 @@
 ==Setup==
 
+[[Set Up An XIA Environment|Build]] XIA on each of the nodes in your network.
+
 ==Online Documentation==
 This WIKI is the main source of documentation for using XIA.
 
@@ -7,15 +9,64 @@ XIA related papers are available on the [http://cs.cmu.edu/~xia/ XIA home page].
 
 Technical documentation for the XIA [http://cs.cmu.edu/~xia/api/ APIs] is also on the internet, but more up to date API documents can be generated locally on XIA nodes. See the [[Set Up An XIA Environment#Generate_API_Documentation | Generate Documentation]] section for instructions. 
 
-==Plan Your Network==
+==Build Your Network==
 
 '''NOTE:''' The current XIA routing code does not support multiple routers per AD. We expect to have a new SDN based routing implementation in the near future that removes this limitation.
 
+The network pictured below will be used for this discussion.
+
 [[simplenetwork.png|Sample Network]]
 
+===Network Interfaces===
+
+Host0
+* ens33 <-> Router0:ens33
+
+Router0
+* ens33 <-> Host0:ens33
+* ens34 <-> Router1:ens33
+
+Router1
+* ens33 <-> Router0:ens34
+* ens34 <-> Router2:ens33
+
+Router2
+* ens33 <-> Router1:ens33
+* ens34 <-> Server0:ens33
+* ens39 <-> Server1:ens33
+
+Server0
+* ens33 <-> Router2:ens34
+
+Server1
+* ens33 <-> Router2:ens39
+
+===Initial Setup===
+The first time the network is run, nodes should be started as described below. After this has been done, nodes can be started and stopped in any order.
+1. Select a router to host the XIA nameserver. There can be only one name server on the network. For this example we will use Router1.
+
+2. Start XIA and associated daemons on Router0 with the following command:
+:: <pre>
+bin/xianet -r -n start
+</pre>
+:: Router 0 generates local configuration files including <code>etc/resolv.conf</code> and starts click, the name server, a routing daemon, and a network joining daemon.
+
+3. Copy the file <code>xia-core/etc/resolv.conf</code> to Router0 and Router2.
+
+4. Start XIA on Router0 and Router2.
+:: <pre>
+bin/xianet -r start
+</pre>
+:: Router0 and Router2 do the same things as Router1 except that they do not run an instance of the name server and must have a copy of <code>resolv.conf</code> in order to start.
+
+5. Start XIA on Host0, Server0, and Server1.
+:: <pre>
+bin/xianet -t start
+</pre>
+:: Host0, Server0, and Server1 generate local configuration files and are started as host nodes, with click and a network joining daemon active.
 
 
-'''TODO:''' Add some drawings here.
+
 
 
 ==Multi-Node Topologies==
@@ -40,7 +91,8 @@ bin/xianet -r -f wlan0,eth1 start
 If the name server is connected to this router, don't forget to use the <tt>-n</tt> flag as well.
 
 
-==Connecting Disjoint XIA Nodes/Networks through IP==
+==Advanced Configurations==
+===Connecting Disjoint XIA Nodes/Networks through IP===
 '''TODO:''' Finish
 
 XIA nodes can tunnel traffic through IP using the 4ID principal type when there is no end-to-end XIA connectivity. This is accomplished by using the Dual Stack (XIA & IP) Click configuration files.
