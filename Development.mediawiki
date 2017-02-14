@@ -1,6 +1,6 @@
 ==Prerequisites==
 * [[Set Up An XIA Environment]]
-* [[Running XIA]]
+* [[Using XIA]]
 
 ==Writing XIA Enabled Applications==
 * [[Writing XIA Applications]]
