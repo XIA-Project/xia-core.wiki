@@ -7,6 +7,14 @@ XIA related papers are available on the [http://cs.cmu.edu/~xia/ XIA home page].
 
 Technical documentation for the XIA [http://cs.cmu.edu/~xia/api/ APIs] is also on the internet, but more up to date API documents can be generated locally on XIA nodes. See the [[Set Up An XIA Environment#Generate_API_Documentation | Generate Documentation]] section for instructions. 
 
+==Plan Your Network==
+
+'''NOTE:''' The current XIA routing code does not support multiple routers per AD. We expect to have a new SDN based routing implementation in the near future that removes this limitation.
+
+An XIA network is composed of at least 1 router and 0 or more hosts.
+
+'''TODO:''' Add some drawings here.
+
 
 ==Multi-Node Topologies==
 You can also run an XIA network on multiple directly connected physical nodes by running an instance of Click on each one with a configuration file containing a single host or router. Our <tt>xianet</tt> script can start Click with the appropriate configuration file and launch the correct network service daemons for you.
