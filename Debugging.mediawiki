@@ -1,4 +1,4 @@
-==Debuging Options===
+==Debuging Options==
 ===GDB===
 To build XIA with debug symbols compile with the DEBUG flag. This can be done from the top level makefile or in any of the component subdirectories.
 
