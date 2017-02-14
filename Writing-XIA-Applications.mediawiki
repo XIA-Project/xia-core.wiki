@@ -12,8 +12,10 @@ The Xsockets API was designed to be as similar as possible to the standard socke
 * The Xsockets API does not implement non-blocking sockets in the current release. However, because the xsocket identifier is a standard socket, the normal <code>poll</code> and <code>select</code> functions can be used to provide similar behavior.
 
 ===API Documentation===
-* C/C++ API  [http://www.cs.cmu.edu/~xia/api/c Documentation]
-* Python API  [http://www.cs.cmu.edu/~xia/api/python Documentation]
+* [http://www.cs.cmu.edu/~xia/api/index.html#Xsockets Xsockets API]
+* [http://www.cs.cmu.edu/~xia/api/index.html#Xcache Xcache API]
+* [http://www.cs.cmu.edu/~xia/api/index.html#dags DAG Library]
+
 
 ===Configuration===
 Since you can use Click to [[Running XIA#wiki-Local_Topologies|run multiple virtual nodes on one machine]], how does an application know which of potentially many virtual hosts it is running on? Each application must tell the socket API which Click host it is logically part of. To accomplish this, each virtual host uses a different port on the localhost interface to send and receive data from Click.
