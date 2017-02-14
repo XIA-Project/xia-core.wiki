@@ -1,4 +1,5 @@
-==GDB==
+==Debuging Options===
+===GDB===
 To build XIA with debug symbols compile with the DEBUG flag. This can be done from the top level makefile or in any of the component subdirectories.
 
 To build all of XIA with DEBUG options
@@ -15,12 +16,19 @@ cd dir
 make clean # if necessary
 make DEBUG=1
 </pre>
-Click and the XIA daemons are started from the xianet script which makes it difficult to invoke them on the gdb command line. The easiest way to debug them is to start XIA running and then attach to the process.
+Click and the XIA daemons are started from the xianet script which makes it difficult to invoke them on the gdb command line. The easiest way to debug them is to start XIA running and then attach to the process with the [[XDEBUG]] script.
 <pre>
 bin/xianet start
-ps -e | grep click
-gdb attach <process id>
+
+# to debug click
+sudo bin/xdebug
+
+# to debug a daemon
+sudo bin/xdebug xrouted
 </pre>
+
+===Valgrind===
+To run click under valgrind, use the <code>-g</code> switch for <code>xianet</code>.
 
 
 ==Wireshark Plugin==
@@ -29,20 +37,20 @@ An XIA plugin is available for Wireshark that understands the XIP packet format 
 * [https://github.com/cjdoucette/wireshark-xia-pkg-i386 32 bit debian packages]
 * [https://github.com/cjdoucette/wireshark-xia-pkg64 bit debian packages]
 
-==Logs==
-<pre>
-# log debug messages from Click to stdout
+===Logs===
+* Log debug messages from Click to stdout in addition to syslog
+:: <pre>
 bin/xianet -v start
-
-#log debug messages from CLick and the XIA daemons to stdout
-bin/xianet -V start
-
-# log debug messages from click to <logfile>
-bin/xianet -v -l <logfile>
 </pre>
 
-==Help==
-Support questions should be mailed to: xia-users-help@cs.cmu.edu
+* Log debug messages from Click and the XIA daemons to stdout in addition to syslog
+:: <pre>
+bin/xianet -V start
+</pre>
+
+* Change the log level
+bin/xianet -l LEVEL start
+</pre>
 
 
 <br /><br />
