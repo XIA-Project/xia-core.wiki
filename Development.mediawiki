@@ -12,7 +12,7 @@
 * [[Python Example]]
 
 ==Modifying XIA==
-Although out of date now, we presented a [[tutorial|XIA GENI Tutorial]] at a GENI conference on how to add a new XID type to XIA. Although the code has changed, the general details are still correct.
+Although out of date now, we presented a [[XIA GENI Tutorial|tutorial]] at a GENI conference on how to add a new XID type to XIA. Although the code has changed, the general details are still correct.
 
 
 ==Debugging==
