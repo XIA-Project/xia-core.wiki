@@ -1,7 +1,3 @@
-==Setup==
-
-[[Set Up An XIA Environment|Build]] XIA on each of the nodes in your network.
-
 ==Online Documentation==
 This WIKI is the main source of documentation for using XIA.
 
@@ -9,10 +5,14 @@ XIA related papers are available on the [http://cs.cmu.edu/~xia/ XIA home page].
 
 Technical documentation for the XIA [http://cs.cmu.edu/~xia/api/ APIs] is also on the internet, but more up to date API documents can be generated locally on XIA nodes. See the [[Set Up An XIA Environment#Generate_API_Documentation | Generate Documentation]] section for instructions. 
 
+==Build Your Nodes==
+[[Set Up An XIA Environment|Build]] XIA on each of the nodes in your network.
+
 ==Build Your Network==
 
 '''NOTE:''' The current XIA routing code does not support multiple routers per AD. We expect to have a new SDN based routing implementation in the near future that removes this limitation.
 
+===Example Network===
 The network pictured below will be used for this discussion.
 
 [[simplenetwork.png|Sample Network]]
@@ -87,7 +87,7 @@ Although not needed for normal XIA network operation, it can be useful to create
 :: <pre>xmakehosts Router0 Router1 Router2 Server0 Server1</pre>
 The <code>hosts.xia</code> file will be created on each of the specified nodes containing DAGs for all of the nodes specified. See the [[XMAKEHOSTS]] man page for additional details.
 
-==Verify the Network==
+===Verify the Network===
 
 
 
