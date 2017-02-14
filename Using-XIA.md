@@ -11,7 +11,7 @@ Technical documentation for the XIA [http://cs.cmu.edu/~xia/api/ APIs] is also o
 
 '''NOTE:''' The current XIA routing code does not support multiple routers per AD. We expect to have a new SDN based routing implementation in the near future that removes this limitation.
 
-An XIA network is composed of at least 1 router and 0 or more hosts.
+
 
 '''TODO:''' Add some drawings here.
 
