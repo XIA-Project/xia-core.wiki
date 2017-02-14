@@ -9,40 +9,24 @@ DESCRIPTION
 Start or stop the XIA network services.
 
 usage: xianet \[-cCvV4rtnZg\] \[-l &lt;loglevel&gt;\] \[-i
-&lt;hostname&gt;\] \[-m &lt;ip-addr&gt;\]
-
-\[-f &lt;filter\_str&gt;\] \[-P &lt;socket-ports&gt;\]
+&lt;hostname&gt;\] \[-m &lt;ip-addr&gt;\] \[-f &lt;filter\_str&gt;\] \[-P &lt;socket-ports&gt;\]
 
 \[-W
 &lt;dsrc\_mac\_addr&gt;,&lt;arada\_ip\_addr&gt;:&lt;waveserver\_port\_num&gt;\]
 \[-s &lt;script&gt;\] \[-z &lt;statserver&gt;\]
-start|stop|check|kill|restart
-
-[ ]()
+COMMAND
 
 ### Commands:
 
-start
+start - starts the XIA network processes if not already running
 
-starts the XIA network processes if not already running
+stop - stops the XIA processes
 
-stop
+check - print service status
 
-stops the XIA processes
+kill -kill all XIA services including orphaned services
 
-check
-
-print service status
-
-kill
-
-kill all XIA services including orphaned services
-
-restart
-
-stop then start the XIA network processes
-
-[ ]()
+restart - stop then start the XIA network processes
 
 ### Configure:
 
@@ -63,8 +47,6 @@ stop then start the XIA network processes
 **-W** connect via waveserver (ipaddr:port) on Arada box. MAC of DSRC
 Iface to use
 
-[ ]()
-
 ### Logging:
 
 **-l** syslog level (0=LOG\_EMERG through 7=LOG\_DEBUG) default=3
@@ -73,8 +55,6 @@ Iface to use
 **-v** prints click debug messages to stdout
 
 **-V** prints all daemon debug messages to stdout
-
-[ ]()
 
 ### Debugging:
 
@@ -88,8 +68,6 @@ Iface to use
 for the statserver
 
 **-Z** make this the visualizer server (runs statserver and xstats)
-
-[ ]()
 
 ### Advanced:
 
