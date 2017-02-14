@@ -7,22 +7,13 @@ XIA is developed and has been tested on [https://www.ubuntu.com Ubuntu 16.04] or
 ===Dependencies===
 Install the necessary support packages:
 <pre>
-sudo apt-get install libxml2 libxml2-dev libssl-dev libprotobuf-dev \ 
+sudo apt-get install git libxml2 libxml2-dev libssl-dev libprotobuf-dev \ 
   protobuf-compiler python-protobuf python-networkx python-nacl python-pip \
-  python-tk python-dev python-requests python-crypto build-essential swig openssl
+  python-tk python-dev python-requests python-crypto build-essential openssl
 </pre>
 
-===Tools===
-Install if not present:
-<pre>
-sudo apt-get install git
-</pre>
 
 ===Documentation Dependancies (optional)===
-To build the C and Python API help files, install the following:
-<pre>
-sudo apt-get install doxygen python-sphinx
-</pre>
 
 ===Get the XIA source code===
 NOTE: The [https://github.com/XIA-Project/xia-core/tree/xia-v2 XIA-V2] branch is the most up-to-date stable code and is recommended for evaluators.
@@ -55,10 +46,24 @@ make clean
 </pre>
 
 ===Generate API Documentation===
-If desired, generate API man and web pages.
+If desired, man pages for the XIA utilities and APIs may be generated locally. This is an optional step.
+
+'''If necessary, install the following packages'''  
+<pre>
+sudo apt-get install doxygen help2man python-sphinx swig
+</pre>
+
+'''Build the documentation'''
+</pre>
 <pre>
 cd xia-core
 make doc
+</pre>
+
+'''Make the man pages visible'''
+Running the following command will make the man pages available for the current terminal session. To make it permanent, add the command to your .bashrc or .zshrc file.
+<pre>
+export MANPATH=$MANPATH:~/xia-core/doc/man
 </pre>
 
 <br /><br />
