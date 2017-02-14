@@ -11,6 +11,10 @@
 * [[C Example]]
 * [[Python Example]]
 
+==Modifying XIA==
+[[tutorial]]
+
+
 ==Debugging==
 ===Utilities===
 There are a number of [[system utilities]] such as [[XROUTE]] and [[XNETSTAT]] that can be used to check the state of the system.
