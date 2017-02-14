@@ -1,6 +1,18 @@
 ==GDB==
 To build XIA with debug symbols compile with the DEBUG flag. This can be done from the top level makefile or in any of the component subdirectories.
+
+To build all of XIA with DEBUG options
 <pre>
+cd xia-core
+make clean
+DEBUG=1 ./configure
+make
+</pre>
+
+To build a subdirectory with DEBUG
+<pre>
+cd dir
+make clean # if necessary
 make DEBUG=1
 </pre>
 Click and the XIA daemons are started from the xianet script which makes it difficult to invoke them on the gdb command line. The easiest way to debug them is to start XIA running and then attach to the process.
