@@ -42,16 +42,21 @@ Server1
 * ens33 <-> Router2:ens39
 
 ===Initial Setup===
-The first time the network is run, nodes should be started as described below. After this has been done, nodes can be started and stopped in any order.
+The first time the network is run, nodes should be started as described below. After this has been done, nodes can be started and stopped in any order. the script <code>XIANET|bin/xianet</code> is used to start and stop XIA on each node in the network. The basic command line options are shown below, but there are a number of more advanced options available. See the [[XIANET]] man page for more information.
+
+At the completion of these steps a unique AD will be generated for each of the 3 routers/domains. A unique HID will be generated for each of the routers and hosts. And a unique SID will be generated for the name server. Each of these identifiers is a 160 bit hash of a public/private keypair. The associated keys are stored in the <code>keys</code> directory. These IDs will persist across reboots unless <code>xianet</code> is run with the <code>clean</code> command. Network interface configurations also persist, and the node must be cleaned and restarted to generate new configuration files.
+
 1. Select a router to host the XIA nameserver. There can be only one name server on the network. For this example we will use Router1.
 
-2. Start XIA and associated daemons on Router0 with the following command:
+2. Start XIA and associated daemons on Router1 with the following command.
 :: <pre>
 bin/xianet -r -n start
 </pre>
-:: Router 0 generates local configuration files including <code>etc/resolv.conf</code> and starts click, the name server, a routing daemon, and a network joining daemon.
+:: Router1 generates local configuration files including <code>etc/resolv.conf</code> and starts click, the name server, a routing daemon, and a network joining daemon.
 
 3. Copy the file <code>xia-core/etc/resolv.conf</code> to Router0 and Router2.
+<br/> 
+:: '''NOTE:''' If <code>xianet clean</code> is run on the router hosting the name server, once it has been restarted the <code>resolv.conf</code> file must be copied to the other routers again.
 
 4. Start XIA on Router0 and Router2.
 :: <pre>
@@ -68,7 +73,19 @@ bin/xianet -t start
 6. Create <code>etc/hosts.xia</code>. (optional)
 Although not needed for normal XIA network operation, it can be useful to create <code>hosts.xia</code>. It is mainly used with the <code>xping</code> and <code>xtraceroute</code> utilities.
 
+* Manual Method
+** Run the command <code>xdag</code> on each node. Output similar to the following will be generated.
+:: <pre>host0 RE AD:376218ce2fd1179004ce04d76c4eedc3cf7b7f0d HID:ea9e1196d2aa8d0c2984602ff50dbebf7908e4d0</pre>
+** Copy and paste the output from each node into <code>etc/hosts.xia</code> and distribute it across the network.
 
+* Automated Method
+** Requirements
+*** XIA is installed in the same location on each node
+*** There is normal IP connectivity between all nodes
+*** hostnames must be resolvable unless IP addresses are used
+** Run the command <code>xmakehosts</code> on one of the machines in the network as follows.
+:: <pre>xmakehosts Router0 Router1 Router2 Server0 Server1</pre>
+The <code>hosts.xia</code> file will be created on each of the specified nodes containing DAGs for all of the nodes specified. See the [[XMAKEHOSTS]] man page for additional details.
 
 
 
