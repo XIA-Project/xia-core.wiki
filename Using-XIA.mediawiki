@@ -17,7 +17,7 @@ The network pictured below will be used for this discussion.
 
 [[simplenetwork.png|Sample Network]]
 
-===Network Interfaces===
+'''Network Interfaces'''
 
 Host0
 * ens33 <-> Router0:ens33
@@ -65,6 +65,9 @@ bin/xianet -t start
 </pre>
 :: Host0, Server0, and Server1 generate local configuration files and are started as host nodes, with click and a network joining daemon active.
 
+6. Create <code>etc/hosts.xia</code>. (optional)
+Although not needed for normal XIA network operation, it can be useful to create <code>hosts.xia</code>. It is mainly used with the <code>xping</code> and <code>xtraceroute</code> utilities.
+
 
 
 
@@ -92,6 +95,9 @@ If the name server is connected to this router, don't forget to use the <tt>-n</
 
 
 ==Advanced Configurations==
+===Ignore interfaces===
+===Enable Logging===
+===Enable the Rendezvous Daemon===
 ===Connecting Disjoint XIA Nodes/Networks through IP===
 '''TODO:''' Finish
 
@@ -113,14 +119,6 @@ If behind a NAT, use the <code>-m</code> flag as above.
 <pre>
 xianet -r -m <IP of cloud's dual stack router> start
 </pre>
-
-'''ON EACH NODE:'''
-Make sure the nameserver DAG in <code>etc/resolv.conf</code> has the IP address of the node/cloud running the nameserver.
-
-
-
-You can of course still add the normal flags to any of these, such as -n for nameserver and -f to ignore certain interfaces. If you just run this between two hosts (the server and your laptop), you should only need to run the dual stack host command on each node.
-
 
 ===Resources===
 * [[System Utilities]]
