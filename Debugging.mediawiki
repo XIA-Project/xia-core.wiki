@@ -49,6 +49,7 @@ bin/xianet -V start
 </pre>
 
 * Change the log level
+:: <pre>
 bin/xianet -l LEVEL start
 </pre>
 
