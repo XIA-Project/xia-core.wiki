@@ -12,4 +12,59 @@
 * [[Python Example]]
 
 ==Debugging==
-* [[Debugging]]
+===GDB===
+To build XIA with debug symbols compile with the DEBUG flag. This can be done from the top level makefile or in any of the component subdirectories.
+
+To build all of XIA with DEBUG options
+<pre>
+cd xia-core
+make clean
+DEBUG=1 ./configure
+make
+</pre>
+
+To build a subdirectory with DEBUG
+<pre>
+cd dir
+make clean # if necessary
+make DEBUG=1
+</pre>
+Click and the XIA daemons are started from the xianet script which makes it difficult to invoke them on the gdb command line. The easiest way to debug them is to start XIA running and then attach to the process with the [[XDEBUG]] script.
+<pre>
+bin/xianet start
+
+# to debug click
+sudo bin/xdebug
+
+# to debug a daemon
+sudo bin/xdebug xrouted
+</pre>
+
+===Valgrind===
+To run click under valgrind, use the <code>-g</code> switch for <code>xianet</code>.
+
+===Wireshark Plugin===
+See the [[Wireshark]] page.
+
+===Logs===
+* Log debug messages from Click to stdout in addition to syslog
+:: <pre>
+bin/xianet -v start
+</pre>
+
+* Log debug messages from Click and the XIA daemons to stdout in addition to syslog
+:: <pre>
+bin/xianet -V start
+</pre>
+
+* Change the log level
+:: Allowable levels are: 0=LOG_EMERG, 1=LOG_ALERT, 2=LOG_CRIT, 3=LOG_ERR, 4=LOG_WARNING, 5=LOG_NOTICE, 6=LOG_INFO, 7=LOG_DEBUG
+:: <pre>
+bin/xianet -l LEVEL start
+</pre>
+
+
+<br /><br />
+{|
+|[[Writing XIA Applications|Previous: Writing XIA Applications]]
+|}
