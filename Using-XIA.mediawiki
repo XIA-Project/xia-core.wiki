@@ -20,26 +20,26 @@ The network pictured below will be used for this discussion.
 '''Network Interfaces'''
 
 Host0
-* ens33 <-> Router0:ens33
+* ens33 --- Router0:ens33
 
 Router0
-* ens33 <-> Host0:ens33
-* ens34 <-> Router1:ens33
+* ens33 --- Host0:ens33
+* ens34 --- Router1:ens33
 
 Router1
-* ens33 <-> Router0:ens34
-* ens34 <-> Router2:ens33
+* ens33 --- Router0:ens34
+* ens34 --- Router2:ens33
 
 Router2
-* ens33 <-> Router1:ens33
-* ens34 <-> Server0:ens33
-* ens39 <-> Server1:ens33
+* ens33 --- Router1:ens33
+* ens34 --- Server0:ens33
+* ens39 --- Server1:ens33
 
 Server0
-* ens33 <-> Router2:ens34
+* ens33 --- Router2:ens34
 
 Server1
-* ens33 <-> Router2:ens39
+* ens33 --- Router2:ens39
 
 ===Initial Setup===
 The first time the network is run, nodes should be started as described below. After this has been done, nodes can be started and stopped in any order. the script <code>XIANET|bin/xianet</code> is used to start and stop XIA on each node in the network. The basic command line options are shown below, but there are a number of more advanced options available. See the [[XIANET]] man page for more information.
