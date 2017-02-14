@@ -54,7 +54,7 @@ Cleanup
 make clean
 </pre>
 
-===Generate API Documentation (optional)===
+===Generate API Documentation===
 If desired, generate API man and web pages.
 <pre>
 cd xia-core
