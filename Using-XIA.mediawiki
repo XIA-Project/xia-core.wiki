@@ -112,9 +112,24 @@ If the name server is connected to this router, don't forget to use the <tt>-n</
 
 
 ==Advanced Configurations==
+See the [[XIANET]] man page for additional details.
 ===Ignore interfaces===
+Add the <code>-f</code> flag to the <code>xianet</code> command to ignore one or more interfaces. This will cause the XIA host to ignore interfaces eth 0 and eth1. 
+'''NOTE:''' This switch is only effective when <code>xianet</code> is run for the first time on a node. If a configuration already exists it will be ignored.
+<pre>
+xianet -t -feth0,eth1 start
+</pre>
 ===Enable Logging===
+By default click and the XIA daemons log to <code>/var/log/syslog</code> at <code>LOG_ERR</code> level. 
+* <code>-v</code> tells click and the daemons to log to stdout as well as to syslog.
+* <code>-l LEVEL</code> tells click and the daemons to log at a different severity level.
+
+These switches can be used whenever <code>xianet</code> is run. They are not configuration time only options.
+
+The [[XLOG]] utility can be used while XIA is running to adjust the -v and -l flags for click. It has no effect on the daemons.
+
 ===Enable the Rendezvous Daemon===
+'''TODO:''' write this
 ===Connecting Disjoint XIA Nodes/Networks through IP===
 '''TODO:''' Finish
 
