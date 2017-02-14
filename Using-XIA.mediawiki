@@ -101,7 +101,8 @@ xianet -t -feth0,eth1 start
 </pre>
 ===Enable Logging===
 By default click and the XIA daemons log to <code>/var/log/syslog</code> at <code>LOG_ERR</code> level. 
-* <code>-v</code> tells click and the daemons to log to stdout as well as to syslog.
+* <code>-v</code> tells click to log to stdout as well as to syslog.
+* <code>-V</code> tells click and the daemons to log to stdout.
 * <code>-l LEVEL</code> tells click and the daemons to log at a different severity level. Allowable levels are: 0=LOG_EMERG, 1=LOG_ALERT, 2=LOG_CRIT, 3=LOG_ERR, 4=LOG_WARNING, 5=LOG_NOTICE, 6=LOG_INFO, 7=LOG_DEBUG
 
 These switches can be used whenever <code>xianet</code> is run. They are not configuration time only options.
