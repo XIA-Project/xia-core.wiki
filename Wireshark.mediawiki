@@ -1,0 +1,30 @@
+==Introduction==
+The XIA team at Boston University has added support for XIA in the shipping version of [https://www.wireshark.org Wireshark]. In addition to the XIP header, it also decodes some of the protocols they have developed. Unfortunately, this shipping version doesn't support the the protocols in the CMU implementation of XIA.
+
+We have an experimental version of Wireshark that includes support for the following additional information:
+* XSP packets
+* XDP packets
+* XARP packets
+* XCMP packets
+* FID headers
+
+Support for the Network Joining Protocol is not included as it uses Google protobufs to construct it's packets which are not easily supported with Wireshark.
+
+==Build Wireshark==
+===Install dependencies===
+
+===Checkout Experimental Wireshark Code===
+git clone https://github.com/XIA-Project/wireshark
+cd woreshark
+git checkout xia
+
+===Build Wireshark===
+
+===Install Wireshark===
+
+
+==Suggested Filters==
+
+===Display Filters===
+
+===Capture Filters===
