@@ -1,10 +1,9 @@
+==Route Table Description==
 
-Although the [[XROUTE]] command shows everything in one list, each principal type has it's own routing table inside the prototype. The table below was generated on a router running the name server that is connected to a host and a router in a different AD.
-
-Two non-cryptographic SIDs appear in this example. They are for the name server and the routing daemon. Both these daemons are in the process of being updated and the fixed SIDs will be replaced with secure ones when that happens.
+'''FIXME:''' add images for the DAGs in the example section
 
 
-Every principal type has at a minimum a default route. The default route generally tells the forwarding code in click that the current XID is unknown to the node and that route processing should fallback and look to see if there 
+The following route table was generated with the [[XROUTE]] command on a router running the nameserver and was connected to a host in it's AD as well as to a router in another AD.
 
 <pre>
 TYPE  XID                                           PORT          FLAGS    NEXT HOP
@@ -25,5 +24,61 @@ SID   SID:1110000000000000000000000000000000001112  -2 (self)     00000000
 SID   SID:f04654f3d0b391c8ebd79e32835cf86f4c47038c  -2 (self)     00000000 
 CID   (default)                                     -7 (fallback) 00000000 
 IP    (default)                                     -7 (fallback) 00000000 
-
 </pre>
+
+===TYPE===
+Although the [[XROUTE]] command shows everything in one list, each principal type has it's own routing table inside the prototype. There will always be a default route for each type.
+
+===XID===
+All XIDs are generated cryptographically. The 2 obviously non-cryptographic SIDs show above are hold overs from the name server and routing daemon. They are in the process of being updated and replaced.
+
+===PORT===
+Positive values indicate the click 'port' to send the traffic to. A router configured to use ETH0, ETH2, and ETH3 would use ports 0, 1, and 2 respectively.
+
+Negative ports are used internally in the forwarding code.
+* -1 (discard) silently discard the packet
+* -2 (self) the XID can be further processed on the local machine. Advance the pointer into the DAG and feed the packet back into the forwarding engine.
+* -4 (bcast) broadcast packets are only used when a FID is in the DAG. It instructs the forwarding engine to send the packet out on all interfaces other than the one it arrived on. The FID forwarding engine also does further processing to discard packets that it has already seen.
+* -7 (fallback) the XID does not appear in the forwarding table, check to see if there is a fallback path not yet taken in the DAG and if so feed the packet back into the forwarding engine for further processing. Otherwise discard the packet.
+
+===Flags===
+Not currently used, but will likely contain useful information in the new routing daemons.
+
+===Next Hop===
+Indicates the HID of the node to send the packet to so that it continues to move toward it's ultimate destination.
+
+==Examples==
+See the [[DAG]] discussion for more detailed descriptions of how DAGs in XIA work.
+
+These examples use the routing table above.
+
+===Simple No Fallback DAG===
+====Host and service in a different AD====
+<pre>
+AD:[...04b5] --- HID:[...hhhh] --- SID:[...ssss]
+</pre>
+Router0 receives a packet with this DAG and feeds it into the forwarding engine. It finds a route for the AD on port 0, and sends the packet to HID:...6444 which is the next hop. Because the router is not part of the AD in the destination, it does not increment the next pointer into the destination DAG.
+
+====Host in the same AD====
+<pre>
+AD:[...e390] --- HID:[...e4d0] --- SID:[...ssss]
+</pre>
+The router finds the AD in the forwarding tables and sees that it can handle that AD itself. It advances the pointer in the DAG to the next XID which in this case is a HID. The packet is fed back into the forwarding engine and the entry for the HID is found on port 0. The packet is sent out to the next hop host (the same as the destination in this case) for further processing.
+
+====Packet received from a host in the same AD====
+Host0 sends a nameserver query to router0 with the following DAG. Because host0 is inside the AD it was able to advance the pointer into the DAG and router0 receives it with the pointer on the HID.
+<pre>
+AD:[...e390] --- HID:[...b98e] --- SID:[...1113]
+</pre>
+The router finds it's own HID in the forwarding engine and advances the pointer and feeds the packet back in. It also finds the entry for the SID. Because the SID is the final intent of the DAG, the packet is then sent up the stack to the nameserver daemon.
+
+====DAG with fallback====
+Packet originating on router0 destined for a service on host0.
+<pre>
+----------------------------------------- SID:[...ssss]
+ \---AD:[...e390] --- HID:[...e4d0] ---/
+</pre>
+
+Router0 looks at the packet in the forwarding engine using the 1st path in the DAG which points directly to the SID. No entry is found in the forwarding tables, so the fallback port is returned. The packet is then fed back into the forwarding table with the pointer now pointing to the AD on the second path. Router0 knows what to do with this and advances the pointer to the HID. It now finds a route to the HID and sends the packet out port 0 to host0. 
+
+DAG processing at host0 proceeds normally using the fallback path. If for some reason the SID is not present on host0, it would fallback, find that there are no other fallback paths to take and discard the packet.
