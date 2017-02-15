@@ -1,13 +1,14 @@
-==Online Documentation==
+==TODOs==
 '''TODO:''' fill in the multihomed and rendezvous sections
 
 '''TODO:''' Flesh out the 4ID section (should we expose this right now?)
 
+==Online Documentation==
 This WIKI is the main source of documentation for using XIA.
 
-XIA related papers are available on the [http://cs.cmu.edu/~xia/ XIA home page].
+Research papers related to XIA are available on the [http://cs.cmu.edu/~xia/ XIA home page].
 
-Technical documentation for the XIA [http://cs.cmu.edu/~xia/api/ APIs] is also on the internet, but more up to date API documents and man pages for the XIA [[system utilities]] can be generated locally on XIA nodes. See the [[Set Up An XIA Environment#Generate_API_Documentation | Generate Documentation]] section for instructions. 
+Technical documentation for the XIA [http://cs.cmu.edu/~xia/api/ APIs] is available on the net, but more up-to-date API documents and man pages for the XIA [[system utilities]] can be generated locally on XIA nodes. See the [[Set Up An XIA Environment#Generate_API_Documentation | Generate Documentation]] section for instructions. 
 
 ==Build Your Nodes==
 [[Set Up An XIA Environment|Build]] XIA on each of the nodes in your network.
@@ -47,9 +48,9 @@ Server1
 * ens33 --- Router2:ens39
 
 ===Initial Setup===
-The first time the network is run, nodes should be started as described below. After this has been done, nodes can be started and stopped in any order. the script <code>XIANET|bin/xianet</code> is used to start and stop XIA on each node in the network. The basic command line options are shown below, but there are a number of more advanced options available. See the [[Using XIA#Advanced Configurations|Advanced Connections]] section or the [[XIANET]] man page for more information.
+The first time the network is run, nodes should be started as described below. After this has been done, nodes can be started and stopped in any order. The [[XIANET]] script is used to start and stop XIA on each node in the network. The basic command line options are shown below, but there are a number of more advanced options available. See the [[Using XIA#Advanced Configurations|Advanced Connections]] section or the [[XIANET]] man page for more information.
 
-At the completion of these steps a unique AD will be generated for each of the 3 routers/domains. A unique HID will be generated for each of the routers and hosts. And a unique SID will be generated for the name server. Each of these identifiers is a 160 bit hash of a public/private keypair. The associated keys are stored in the <code>keys</code> directory. These IDs will persist across reboots unless <code>xianet</code> is run with the <code>clean</code> command. Network interface configurations also persist, and the node must be cleaned and restarted to generate new configuration files.
+At the completion of these steps a unique AD will be generated for each of the 3 routers/domains. A unique HID will be generated for each of the routers and hosts. And a unique SID will be generated for the name server. Each of these identifiers is a 160 bit hash of a public/private keypair. The associated keys are stored in the <code>keys</code> directory. These IDs will persist across reboots unless <code>xianet</code> is run with the <code>clean</code> command. Network interface configurations also persist, and the node must be cleaned and restarted to generate new configuration files matching the new interfaces.
 
 1. Select a router to host the XIA nameserver. There can be only one name server on the network. For this example we will use Router1.
 
@@ -94,7 +95,7 @@ The <code>hosts.xia</code> file will be created on each of the specified nodes c
 
 ===Verify the Network===
 ====Check service status====
-The command <code>xianet check</code> will display a system status similar to the output below. This example was generated on router1 which is running the nameserver. The 2 stats related processes in stopped state is normal.
+The command <code>xianet check</code> will display a system status similar to the output below. This example was generated on router1 which is running the nameserver. The 2 stats related processes in stopped state are normal.
 <pre>
 click:                   running
 xrouted:                 running
@@ -180,6 +181,7 @@ Add the <code>-f</code> flag to the <code>xianet</code> command to ignore one or
 <pre>
 xianet -t -feth0,eth1 start
 </pre>
+
 ===Enable Logging===
 By default click and the XIA daemons log to <code>/var/log/syslog</code> at <code>LOG_ERR</code> level. 
 * <code>-v</code> tells click to log to stdout as well as to syslog.
