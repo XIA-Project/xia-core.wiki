@@ -48,7 +48,7 @@ Server1
 * ens33 --- Router2:ens39
 
 ===Initial Setup===
-The first time the network is run, nodes should be started as described below. After this has been done, nodes can be started and stopped in any order. The [[XIANET]] script is used to start and stop XIA on each node in the network. The basic command line options are shown below, but there are a number of more advanced options available. See the [[Using XIA#Advanced Configurations|Advanced Connections]] section or the [[XIANET]] man page for more information.
+The first time the network is run, nodes should be started as described below. After this has been done, nodes can be started and stopped in any order. The [[XIANET]] script is used to start and stop XIA on each node in the network. The basic command line options are shown below, but there are a number of more advanced options available. See the [[Using XIA#Advanced Configurations |Advanced Connections]] section or the [[XIANET]] man page for more information.
 
 At the completion of these steps a unique AD will be generated for each of the 3 routers/domains. A unique HID will be generated for each of the routers and hosts. And a unique SID will be generated for the name server. Each of these identifiers is a 160 bit hash of a public/private keypair. The associated keys are stored in the <code>keys</code> directory. These IDs will persist across reboots unless <code>xianet</code> is run with the <code>clean</code> command. Network interface configurations also persist, and the node must be cleaned and restarted to generate new configuration files matching the new interfaces.
 
