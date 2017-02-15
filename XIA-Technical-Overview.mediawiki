@@ -35,4 +35,5 @@ The current XIA prototype release includes the Click implementation of the XIP n
 ===NetJoin===
 ==Services==
 ===routing===
+[[XIA Routing]]
 ===name management===
