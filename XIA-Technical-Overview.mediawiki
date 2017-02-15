@@ -1,5 +1,6 @@
 ==[[XIA Prototype Overview]]==
 
+[[XIA-overview.jpg|XIA Prototype Overview]]
 ==Features==
 ===[[XIA Mobility and Intrinsic Security#mobility | Mobility]]===
 ===[[XIA Mobility and Intrinsic Security#intrinsic-security | Intrinsic Security]]===
@@ -10,6 +11,7 @@
 ===CID===
 ===FID===
 ===4ID===
+==DAGs==
 ==Protocols==
 ===XIP===
 ===XStream===
