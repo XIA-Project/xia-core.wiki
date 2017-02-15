@@ -18,7 +18,7 @@ Technical documentation for the XIA [http://cs.cmu.edu/~xia/api/ APIs] is also o
 
 ===Example Network===
 The network pictured below will be used for this discussion.
-[http://geni.net GENI] users can use this prebuilt [https://raw.githubusercontent.com/XIA-Project/GENI/master/xia-demo-rspec.xml rspec] to build the example network.
+[http://geni.net GENI] users can use this prebuilt [https://raw.githubusercontent.com/XIA-Project/GENI/master/xia-demo-rspec.xml rspec] to create the example network.
 
 [[simplenetwork.png|Sample Network]]
 
