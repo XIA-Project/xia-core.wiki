@@ -1,12 +1,12 @@
 ==XIA Socket API==
 '''Similarities To The Standard Socket Library'''
 * The [http://www.cs.cmu.edu/~xia/api/index.html#Xsockets Xsocket API] was designed to be as similar as possible to the standard socket library to make porting applications easier. Parameter lists are in almost all instances identical to the corresponding Berkley socket API.
-* XIA supports socket of type 'SOCK_STREAM', 'SOCK_DGRAM', and 'SOCK_RAW'.
+* XIA supports socket of type <code>SOCK_STREAM</code>, <code>SOCK_DGRAM</code>, and <code>SOCK_RAW</code>.
 
 '''Differences From Berkley Sockets'''
 * API calls are prefixed with an X (Xbind, Xpoll, etc...)
 * The address family is <code>AF_XIA</code> instead of <code>AF_INET</code>
-* XIA does not have IP addresses or ports. It uses [[Writing XIA Applications#Working With DAGs | DAGs]] in their place
+* XIA does not have IP addresses or ports. It uses [https://en.wikipedia.org/wiki/Directed_acyclic_graph| DAGs] in their place
 * XIA uses a <code>sockaddr_x</code> structure instead of <code>sockaddr_in</code> to hold addresses
 * XIA provides additional APIs for content management and DAG manipulation
 
