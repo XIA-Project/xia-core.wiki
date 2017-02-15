@@ -102,14 +102,55 @@ xstats:                  stopped
 </pre>
 
 ====Check the routing table====
+Run the [[XROUTE]] command to get a table similar to one of the following. See the [[XIA Routing]] section for information on what the route table contains.
+
+'''Router'''
+<pre>
+TYPE  XID                                           PORT          FLAGS    NEXT HOP
+------------------------------------------------------------------------------------------------------------------------
+AD    (default)                                     -7 (fallback) 00000000
+AD    ad:0c79f164ff86c43eb05c0fa5cebe0e8ba9faec9f   -2 (self)     00000000
+AD    ad:06dc5ffb814f68aecbc05ef34a577d3ac5d0f9a2    1            0000ffff hid:96de81aa31291577053eb44df2f7df27cca2ae0f
+AD    ad:19493c8866920b9d122eb09e94f24a501b22ae8f    0            0000ffff hid:3a6438d7ffbebb2d4ac19893cf88de5bcf51d4fc
+HID   (default)                                     -7 (fallback) 00000000
+HID   hid:3a6438d7ffbebb2d4ac19893cf88de5bcf51d4fc   0            0000ffff hid:3a6438d7ffbebb2d4ac19893cf88de5bcf51d4fc
+HID   hid:96de81aa31291577053eb44df2f7df27cca2ae0f   1            0000ffff hid:96de81aa31291577053eb44df2f7df27cca2ae0f
+HID   hid:f822c4f447ab7e4094d98ec2e030088f2a383adc  -2 (self)     00000000
+FID   (default)                                     -4 (bcast)    00000000
+FID   fid:993a4a4d934e1113e1b0cbbda12240535dba9f6c  -2 (self)     00000000
+FID   fid:f822c4f447ab7e4094d98ec2e030088f2a383adc  -2 (self)     00000000
+SID   (default)                                     -7 (fallback) 00000000
+SID   SID_NS                                        -2 (self)     00000000
+SID   SID_XROUTE                                    -2 (self)     00000000
+SID   sid:f1e82e1c6df4d1a2db0f94626c944cbbb6b90d2e  -2 (self)     00000000
+CID   (default)                                     -7 (fallback) 00000000
+IP    (default)                                     -7 (fallback) 00000000
+</pre>
+
+'''Host'''
+<pre>
+TYPE  XID                                           PORT          FLAGS    NEXT HOP
+------------------------------------------------------------------------------------------------------------------------
+AD    (default)                                      0            0000ffff hid:3a6438d7ffbebb2d4ac19893cf88de5bcf51d4fc
+AD    ad:19493c8866920b9d122eb09e94f24a501b22ae8f   -2 (self)     00000000
+HID   (default)                                      0            0000ffff hid:3a6438d7ffbebb2d4ac19893cf88de5bcf51d4fc
+HID   hid:2bf9e559e776ffdf893d0948298b0a8df4029a95  -2 (self)     00000000
+HID   hid:3a6438d7ffbebb2d4ac19893cf88de5bcf51d4fc   0            0000ffff hid:3a6438d7ffbebb2d4ac19893cf88de5bcf51d4fc
+FID   (default)                                     -4 (bcast)    00000000
+FID   fid:2bf9e559e776ffdf893d0948298b0a8df4029a95  -2 (self)     00000000
+SID   (default)                                     -7 (fallback) 00000000
+SID   sid:dfd4a013e7b4d8059722a20d82a4d1b2966a26e3  -2 (self)     00000000
+CID   (default)                                     -7 (fallback) 00000000
+IP    (default)                                      0            0000ffff hid:3a6438d7ffbebb2d4ac19893cf88de5bcf51d4fc
+</pre>
 
 ====Ping another node====
-'''If the `hosts.xia` file was created when building the network:'''
+'''If the <code>hosts.xia</code> file was created when building the network:'''
 <pre>
 xping server0
 </pre>
 
-'''If the hosts.xia file does not exist'''
+'''If the <code>hosts.xia</code> file does not exist'''
 * ssh to server0
 <pre>
 cd xia-core
