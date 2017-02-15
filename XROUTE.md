@@ -19,7 +19,7 @@ specify the click control port
 **--type=**&lt;xid&gt;
 
 only output information for the specified XID type can be specified
-multile times on the command line
+multiple times on the command line
 
 **-p**, **--print**
 
