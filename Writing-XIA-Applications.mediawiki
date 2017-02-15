@@ -16,8 +16,8 @@
 * [http://www.cs.cmu.edu/~xia/api/index.html#dags DAG Library]
 
 ==Example Applications==
-[[Sample Applications]]
-[[System Applications]]
+* [[Sample Applications]]
+* [[System Applications]]
 
 ==Working With DAGs==
 Several APIs are provided for working with DAGs
