@@ -219,9 +219,6 @@ xianet -r -m <IP of cloud's dual stack router> start
 * [[System Utilities]]
 * [[Wireshark]]
 
-
-<br /><br />
-{|
-|[[Set Up An XIA Environment|Previous: Set Up An XIA Environment]]
-|[[Sample Applications|Next: Sample Applications]]
-|}
+==Applications==
+[[Sample Applications]]
+[[Video Use Case]]
