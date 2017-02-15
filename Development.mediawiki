@@ -41,13 +41,13 @@ make DEBUG=1
 </pre>
 Click and the XIA daemons are started from the xianet script which makes it difficult to invoke them on the gdb command line. The easiest way to debug them is to start XIA running and then attach to the process with the [[XDEBUG]] script.
 <pre>
-bin/xianet start
+xianet start
 
 # to debug click
-sudo bin/xdebug
+sudo xdebug
 
 # to debug a daemon
-sudo bin/xdebug xrouted
+sudo xdebug xrouted
 </pre>
 
 ===Valgrind===
@@ -59,16 +59,21 @@ See the [[Wireshark]] page.
 ===Logs===
 * Log debug messages from Click to stdout in addition to syslog
 :: <pre>
-bin/xianet -v start
+xianet -v start
 </pre>
 
 * Log debug messages from Click and the XIA daemons to stdout in addition to syslog
 :: <pre>
-bin/xianet -V start
+xianet -V start
 </pre>
 
 * Change the log level
 :: Allowable levels are: 0=LOG_EMERG, 1=LOG_ALERT, 2=LOG_CRIT, 3=LOG_ERR, 4=LOG_WARNING, 5=LOG_NOTICE, 6=LOG_INFO, 7=LOG_DEBUG
 :: <pre>
 bin/xianet -l LEVEL start
+</pre>
+
+* Change the log level at runtime with the [[XLOG]] utility.
+:: <pre>
+xlog -v -l LEVEL
 </pre>
