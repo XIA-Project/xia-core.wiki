@@ -88,7 +88,16 @@ Although not needed for normal XIA network operation, it can be useful to create
 The <code>hosts.xia</code> file will be created on each of the specified nodes containing DAGs for all of the nodes specified. See the [[XMAKEHOSTS]] man page for additional details.
 
 ===Verify the Network===
-
+The command <code>xianet check</code> will display a system status similar to the output below. This example was generated on router1 which is running the nameserver. The 2 stats related processes in stopped state is normal.
+<pre>
+click:                   running
+xrouted:                 running
+xnetjd:                  running
+xcache:                  running
+xnameservice:            running
+statsserver:             stopped
+xstats:                  stopped
+</pre>
 
 
 ==Advanced Configurations==
