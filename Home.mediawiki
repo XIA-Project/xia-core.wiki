@@ -1,6 +1,43 @@
 ==XIA 2.0==
 Version 1.0 of the eXpressive Internet Architecture (XIA) prototype was released on March 15, 2013. Release notes can be found in the [https://github.com/XIA-Project/xia-core/blob/xia-v2/README.md README] file.
 
+==Demo at GEC15==
+In October 2012, we demoed XIA running on the GENI network at the 15th GENI Engineering Conference.
+
+{| border="0"
+|<div class="col-md-3 col-centered" style="text-align: center">
+    <a href="http://youtu.be/oHYKgvEW4-0">
+        <img src="http://www.cs.cmu.edu/~dnaylor/images/video_icon@2x.png" width="150px"/>
+    </a>
+    <div style="padding-top:5px">
+        <a href="http://youtu.be/oHYKgvEW4-0">Watch the video</a>
+    </div>
+</div>
+
+							
+|<div class="col-md-3 col-centered" style="text-align: center">
+    <a href="http://www.cs.cmu.edu/~dnaylor/XIA-GEC15.pdf">
+        <img src="http://www.cs.cmu.edu/~dnaylor/images/slides_icon@2x.png" width="150px"/>
+    </a>
+    <div style="padding-top:5px">
+        <a href="http://www.cs.cmu.edu/~dnaylor/XIA-GEC15.pdf">
+           See the slides
+        </a>
+    </div>
+</div>
+							
+|<div class="col-md-3 col-centered" style="text-align: center">
+    <a href="http://www.cs.cmu.edu/~dnaylor/xia_overview.pdf">
+        <img src="http://www.cs.cmu.edu/~dnaylor/images/xia_overview_thumb@2x.png" height="150px"/>
+    </a>
+    <div style="padding-top:5px">
+        <a href="http://www.cs.cmu.edu/~dnaylor/xia_overview.pdf">
+            View the poster
+        </a>
+    </div>
+</div>
+|}
+
 ==XIA Overview==
 XIA addresses the growing diversity of network use models, the need for trustworthy communication, and the growing set of stakeholders who coordinate their activities to provide Internet services. XIA addresses these needs by exploring the technical challenges in creating a single network that offers inherent support for communication between current communicating principals--including hosts, content, and services--while accommodating unknown future entities. For each type of principal, XIA defines a narrow waist that dictates the application programming interface (API) for communication and the network communication mechanisms. XIA provides intrinsic security in which the integrity and authenticity of communication is guaranteed. XIA enables flexible context-dependent mechanisms for establishing trust between the communicating principals, bridging the gap between human and intrinsically secure identifiers. This project includes user experiments to evaluate and refine the interface between the network and users, and studies that analyze the relationship between technical design decisions, and economic incentives and public policy.
 
