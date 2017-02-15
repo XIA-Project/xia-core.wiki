@@ -1,0 +1,11 @@
+The XIA daemons and utilities such as ping and traceroute can provide guidance into how to write networking code for XIA.
+
+==Daemons==
+* <code>xcache</code> uses streaming sockets to send and received content information. It also manipulates raw XIP packets if caching is enabled. 
+* <code>xnameservice</code> uses basic datagram sockets.
+* <code>xrendezvous</code> uses raw Xsockets.
+* <code>xrouted</code> uses datagram sockets. It is also the only XIA application that uses FIDs. 
+
+==Utilities==
+* <code>xping</code> uses raw sockets and the XCMP protocol.
+* <code>xtraceroute</code> uses raw sockets and the XCMP protocol.
