@@ -6,15 +6,13 @@
 * [[XIA Source Tree]] walkthrough
 * List of [[Sample Applications]] indicating what features they use
 * List of XIA [[System Applications]] and what features they use
+* [http://www.cs.cmu.edu/~xia/api/index.html#Xsockets Xsockets API] 
+* [http://www.cs.cmu.edu/~xia/api/index.html#Xcache Xcache API]
+* [http://www.cs.cmu.edu/~xia/api/index.html#dags DAG Library]
 
 ==Writing XIA Enabled Applications==
-* [[Writing XIA Applications]]
-* [[XIA Interposition Library]]
-
-===Examples===
-'''TODO:''' DO we need to keep these around?
-* [[C Example]]
-* [[Python Example]]
+* How to write [[Writing XIA Applications| XIA userlevel]] applications
+* Using the [[XIA Interposition Library]] to run Berkley socket applications over XIA
 
 ==Modifying XIA==
 Although out of date now, we presented a [[XIA GENI Tutorial|tutorial]] at a GENI conference in 2014 on how to add a new XID type to XIA. Although the code has changed, the general details are still correct.
