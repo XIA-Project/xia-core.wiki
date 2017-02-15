@@ -1,4 +1,6 @@
 ==Online Documentation==
+'''TODO:''' fill in the multihomed and rendezvous sections
+
 This WIKI is the main source of documentation for using XIA.
 
 XIA related papers are available on the [http://cs.cmu.edu/~xia/ XIA home page].
