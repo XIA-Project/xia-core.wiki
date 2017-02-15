@@ -221,5 +221,5 @@ xianet -r -m <IP of cloud's dual stack router> start
 * [[Wireshark]]
 
 ==Applications==
-[[Sample Applications]]
-[[Video Use Case]]
+* [[Sample Applications]]
+* [[Video Use Case]]
