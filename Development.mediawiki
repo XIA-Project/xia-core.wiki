@@ -25,7 +25,7 @@ Although out of date now, we presented a [[XIA GENI Tutorial|tutorial]] at a GEN
 There are a number of [[system utilities]] such as [[XROUTE]] and [[XNETSTAT]] that can be used to check the state of the system.
 
 ===GDB===
-To build XIA with debug symbols compile with the DEBUG flag. This can be done from the top level makefile or in any of the component subdirectories.
+To build XIA with debug symbols compile with the DEBUG flag. This can be done from the top level makefile or in any of the component subdirectories. If set at configuration time, the DEBUG flag will be the default setting for all future invocations of <code>make</code>.
 
 To build all of XIA with DEBUG options
 <pre>
@@ -41,7 +41,7 @@ cd dir
 make clean # if necessary
 make DEBUG=1
 </pre>
-Click and the XIA daemons are started from the xianet script which makes it difficult to invoke them on the gdb command line. The easiest way to debug them is to start XIA running and then attach to the process with the [[XDEBUG]] script.
+Click and the XIA daemons are started from the xianet script which makes it difficult to invoke them on the gdb command line. The easiest way to debug them is to start XIA running and then attach to the desired process with the [[XDEBUG]] script.
 <pre>
 xianet start
 
