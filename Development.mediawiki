@@ -72,9 +72,3 @@ bin/xianet -V start
 :: <pre>
 bin/xianet -l LEVEL start
 </pre>
-
-
-<br /><br />
-{|
-|[[Writing XIA Applications|Previous: Writing XIA Applications]]
-|}
