@@ -19,6 +19,11 @@
 * [[Sample Applications]]
 * [[System Applications]]
 
+==Coding Examples==
+'''TODO:''' DO we need to keep these around?
+* [[C Example]]
+* [[Python Example]]
+
 ==Working With DAGs==
 Several APIs are provided for working with DAGs
 * [http://www.cs.cmu.edu/~xia/api/Xgetaddrinfo_8c.html#abba824e3101e9b467eb972b81a3e8da2 Xgetaddrinfo()] is used to look up DAGs in the name server similar to how standard DNS works. It can also be used to create local DAGs that can be used to bind to sockets.
