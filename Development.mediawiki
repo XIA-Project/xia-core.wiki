@@ -2,6 +2,11 @@
 * [[Set Up An XIA Environment]]
 * [[Using XIA]]
 
+==Useful Information==
+* [[XIA Source Tree]] walkthrough
+* List of [[Sample Applicaitons]] indicating what features they use
+* List of XIA Utilities and Daemons and what features they use[[]] 
+
 ==Writing XIA Enabled Applications==
 * [[Writing XIA Applications]]
 * [[XIA Interposition Library]]
