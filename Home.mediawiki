@@ -26,28 +26,3 @@ A detailed description of the prototype can be found in: [[XIA Prototype Overvie
 # [[Using XIA]]
 # [[Sample Applications]]
 # [[Writing XIA Applications]]
-# [[Debugging]]
-
-<!--
-//== Building and Using XIA ==
-XIA is only available on Linux at this time. It has been tested on Ubuntu 11.10 and newer systems but should work on any reasonably up to date Linux distribution. 
-
-The XIA source code and sample applications are available in a couple of different formats: 
-* For testing in a distributed network test environment, XIA is available to be run on the [http://www.geni.net/ GENI testbed]. See the [[Running XIA on GENI]] instructions for details. Note: this method requires a GENI account and knowledge of how the GENI test network operates. 
-
-* For limited testing, XIA is also available for download either in source form or as part of a pre-configured virtual machine. A configuration file is included which creates a virtual network containing 2  network endpoints connected by a pair of routers. This simple network is sufficient to test all of the features of XIA. See the [[Building and Using XIA]] page for details.
-
-The [[XIA FAQ]] contains answers to commonly asked questions on building and running the prototype.
-
-//== Sample Applications and Demos ==
-
-; [[Sample Applications]]
-: A collection of simple C and Python programs using the XIA APIs.
-
-; [[Web Demo]]
-:  The web demo consists of several applications including a webserver, proxy, and streaming video server. the demo uses all of the XIA principle types and can be used with any standard web browser.
-
-; [[How To Write XIA Applications | Create XIA applications]]
-: A walkthrough on creating new XIA applications in C and Python.
-
--->
