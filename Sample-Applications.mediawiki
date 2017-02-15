@@ -1,31 +1,29 @@
 Sample programs in C and Python can be found in the XIA source tree in the following locations:
-* '''bin'''
-** xping - XIA implementation of ping (source is in applications/xping)
-** xtraceroute - XIA implementation of traceroute (source is in applications/xtraceroute)
-* '''applications/example'''	
-** chunk_copy_server - a very simple (and insecure) file copy client that uses chunking
-** chunk_copy_client - server that ccp talks to	
-** echoserver - multi threaded echo server using stream and datagram sockets.
-** echoclient - multi threaded stream oriented echoclient for load testing.
-** echoclient-datagram - multi thread load client using datagram sockets	
-** echoclient-simple - interactive echo client that can do stream or datagram connections	
-** time_of_day_client - simple time of day client
-** time_of_day_server - simple time of day server		
-** echoclient.py - stream echo client in python
-** echoclient-datagram.py - datagram echo client in python
-** echoserver.py - datagram echo server in python
-* '''applications/demo/web/'''
-** videoXiaServer - the video server used by the XIA web demo
-** various other test and example files
-* '''applications/web''' contains the Python code for the XIA proxy and web server 
-* '''applications/demo/web_demo''' contains the Python code for the hello and stock ticker applications
-* '''daemons''' contains the code for the XIA bootstrap services
-** xhcp - XIA implementation of a DHCP-like service
-** xroute - XIA routing daemon
-** nameserver - a simple XIA based nameserver
-
-<br /><br />
-{|
-|[[Running XIA|Previous: Running XIA]]
-|[[Writing XIA Applications|Next: Writing XIA Applications]]
-|}
+* <code>applications</code>
+** <code>cachetools</code>
+*** <code>cacheload</code> loads a content chunk into the cache
+*** <code>cachepurge</code> exicts a chunk form the content cache
+** <code>example</code>
+*** <code>dag_manipulation</code>
+****  <code>dagaddr_example</code> is a simple DAG manipulation
+*** <code>echoclient</code> is a multithreaded streaming client for the echo server. Run echoclient -h for options
+** <code>echoclient.py</code> is a simple stream echo client in python
+*** <code>echoclient-datagram</code> is the same as <code>echoclient</code> but using datagram sockets
+*** <code>echoclient-datagram.py</code> is simple datagram client in python
+*** <code>echoclient-simple</code> is interactive echo client that can do stream or datagram connections
+*** <code>echoserver</code> is a multi threaded echo server using stream and datagram sockets	
+*** <code>echoserver.py</code> is a datagram echo server in python
+*** <code>speedtest</code> contains multiple benchmarking tools
+*** <code>time_of_day_client</code> is a simple time of day client
+*** <code>time_of_day_server</code> is a simple time of day server		
+*** xssl
+**** <code>echoclient</code> using encrypted traffic
+**** <code>echoserver</code> using encrypted traffic
+** <code>tcp</code> contains some simple python apps for testing the XIA interposition library
+** <code>video-use-case</code> video content provider and XIA proxy that works with the Dash video library 
+** <code>xftp</code> contains a simple file transfer utility that works with content chunks
+** <code>xping</code> utility
+** <code>xtraceroute utility</code>
+* <code>tools</code> 
+** <code>firehose</code> performance test app that sends data as fast as possible
+** <code>drink</code> is the <code>firehose</code> client
