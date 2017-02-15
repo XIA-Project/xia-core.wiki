@@ -6,7 +6,7 @@
 * [[XIA Source Tree]] walkthrough
 * List of [[Sample Applications]] indicating what features they use
 * List of XIA [[System Applications]] and what features they use
-* [http://www.cs.cmu.edu/~xia/api/index.html#Xsockets Xsockets API] 
+* [http://www.cs.cmu.edu/~xia/api/index.html#Xsockets Xsocket API] 
 * [http://www.cs.cmu.edu/~xia/api/index.html#Xcache Xcache API]
 * [http://www.cs.cmu.edu/~xia/api/index.html#dags DAG Library]
 
