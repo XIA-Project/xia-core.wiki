@@ -69,8 +69,3 @@ Add the following line to your .bashrc, .profile, or .zshrc file to make the XIA
 <pre>
 export MANPATH=$MANPATH:~/xia-core/doc/man
 </pre>
-
-<br /><br />
-{|
-|[[Running XIA|Next: Running XIA]]
-|}
