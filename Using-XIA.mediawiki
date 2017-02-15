@@ -89,6 +89,7 @@ Although not needed for normal XIA network operation, it can be useful to create
 The <code>hosts.xia</code> file will be created on each of the specified nodes containing DAGs for all of the nodes specified. See the [[XMAKEHOSTS]] man page for additional details.
 
 ===Verify the Network===
+====Check service status====
 The command <code>xianet check</code> will display a system status similar to the output below. This example was generated on router1 which is running the nameserver. The 2 stats related processes in stopped state is normal.
 <pre>
 click:                   running
@@ -99,6 +100,31 @@ xnameservice:            running
 statsserver:             stopped
 xstats:                  stopped
 </pre>
+
+====Check the routing table====
+
+====Ping another node====
+'''If the `hosts.xia` file was created when building the network:'''
+<pre>
+xping server0
+</pre>
+
+'''If the hosts.xia file does not exist'''
+* ssh to server0
+<pre>
+cd xia-core
+xdag
+</pre>
+* output will look like <code>server0 RE AD:8e16665fff15fec231d9cbe7e8a527932d3be390 HID:ea9e1196d2aa8d0c2984602ff50dbebf7908e4d0</code>
+* copy everything from RE to the end of the line
+* ssh to host0
+<pre>
+cd xia-core
+# be sure to put the RE string inside quotes in the following command
+xping "RE ............"
+</pre>
+
+
 
 
 ==Advanced Configurations==
