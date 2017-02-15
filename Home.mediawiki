@@ -20,9 +20,3 @@ The XIA prototype allows users to do following:
 
 A detailed description of the prototype can be found in: [[XIA Prototype Overview]].
 
-==Guide to Using the Prototype==
-
-# [[Set Up An XIA Environment]]
-# [[Using XIA]]
-# [[Sample Applications]]
-# [[Writing XIA Applications]]
