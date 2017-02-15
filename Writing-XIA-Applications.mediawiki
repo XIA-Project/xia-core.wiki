@@ -15,6 +15,10 @@
 * [http://www.cs.cmu.edu/~xia/api/index.html#Xcache Xcache API]
 * [http://www.cs.cmu.edu/~xia/api/index.html#dags DAG Library]
 
+==Example Applications==
+[[Sample Applications]]
+[[System Applications]]
+
 ==Working With DAGs==
 Several APIs are provided for working with DAGs
 * [http://www.cs.cmu.edu/~xia/api/Xgetaddrinfo_8c.html#abba824e3101e9b467eb972b81a3e8da2 Xgetaddrinfo()] is used to look up DAGs in the name server similar to how standard DNS works. It can also be used to create local DAGs that can be used to bind to sockets.
@@ -25,8 +29,6 @@ Several APIs are provided for working with DAGs
 ** The [http://www.cs.cmu.edu/~xia/api/classGraph.html Graph] class is used to manage DAGs.
 
 XIA uses [https://en.wikipedia.org/wiki/Directed_acyclic_graph Directed Acuclic Graphs] (DAGs) as network addresses.
-
-The XIA socket API calls take DAGs in one of two string formats: DAG and RE. Since constructing these strings for all but the simplest DAGs is moderately painful, we've also created DAG manipulation library to simplify the task.
 
 Sometimes it's helpful to be able to see a visual representation of a DAG; to this end, we've created a [http://www.cs.cmu.edu/~dnaylor/dagtool/ DAG visualization tool].
 
@@ -64,9 +66,6 @@ The numbers following each XID indicate to which other nodes a node has outgoing
 
 ===URL Format===
 
-
-===DAG Manipulation Library===
-Building DAG strings as described above can be tedious, so the XIA distribution includes a user level library for building and manipulating DAGs. See [http://www.cs.cmu.edu/~xia/api/dag/ the documentation].
 
 ==Annotated Examples==
 
