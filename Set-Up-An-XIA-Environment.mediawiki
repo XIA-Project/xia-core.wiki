@@ -1,5 +1,5 @@
 ==Build XIA==
-XIA is currently only distributed in source form. This page describes how to get get and build the code.
+XIA is currently only distributed in source form. This page describes how to get and build the code.
 
 ===Preferred Platform===
 XIA is developed and has been tested on [https://www.ubuntu.com Ubuntu 16.04] or later. Other Linux distributions may also work but have not been tested.
@@ -11,9 +11,6 @@ sudo apt-get install git libxml2 libxml2-dev libssl-dev libprotobuf-dev \
   protobuf-compiler python-protobuf python-networkx python-nacl python-pip \
   python-tk python-dev python-requests python-crypto build-essential openssl
 </pre>
-
-
-===Documentation Dependancies (optional)===
 
 ===Get the XIA source code===
 NOTE: The [https://github.com/XIA-Project/xia-core/tree/xia-v2 XIA-V2] branch is the most up-to-date stable code and is recommended for evaluators.
@@ -45,6 +42,13 @@ Cleanup
 make clean
 </pre>
 
+
+===Add The XIA bin Directory To The Path (optional)===
+Add the following line to your .bashrc, .profile, or .zshrc file to avoid having to include the path to the XIA utilities.
+<pre>
+export PATH=$PATH:~/xia-core/bin
+</pre>
+
 ===Generate API Documentation===
 If desired, man pages for the XIA utilities and APIs may be generated locally. This is an optional step.
 
@@ -61,7 +65,7 @@ make doc
 </pre>
 
 '''Make the man pages visible'''
-Running the following command will make the man pages available for the current terminal session. To make it permanent, add the command to your .bashrc or .zshrc file.
+Add the following line to your .bashrc, .profile, or .zshrc file to make the XIA man pages accessible.
 <pre>
 export MANPATH=$MANPATH:~/xia-core/doc/man
 </pre>
