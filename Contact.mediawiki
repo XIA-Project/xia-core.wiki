@@ -8,3 +8,8 @@
 * [https://mailman.srv.cs.cmu.edu/mailman/listinfo/xia-announce XIA-Announce] is a read-only list for announcements of new XIA releases and events. This list is open to everyone.
 
 * [https://mailman.srv.cs.cmu.edu/mailman/listinfo/xia-users XIA-Users] is an unmoderated general discussion mailing list for XIA. Everyone is welcome to join and participate in the discussion, whether you are an XIA user or developer, or are just curious about to know more about XIA.  This is the place to post ideas, share problems and solutions, and discuss the design and goals of XIA. 
+
+===Slack===
+We're trying out Slack for project communication. 
+* People with CMU email addresses can join here: [https://xia-cmu.slack.com/signup]
+* Everyone else, send a message to [mailto:xia-users-help@cs.cmu.edu] and we'll add you.
