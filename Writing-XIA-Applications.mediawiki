@@ -42,7 +42,7 @@ XIA uses [https://en.wikipedia.org/wiki/Directed_acyclic_graph Directed Acuclic 
 Sometimes it's helpful to be able to see a visual representation of a DAG; to this end, we've created a [http://www.cs.cmu.edu/~dnaylor/dagtool/ DAG visualization tool].
 
 
-== How to read a DAG==
+===How to read a DAG===
 <pre>
 DAG 2 0 - 
 AD:24b1979de47c480b786b45f1c57b4d19d2681a25 1 - 
@@ -63,11 +63,11 @@ Otherwise the next edge will be checked which in this case is 0 (AD). If a route
 
 If no route to the AD is found, the 3rd edge is checked. Because it is a '-' there are no further fallback paths available and the DAG will be treated as non-routable.
 
-==DAG Representations==
+===DAG Representations===
 
 '''TODO''': inset a picture of the example DAG
 
-===RE Format===
+====RE Format====
 The RE format is simple and relatively easy to use but cannot represent all DAGs. Because of this, RE formatted DAGs are input only, there is no code that returns an RE DAG to the user. 
 
 An RE string consists of the characters "RE " followed by a chain of XIDs, each of which can optionally have a fallback path from the previous node in the chain to itself. Nodes are separated by spaces and parens are used to mark fallback paths. Open and close parens must have a space on either side. The "start" node is implicit and does not appear in the string. For example:
@@ -75,7 +75,7 @@ An RE string consists of the characters "RE " followed by a chain of XIDs, each 
 RE ( AD:24b1979de47c480b786b45f1c57b4d19d2681a25 HID:d5b3cf4904b8f8462fbb916ae54ea55ad7fd8836 ) SID:69276369b5dc391ab12895b928cac945fd82a5d2
 </pre>
 
-===DAG Format===
+====DAG Format====
 The DAG format is capable of encoding arbitrary graphs but is difficult to construct manually. A DAG string is a list of XIDs and their outgoing edges separated by the '-' character; by convention, we use "- \n" as the separator to make DAG strings easier to read when printed. Nodes are implicitly numbered starting from 0. This index is used by other nodes to denote an outgoing edge to a node. A DAG string begins with the characters "DAG " and is followed by the start node's outgoing edges (separated by spaces). This is followed by the list of XIDs and their outgoing edges.
 <pre>
 DAG 2 0 - 
@@ -84,13 +84,13 @@ HID:d5b3cf4904b8f8462fbb916ae54ea55ad7fd8836 2 -
 SID:69276369b5dc391ab12895b928cac945fd82a5d2
 </pre>
 
-===URL Format===
+====URL Format====
 URL formatted DAGs are essentially identical to the DAG format with the newlines stripped out and URL-safe characters replacing spaces and other problematic characters.
 <pre>
 http://DAG.2.0.-.AD$24b1979de47c480b786b45f1c57b4d19d2681a25.1.-.HID$d5b3cf4904b8f8462fbb916ae54ea55ad7fd8836.2.-.SID$69276369b5dc391ab12895b928cac945fd82a5d2
 </pre>
 
-===Binary Format===
+====Binary Format====
 Binary DAGs are stored in a sockaddr_x which is laid out as follows:
 <pre>
 #define CLICK_XIA_ADDR_MAX_NODES   20
@@ -127,9 +127,9 @@ typedef struct {
 } sockaddr_x;
 </pre>
 
-==Example DAG Handling Code==
+===Example DAG Handling Code===
 
-===Lookup a DAG using the nameserver===
+====Lookup a DAG using the nameserver====
 <pre>
 #include "Xsocket.h"
 
@@ -143,7 +143,7 @@ typedef struct {
     Xfreeaddrinfo(pai);
 </pre>
 
-===Convert a DAG into a string===
+====Convert a DAG into a string====
 <pre>
 #include "Xsocket.h"
 #include "Dagaddr.hpp"
@@ -162,7 +162,7 @@ typedef struct {
     printf("URL format:\n%s\n", g.http_url_string().c_str());
 </pre>
 
-===Create and register a DAG from a string===
+====Create and register a DAG from a string====
 <pre>
 #include "Xsocket.h"
 
@@ -176,7 +176,7 @@ typedef struct {
     XregisterName("test.sample.xia", &sax);
 </pre>
 
-===Create a sockaddr_x using XgetAddrinfo===
+====Create a sockaddr_x using XgetAddrinfo====
 Use Xgetaddrinfo to create a DAG for the local host using the newly created SID. If <code>hints</code> is NULL a simple no fallback DAG will be created. If the <code>hints.ai_flags</a> has <code>XIA_FALLBACK</code> flag is set the returned DAG will have a primary path that goes directly to the SID, and A fallback path that first goes through the AD and HID.
 <pre>
 #include "Xsocket.h"
@@ -200,7 +200,7 @@ Use Xgetaddrinfo to create a DAG for the local host using the newly created SID.
     Xfreeaddrinfo(&pai);
 </pre>
 
-===Create a DAG by hand===
+====Create a DAG by hand====
 <pre>
 #include "dagaddr.hpp"
 
