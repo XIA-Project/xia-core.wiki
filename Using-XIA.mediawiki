@@ -109,7 +109,7 @@ xstats:                  stopped
 ====Check the routing table====
 Run the [[XROUTE]] command to get a table similar to one of the following. See the [[XIA Routing]] section for information on what the route table contains.
 
-'''Router'''
+Router
 <pre>
 TYPE  XID                                           PORT          FLAGS    NEXT HOP
 ------------------------------------------------------------------------------------------------------------------------
@@ -132,7 +132,7 @@ CID   (default)                                     -7 (fallback) 00000000
 IP    (default)                                     -7 (fallback) 00000000
 </pre>
 
-'''Host'''
+Host
 <pre>
 TYPE  XID                                           PORT          FLAGS    NEXT HOP
 ------------------------------------------------------------------------------------------------------------------------
@@ -149,13 +149,48 @@ CID   (default)                                     -7 (fallback) 00000000
 IP    (default)                                      0            0000ffff hid:3a6438d7ffbebb2d4ac19893cf88de5bcf51d4fc
 </pre>
 
+====Run the echo apps====
+The <code>echoserver</code> and <code>echoclient</code> applications are a simple way to check to see that the network is operating correctly.
+
+* On server0
+<pre>
+cd xia-core/applications/examples
+./echoserver
+</pre>
+
+* On host0
+<pre>
+cd xia-core/applications/examples
+./echoclient
+</pre>
+
+Example Output
+<pre>
+barrettd@host0:~/xia-core/applications/example$ ./echoclient
+
+XIA Echo Client (v1.0): started
+
+DAG 0 -
+AD:06dc5ffb814f68aecbc05ef34a577d3ac5d0f9a2 1 -
+HID:8c112ca51f64e86e9ea33fdb432750d6402bbdc6 2 -
+SID:f31bab1cc2fff7622d2ead1f409781916a2e0b5e
+Xsock    3 created
+Xsock    3 connected
+512
+Xsock    3 sent 512 of 512 bytes
+    3 received 512 bytes
+Xsock    3 received 512 bytes in total
+Xsock    3 closed
+</pre>
+
+
 ====Ping another node====
-'''If the <code>hosts.xia</code> file was created when building the network:'''
+If the <code>hosts.xia</code> file was created when building the network:
 <pre>
 xping server0
 </pre>
 
-'''If the <code>hosts.xia</code> file does not exist'''
+If the <code>hosts.xia</code> file does not exist
 * ssh to server0
 <pre>
 cd xia-core
@@ -170,7 +205,29 @@ cd xia-core
 xping "RE ............"
 </pre>
 
+Example Output
+<pre>
+barrettd@host0:~/xia-core$ xping server0
+PING DAG 0 -
+AD:06dc5ffb814f68aecbc05ef34a577d3ac5d0f9a2 1 -
+HID:8c112ca51f64e86e9ea33fdb432750d6402bbdc6: 56 data bytes
 
+bytes=64 icmp_seq=0 time=10 ms
+from DAG 0 -
+AD:06dc5ffb814f68aecbc05ef34a577d3ac5d0f9a2 1 -
+HID:8c112ca51f64e86e9ea33fdb432750d6402bbdc6
+
+bytes=64 icmp_seq=1 time=9 ms
+from DAG 0 -
+AD:06dc5ffb814f68aecbc05ef34a577d3ac5d0f9a2 1 -
+HID:8c112ca51f64e86e9ea33fdb432750d6402bbdc6
+
+^C
+
+----(null) PING Statistics----
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip (ms)  min/avg/max = 9/9/10
+</pre>
 
 
 ==Advanced Configurations==
