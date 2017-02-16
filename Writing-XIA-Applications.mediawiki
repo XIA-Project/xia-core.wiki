@@ -50,6 +50,19 @@ HID:d5b3cf4904b8f8462fbb916ae54ea55ad7fd8836 2 -
 SID:69276369b5dc391ab12895b928cac945fd82a5d2
 </pre>
 
+In this example, the nodes are implicitly ordered:
+* 0 AD:24b1979de47c480b786b45f1c57b4d19d2681a25
+* 1 HID:d5b3cf4904b8f8462fbb916ae54ea55ad7fd8836 
+* 2 SID:69276369b5dc391ab12895b928cac945fd82a5d2
+
+The numbers following each XID indicate to which other nodes a node has outgoing edges (in order of priority). The 2 and 0 in the first line are the implicit starting node's outgoing edges. The service ID is the sink node and thus has no outgoing edges (and is not followed by a '-').
+
+When processing this DAG, the first value is 2, if a route to the node 2 (SID) is present the next pointer in the DAG will be advanced to node 2. Because it is the final intent of the DAG, no further processing is necessary.
+
+Otherwise the next edge will be checked which in this case is 0 (AD). If a route to the AD is found the DAG's next pointer is moved to node 0. Processing then continues on the list of edges in node 0.
+
+If no route to the AD is found, the 3rd edge is checked. Because it is a '-' there are no further fallback paths available and the DAG will be treated as non-routable.
+
 ==DAG Representations==
 
 '''TODO''': inset a picture of the example DAG
@@ -71,15 +84,6 @@ HID:d5b3cf4904b8f8462fbb916ae54ea55ad7fd8836 2 -
 SID:69276369b5dc391ab12895b928cac945fd82a5d2
 </pre>
 
-In this example, the nodes are implicitly ordered:
-* 0 AD:24b1979de47c480b786b45f1c57b4d19d2681a25
-* 1 HID:d5b3cf4904b8f8462fbb916ae54ea55ad7fd8836 
-* 2 SID:69276369b5dc391ab12895b928cac945fd82a5d2
-
-The numbers following each XID indicate to which other nodes a node has outgoing edges (in order of priority). The 2 and 0 in the first line are the implicit starting node's outgoing edges. The service ID is the sink node and thus has no outgoing edges (and is not followed by a '-').
-
-When processing this DAG, the first value is 2, if a route to the node 2 (SID) is present the next pointer in the DAG will be advanced to node 2. Otherwise processing will continue to the next edge on the first line (0). If a route to 0 is found, the next pointer will be advanced to node 0 and the process repeats. We again check the next edge which is '-'. This indicates that there are no more paths to evaluate and and no valid route has been found.
-
 ===URL Format===
 URL formatted DAGs are essentially identical to the DAG format with the newlines stripped out and URL-safe characters replacing spaces and other problematic characters.
 <pre>
@@ -87,7 +91,41 @@ http://DAG.2.0.-.AD$24b1979de47c480b786b45f1c57b4d19d2681a25.1.-.HID$d5b3cf4904b
 </pre>
 
 ===Binary Format===
+Binary DAGs are stored in a sockaddr_x which is laid out as follows:
+<pre>
+#define CLICK_XIA_ADDR_MAX_NODES   20
+#define CLICK_XIA_XID_ID_LEN       20
+#define CLICK_XIA_XID_EDGE_NUM     4
 
+struct click_xia_xid {
+    uint32_t type;
+    uint8_t id[CLICK_XIA_XID_ID_LEN];
+};
+
+struct click_xia_xid_edge
+{
+    unsigned idx : 7;     /* index of node this edge points to */
+    unsigned visited : 1; /* visited edge? */
+};
+
+struct click_xia_xid_node {
+    click_xia_xid xid;
+    click_xia_xid_edge edge[CLICK_XIA_XID_EDGE_NUM];
+};
+
+typedef struct click_xia_xid xid_t;
+typedef struct click_xia_xid_node node_t;
+
+typedef struct {
+    unsigned char s_count;
+    node_t        s_addr[CLICK_XIA_ADDR_MAX_NODES];
+} x_addr_t;
+
+typedef struct {
+	unsigned short sx_family;
+	x_addr_t      sx_addr;
+} sockaddr_x;
+</pre>
 
 ==Example Code==
 
@@ -202,4 +240,3 @@ AD:1234567890123456789012345678901234567890 1 -
 HID:1111111111111111111111111111111111111111 2 - 
 SID:2222222222222222222222222222222222222222
 </pre>
-
