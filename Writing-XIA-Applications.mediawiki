@@ -71,14 +71,3 @@ The numbers following each XID indicate to which other nodes a node has outgoing
 
 ===URL Format===
 
-
-==Annotated Examples==
-
-* [[Python Example]]
-* [[C Example]]
-
-<br /><br />
-{|
-|[[Running Sample Applications|Previous: Running Sample Applications]]
-|[[Debugging|Next: Debugging]]
-|}
