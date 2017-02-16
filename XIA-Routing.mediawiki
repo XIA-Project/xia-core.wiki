@@ -48,7 +48,7 @@ Not currently used, but will likely contain useful information in the new routin
 Indicates the HID of the node to send the packet to so that it continues to move toward it's ultimate destination.
 
 ==Examples==
-See the [[DAG]] discussion for more detailed descriptions of how DAGs in XIA work.
+See the [[Writing-XIA-Applications#working with dags | DAG]] section for more detailed descriptions of how DAGs in XIA work.
 
 These examples use the routing table above.
 
