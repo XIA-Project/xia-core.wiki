@@ -127,7 +127,7 @@ typedef struct {
 } sockaddr_x;
 </pre>
 
-==Example Code==
+==Example DAG Handling Code==
 
 ===Lookup a DAG using the nameserver===
 <pre>
