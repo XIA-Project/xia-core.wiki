@@ -7,9 +7,9 @@ The interposition library is perpetual beta state as we add new functionality re
 
 
 ==How Do We Do It?==
-The interposition library is implemented as a shared library (<code>xwrap.so</code). It is loaded into the process space before any systems libraries and takes ownership of all of the function calls that can be used with sockets. This is accomplished by using the <code>LD_PRELOAD</code> environment variable. Each function in the library inspects the function parameters (usually just the file descriptor) to determine if the call should be redirected to the Xsockets API, or if can be passed through to the default API.
+The interposition library is implemented as a shared library (<code>xwrap.so</code>). It is loaded into the process space before any systems libraries and takes ownership of all of the function calls that can be used with sockets. This is accomplished by using the <code>LD_PRELOAD</code> environment variable. Each function in the library inspects the function parameters (usually just the file descriptor) to determine if the call should be redirected to the Xsockets API, or if can be passed through to the default API.
 
-* Any call that specifies the <code>AF_INET</code> is captured and the family is replaced with <code>AF_XIA</code>. The only major downside of this is that we cannot currently support applications that might want to use both IP and XIA at the same time. IPv6 code will work in parallel however. Examples here are the <code>socket</code> and <code>inet_ntop</code> among others.
+* Any call that specifies the <code>AF_INET</code> is captured and the family is replaced with <code>AF_XIA</code>. The only major downside of this is that we cannot currently support applications that might want to use both IP and XIA at the same time. IPv6 code will work in parallel however. Examples here are <code>socket</code> and <code>inet_ntop</code> among others.
 
 * All name related calls such as <code>getaddrinfo</code> and <code>gethostbyname</code> are essentially nat'ed internally. A more detailed description follows below.
 
