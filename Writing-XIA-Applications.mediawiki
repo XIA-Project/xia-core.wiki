@@ -23,9 +23,6 @@
 '''TODO:''' DO we need to keep these around?
 * [[C Example]]
 * [[Python Example]]
-
-* Register with the name server
-* DAGs
 * caching
 
 ==Working With DAGs==
