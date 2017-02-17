@@ -174,7 +174,7 @@ typedef struct {
 </pre>
 
 ====Create a sockaddr_x using XgetAddrinfo====
-Use Xgetaddrinfo to create a DAG for the local host using the newly created SID. If <code>hints</code> is NULL a simple no fallback DAG will be created. If the <code>hints.ai_flags</a> has <code>XIA_FALLBACK</code> flag is set the returned DAG will have a primary path that goes directly to the SID, and A fallback path that first goes through the AD and HID.
+Use Xgetaddrinfo to create a DAG for the local host using the newly created SID. If <code>hints</code> is NULL a simple no fallback DAG will be created. If the <code>hints.ai_flags</code> has <code>XIA_FALLBACK</code> flag is set the returned DAG will have a primary path that goes directly to the SID, and A fallback path that first goes through the AD and HID.
 <pre>
 #include "Xsocket.h"
 #include "Xkeys.h"
