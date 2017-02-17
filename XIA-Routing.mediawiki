@@ -77,8 +77,9 @@ Packet originating on router0 destined for a service on host0.
 <pre>
 ----------------------------------------- SID:[...ssss]
  \---AD:[...e390] --- HID:[...e4d0] ---/
+  \--- HID:[...9999] -----------------/
 </pre>
 
-Router0 looks at the packet in the forwarding engine using the 1st path in the DAG which points directly to the SID. No entry is found in the forwarding tables, so the fallback port is returned. The packet is then fed back into the forwarding table with the pointer now pointing to the AD on the second path. Router0 knows what to do with this and advances the pointer to the HID. It now finds a route to the HID and sends the packet out port 0 to host0. 
+Router0 looks at the packet in the forwarding engine using the 1st path in the DAG which points directly to the SID. No entry is found in the forwarding tables, so the fallback port is returned. The packet is then fed back into the forwarding engine and the second edge pointing to the AD is tried. Router0 knows what to do with this and advances the pointer to the HID. It now finds a route to the HID and sends the packet out port 0 to host0. 
 
-DAG processing at host0 proceeds normally using the fallback path. If for some reason the SID is not present on host0, it would fallback, find that there are no other fallback paths to take and discard the packet.
+DAG processing at host0 proceeds normally on the fallback path. If for some reason the SID is not present on host0, the packet will be discarded. The final fallback path can't be used once the next pointer into the DAG has been advanced to the AD or HID in the first fallback path. Fallback paths can only be taken when the first element on the current path is not resolvable.
