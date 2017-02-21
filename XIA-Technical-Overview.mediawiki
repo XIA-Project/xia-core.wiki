@@ -17,7 +17,19 @@ The current incarnation supports five XIA principal types: AD (Administrative Do
 The current XIA prototype release includes the Click implementation of the XIP network stack, socket API for XIA, and network bootstrap/support services (e.g., routing, initial host configuration, name service). Each of the modules is described in more detail below.
 ==Features==
 ===[[XIA Mobility and Intrinsic Security#mobility | Mobility]]===
+
+Mobility in XIA allows for services and clients to be mobile. Active streaming sessions are migrated if the underlying network interface associates with another network. When a mobile service is not in its home network, some or all packets destined to it can be sent to a Rendezvous Service which is aware of the current foreign address for the service.
+
 ===[[XIA Mobility and Intrinsic Security#intrinsic-security | Intrinsic Security]]===
+
+XIA uses various mechanisms to provide intrinsic security. Most of the identifiers used in XIA are hashes of their public keys and are backed by a key-pair only known to the owner of the identifier. We use these identifiers to provide intrinsic security among Hosts and Sessions at different levels.
+
+At the host level, if a router receives packets from an unknown host, it sends a challenge back to the host. The host must respond to the challenge with a private key that matches its HID.
+
+At the socket level, we migrate existing streaming sessions or forward packets to a mobile service with signatures based on public-private key pairs that match the SID of the endpoint sockets.
+
+Even before XIA starts, we use a network joining protocol that allows us to securely establish L2, L3 and higher, connectivity.
+
 ==Principal Types==
 ===AD===
 ===HID===
