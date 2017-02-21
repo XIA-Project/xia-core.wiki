@@ -44,7 +44,9 @@ Even before XIA starts, we use a network joining protocol that allows us to secu
 ===XDatagram===
 ===XCMP===
 ===XARP===
-===NetJoin===
+===[[NetJoin]]===
+We provide a secure network joining protocol for devices to join a network quickly and safely. The protocol is comprised of two parts - the Network Discovery and Advertisement Protocol (NDAP) and Joining and Authentication Protocol (JACP). These protocols allow devices to establish all necessary Layer-2, Layer-3 connectivity and authentication by exchanging just four messages.
+
 ==Services==
 ===routing===
 [[XIA Routing]]
