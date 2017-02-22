@@ -36,6 +36,17 @@ The interposition library is implemented as a shared library (<code>xwrap.so</co
 * we are still adding support to deal with issues caused by <code>exec</code>
 * Existing apps that use raw socket will most likely fail as they write the packet headers themselves.
 
+===Mapping DAGs to IP/ports===
+Under the interposition library, applications act on IP addresses and ports and have idea that they are running over an XIA network. This is accomplished by turning the IP/port pair into an identifier in the form of <code>IP-port<code>. This identifier is used internally in xwrap to lookup the XIA DAG that should be used for communication with the remote process. 
+
+On the server side, XIA creates a new DAG when <code>bind</code> is called and creates forward and reverse mappings between the ID both internally to itself and in the mapping server. An additional hostname/port based mapping is also registered with the mapping server.
+
+If a client calls a name resolution function such as <code>gethostbyname</code> or <code>getaddrinfo</code>, the request is redirected to the mapping server and a DAG is returned. xwrap then creates a fake IP address to associate with the name and returns it to the calling app.
+
+When the client attempts to <code>connect</code> or <code>sendto</code>, the IP/port is used to lookup the DAG internally in the wrapper. If found, the associated DAG is used. If not found, the IP/port pair is converted to an ID and is looked up on the mapping server. The DAG received is not mapped internally so no future trips to the mapping server are required. In this way, xwrap can support both IP and name based lookups.
+
+When data is received, the DAG is used to find the associated IP, port, and socket. The data is then sent up to the application over that socket.
+
 ==Processing Example==
 ===Host0===
 <pre>
