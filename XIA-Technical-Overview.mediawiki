@@ -41,7 +41,17 @@ Even before XIA starts, we use a network joining protocol that allows us to secu
 ==Protocols==
 ===XIP===
 ===XStream===
-===XDatagram===
+===XDatagram (XDP)===
+XDP is a simple message-based connectionless protocol. 
+XDP does not set up a dedicated end-to-end connection, thus no handshaking establishment process for providing reliability, ordering, or data integrity.
+Communication is achieved by transmitting data in one direction from source to destination without verifying the readiness of the receiver.  
+* Unreliable – There is no concept of acknowledgment, retransmission or timeout.
+* Not ordered – If two messages are sent to the same destination, the order in which they arrive cannot be predicted.
+* Lightweight – There is no ordering of messages, no tracking connections.
+* No congestion/flow control – XDP does not support any congestion or flow control.
+
+Network service applications that use XDP include: routing, X-host configuration protocol (XHCP), and name service (NameSrv), etc.
+
 ===XCMP===
 ===XARP===
 ===[[NetJoin]]===
