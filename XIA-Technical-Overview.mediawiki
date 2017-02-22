@@ -37,6 +37,8 @@ At the socket level, we migrate existing streaming sessions or forward packets t
 
 Even before XIA starts, we use a network joining protocol that allows us to securely establish L2, L3 and higher, connectivity.
 
+For implementation details, please refer to the [[XIA Mobility and Intrinsic Security#intrinsic-security | Intrinsic Security]] page.
+
 ==Principal Types==
 ===AD===
 ===HID===
