@@ -18,7 +18,9 @@ The current XIA prototype release includes the Click implementation of the XIP n
 ==Features==
 ===Mobility===
 
-Mobility in XIA allows for services and clients to be mobile. Active streaming sessions are migrated if the underlying network interface associates with another network. When a mobile service is not in its home network, some or all packets destined to it can be sent to a Rendezvous Service which is aware of the current foreign address for the service.
+XIA allows for services and clients to be mobile. Active stream sessions are migrated automatically if the underlying network interface associates with another network. When a mobile service is not in its home network, some or all packets destined to it can be sent to a Rendezvous Service which is aware of the current foreign address for the service.
+
+For implementation details, please refer to the [[XIA Mobility and Intrinsic Security#mobility | Mobility]] page.
 
 ===Intrinsic Security===
 
