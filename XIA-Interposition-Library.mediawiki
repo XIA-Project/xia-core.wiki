@@ -37,10 +37,41 @@ The interposition library is implemented as a shared library (<code>xwrap.so</co
 * Existing apps that use raw socket will most likely fail as they write the packet headers themselves.
 
 ===Detailed Description===
+===Processing===
 ====Mapping between IPv4 and XIA====
+===Example===
+====Host0====
+<code>
+ xwrap netcat -lk 6666
+</code>
+* launch netcat using the interposition library and tell it to listen on port 6666. The port number doesn't matter as it is only used to create an identifier, the actual TCP or UDP port is not used for networking.
+* xwrap.so loads into the process space and hooks the socket related APIs
+* other libraries load into the process space
 
+* xwrap initialization
+** read configuration from the environment (in this instance no switches were set, so xwrap disables all logging)
+** save addresses of the original socket APIs 
+** register the host name (host0) in the mapping server with the AD/HID of the host machine. This will be used later for calls such as <code>gethostbyname</code>
+
+* netcat starts to run
+** create a (X)socket
+** call (X)getaddrinfo to create a sockaddr for the local IP/port and receives a valid IPv4 sockaddr_in
+** call (X)bind which causes the wrapper to:
+*** create a new AD/HID/SID DAG
+*** create an internal mapping between the sockaddr and the DAG
+*** create an identifier using the IP and port
+*** register the ID and DAG in the mapping server
+*** using the port, create another ID mapping the hostname and port to the same DAG
+** bind to port 6666
+
+
+====Client====
+ xwrap netcat -lk 6000
+<pre>
+ #machine 2
+ xwrap netcat host0 6000
+</pre> 
 ==Usage==
-===Running Your Application===
 
 The [[XWRAP]] script is provided to simplify launching your application with the interposition library. It sets the appropriate environment variables and then launches the application with the <code>xwrap.so</code> library injected and loaded before the standard libraries. 
 
@@ -54,15 +85,6 @@ provides several command line switches for generating log messages that can be u
 * The '''-i''' switch causes the wrapper to log informative and debug messages. These are generally more useful for the development of the wrapper than applications using it.
 * The '''-x''' switch logs a message whenever an API call is redirected to the Xsocket API. This switch can be quite useful for debugging problems.
 * The '''-w''' switch logs warnings and errors and can be useful to determine why a wrapped application is not working.
-
-===Examples===
-<pre>
-# host0
-xwrap netcat -lk 6000
-
-#machine 2
-xwrap netcat host0 6000
-</pre> 
 
 ==Captured APIs==
 ===Redirected to XIA===
