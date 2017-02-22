@@ -32,7 +32,8 @@ We establish a unique network joining session for each interface on a given host
 
 ## Routers joining Routers or Controller
 
-<Not yet available in XIA v2.0 as of Feb 2017>
+> Not yet available in XIA v2.0 as of Feb 2017
+
 The network joining protocol also works among routers and an SDN controller. This allows for bringing up ad-hoc networks or test network topologies without administrator configuration on each router. The message exchange for connection establishment between routers is simpler than that between a host and an access-point and can be accomplished in as little as one round-trip time. Once layer-2 and layer-3 connectivity is established, the network joining protocol defers the actual routing setup to the routing services running on the routers.
 
 Network joining for routers differs from a host joining an access point by the following ways:
