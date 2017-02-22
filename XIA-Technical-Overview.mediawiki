@@ -63,8 +63,11 @@ The XIA routing and name server daemons use the XDP protocol.
 
 ===XCMP===
 ===XARP===
-===[[NetJoin]]===
+===NetJoin===
+
 We provide a secure network joining protocol for devices to join a network quickly and safely. The protocol is comprised of two parts - the Network Discovery and Advertisement Protocol (NDAP) and Joining and Authentication Protocol (JACP). These protocols allow devices to establish all necessary Layer-2, Layer-3 connectivity and authentication by exchanging just four messages.
+
+Please visit [[NetJoin]] for a detailed discussion and implementation details.
 
 ==Services==
 ===routing===
