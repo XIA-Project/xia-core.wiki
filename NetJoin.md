@@ -16,7 +16,7 @@ After a client receives a JACP beacon described above, it can review its capabil
 
 For a very detailed specification please visit [JACP Message Spec](https://github.com/XIA-Project/xia-vehicular/blob/master/veh/jacp-spec.org). Link only available to developers.
 
-## Mobility
+## Impact on Mobility
 
 The network joining protocol provides a very significant improvement in terms of mobility. Devices are able to associate, authenticate and join a network with as little as two round trip times between a client and an access point. This allows scenarios such as moving cars joining access points along the road. All this is accomplished with a high level of security because these connections are backed by trusted credentials between the devices and every handshake message being encrypted.
 
