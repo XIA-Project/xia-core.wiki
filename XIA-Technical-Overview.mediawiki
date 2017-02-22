@@ -16,9 +16,14 @@ The current incarnation supports five XIA principal types: AD (Administrative Do
 
 The current XIA prototype release includes the Click implementation of the XIP network stack, socket API for XIA, and network bootstrap/support services (e.g., routing, initial host configuration, name service). Each of the modules is described in more detail below.
 ==Features==
+
 ===Mobility===
 
-XIA allows for services and clients to be mobile. Active stream sessions are migrated automatically if the underlying network interface associates with another network. When a mobile service is not in its home network, some or all packets destined to it can be sent to a Rendezvous Service which is aware of the current foreign address for the service.
+XIA allows for hosts to be mobile while keeping mobility transparent to applications. We support migration of existing stream sessions and discovery of mobile services via a Rendezvous Service.
+
+Active stream sessions are migrated automatically if the underlying network interface associates with another network. This is accomplished by sending a signed MIGRATE request with the new address to the corresponding remote endpoint.
+
+When a mobile service is not in its home network, some or all packets destined to it can be sent to a Rendezvous Service. The rendezvous service then forwards the packets to the mobile host at its current address.
 
 For implementation details, please refer to the [[XIA Mobility and Intrinsic Security#mobility | Mobility]] page.
 
@@ -26,7 +31,7 @@ For implementation details, please refer to the [[XIA Mobility and Intrinsic Sec
 
 XIA uses various mechanisms to provide intrinsic security. Most of the identifiers used in XIA are hashes of their public keys and are backed by a key-pair only known to the owner of the identifier. We use these identifiers to provide intrinsic security among Hosts and Sessions at different levels.
 
-At the host level, if a router receives packets from an unknown host, it sends a challenge back to the host. The host must respond to the challenge with a private key that matches its HID.
+At the host level, if a router receives packets from an unknown host, it sends a challenge back to the host. The host must respond to the challenge with a response that requires it to use its private key which matches its HID.
 
 At the socket level, we migrate existing streaming sessions or forward packets to a mobile service with signatures based on public-private key pairs that match the SID of the endpoint sockets.
 
