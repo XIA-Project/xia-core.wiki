@@ -29,7 +29,7 @@ Notes:
 * In practice, the packet that ends up being dropped is the registration message to the router notifying it that this host is now reachable through the router. This message is sent after the first XHCP beacon is detected by the XHCP Client running on the host and it tries to register on the new network.
 
 ## Session level
-We have a limited session level intrinsic security implementation that was needed to allow for verification of session migration messages. The prototype currently (Nov 14) does not do a TLS like handshake between session/service endpoints to set up a secure session.
+We have a limited session level intrinsic security implementation that was needed to allow for verification of session migration messages. The prototype currently (Feb'2017) does not do a TLS like handshake between session/service endpoints to set up a secure session.
 
 ## Rendezvous level
 Please see the section [Mobile service migration using rendezvous service](https://github.com/XIA-Project/xia-core/wiki/XIA-Mobility-and-Intrinsic-Security#mobile-service-migration-using-rendezvous-service) below for a description of intrinsic security as it pertains to the rendezvous service.
@@ -41,16 +41,14 @@ We implement support for mobility in the XIA prototype at two levels. First, act
 
 ## Active session migration
 For active stream sessions, if a host running the client or the service moves to a new network, the following actions take place:
-* XHCP client on the moved host receives an XHCP beacon from the router in the new network.
-* The XHCP client reconfigures routes in the local routing table to reflect the new router.
-* The XHCP client also registers with the new router by sending it a registration request.
-* Finally, the XHCP client calls XupdateAD() to update the transport about this change.
-* The transport updates the local host DAG.
-* Then the transport sends a MIGRATE message to each remote endpoint for each active stream session and temporarily disables retransmission of DATA messages. MIGRATE messages will be retransmitted using the same reliable stream protocol that is used for data packets. MIGRATEACK messages are not re-transmitted.
-* The remote ends respond with MIGRATEACK messages indicating receipt of the MIGRATE message.
-* The DATA retransmission is resumed on receiving the MIGRATEACK messages for each of the sessions.
+* Network joining deaemon receives a new network announcement.
+* If a decision is made to join the new network, a network joining handshake is completed.
+* This establishes layer-2 and layer-3 connectivity between the mobile host and the new network.
+* After the handshake is completed, all active stream sessions are migrated to the new network:
+* The transport includes a MIGRATE option in messages going out to each remote endpoint for each active stream session. MIGRATE option will be retransmitted using the same reliable stream protocol that is used for data packets.
+* The remote ends respond with MIGRATEACK option in their stream packets indicating receipt of the MIGRATE request.
 
-The MIGRATE message contains - newSrcDAG, dstDAG, timestamp, signature, SID_public_key
+The MIGRATE option contains - newSrcDAG, dstDAG, timestamp, signature, SID_public_key
 where,
 * newSrcDAG - updated source DAG with the new AD that was joined.
 * dstDAG - DAG of the remote endpoint.
@@ -58,34 +56,36 @@ where,
 * signature - Signature using the SID private key for each stream session.
 * SID_public_key - Public key matching the SID that can be used to verify the signature.
 
-The MIGRATEACK message contains - migratedDAG, timestamp, signature, Fixed_host_SID_public_key
-* migratedDAG - same as newSrcDAG in the migrate message.
-* timestamp - same as in the migrate message.
+The MIGRATEACK option contains - migratedDAG, timestamp, signature, Fixed_host_SID_public_key
+* migratedDAG - same as newSrcDAG in the migrate option.
+* timestamp - same as in the migrate option.
 * signature - Signature using the SID private key at the fixed host that did not move.
 * Fixed_host_SID_public_key - public key of the SID that did not move.
 
 Notes:
-* Only the MIGRATE messages are retransmitted, MIGRATEACK messages are not.
+* The MIGRATE and MIGRATEACK options are included in regular stream packets and may be retransmitted as needed.
 * DATA transmission is only suspended on the migrated host. The other end can start sending DATA packets to the migrated host as soon as it receives and verifies the MIGRATE message.
 * If both ends moved, they would have to use the rendezvous service to maintain active connection. See below.
 
 ### Differences from An End-to-End Approach to Host Mobility paper
+
 Here are the key differences in our implementation from the Snoeren paper on which this work is based:
 * Key registration is optional in the paper but our keys are a result of intrinsic security in XIA and are always used to verify migration messages.
-* A special Migrate-OK flag is set in SYN and SYNACK messages for negotiation of migration capability. We allow migration as a default with separate MIGRATE messages.
-* Sequence number in migrate SYN messages is used for supporting migration in the paper, but we have separate MIGRATE and MIGRATEACK transport headers with a message payload that include signatures and timestamp for verification.
+* A special Migrate-OK flag is set in SYN and SYNACK messages for negotiation of migration capability. We allow migration as a default with MIGRATE/MIGRATEACK options in our streaming protocol (XSP).
+* Sequence number in migrate SYN messages is used for supporting migration in the paper, but we use the MIGRATE and MIGRATEACK options in stream transport headers with a payload that include signatures and timestamp for verification.
 
 ## Mobile service migration using Rendezvous service
 
 We use a rendezvous service to allow migration of hosts running mobile services. The mobile service registers a DAG with a fallback to a rendezvous service. The name service then presents the registered DAG to any clients that wish to connect with the mobile service. If the mobile service is not in its home network, SYN packets take a fallback and reach the rendezvous service. The rendezvous service rewrites the primary path in the SYN packet's destination DAG to reflect the latest known location of the mobile service. The "last" pointer is reset and the packet is sent on the network like a new SYN packet. The mobile service receives the SYN request and notices that it went through a rendezvous service. It verifies the changes in the DAG and returns a SYNACK with a signature confirming that the corresponding client can use this modified new DAG for future packets to the mobile service.
 
 Here is a more detailed, step by step description of the rendezvous process:
-* Mobile host is configured with a resolv.conf with rendezvous service control and data port DAGs.
-* The mobile service receives a DAG with the rendezvous service as a fallback on calling Xgetaddrinfo().
+* Mobile host maintains a per-interface configuration with rendezvous service control and data plane DAGs.
+* Mobile service can request DAGs for all interfaces by calling Xgetifaddrs() API.
+* DAGs backed by a Rendezvous service will have the XIFA_RVDAG flag set.
+* The mobile service can then construct a DAG with a rendezvous service fallback by calling Xgetaddrinfo().
 * It registers this DAG with the name service.
 * At this point, the mobile service is free to migrate to a new AD as long as the rendezvous service is available.
-* On migration to a new AD, the XHCP client on the mobile host notices the change.
-* The XHCP client calls XupdateRV() to notify the rendezvous service of the new AD via a control message signed by the HID private key - HID, newMobileHostDAG, timestamp. This control message is currently a datagram message that is transmitted once. It should be sent periodically instead. (TODO)
+* On migration to a new network, the network joining daemon triggers a notification to the rendezvous service of the new AD via a control message signed by the HID private key - HID, newMobileHostDAG, timestamp. This control message is currently a datagram message that is transmitted once. It should be sent periodically instead. (TODO)
 
 On receiving the control message, the rendezvous service:
 * Verifies the sender's public key included in control message matches the sender's HID.
@@ -131,8 +131,3 @@ Notes:
 * The rendezvous service can modify any transport packet, not just SYN. It just turns out that is the only packet that goes through the rendezvous service in practice.
 * In the unlikely event that both the host and service are mobile AND both migrate to a new network at the same time, the active session migration messages won't work but the rendezvous service may be able to help sustain the connection. This has not been tested but should be possible.
 
-## Migration using name service updates - deprecated
-
-The earlier prototype implementation has allowed for mobile service migration to a new network by actively updating the name service when a network change is detected by the XHCP client. Although this approach works well for the prototype, it is not scalable. If the name service is of a global scale, it is not easy to update it quickly, and the rendezvous approach seems like a much better fit to solve this problem.
-
-This functionality was implemented using the XHCP client updates. When the XHCP client notices a new router and registers with a new network, it notifies the name service of the change. The name service would then look for all DAGs using the moved host's HID and update the AD in them to reflect the new network. This involved walking down all the entries in the name service lookup table. This code is now disabled in the intrinsic_security branch that is slated for merge into "develop" branch in early 2015.
