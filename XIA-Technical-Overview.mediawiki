@@ -50,7 +50,7 @@ Communication is achieved by transmitting data in one direction from source to d
 * Lightweight – There is no ordering of messages, no tracking connections.
 * No congestion/flow control – XDP does not support any congestion or flow control.
 
-Network service applications that use XDP include: routing, X-host configuration protocol (XHCP), and name service (NameSrv), etc.
+The XIA routing and name server daemons use the XDP protocol.
 
 ===XCMP===
 ===XARP===
