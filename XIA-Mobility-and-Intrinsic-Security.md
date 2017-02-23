@@ -42,7 +42,7 @@ Please see the section [Mobile service migration using rendezvous service](https
 
 # Mobility
 
-The fast and secure association with mobile networks provided by the [[NetJoin|Network Joining Protocol]] allows XIA devices to move between various networks on a number of available interfaces. Once the layer-2 and layer-3 setup is completed by [[Netjoin]] the XIA stack supports the transitioning of any existing sessions or making existing services available from the new network.
+The fast and secure association with mobile networks provided by the [[NetJoin]] allows XIA devices to move between various networks on a number of available interfaces. Once the layer-2 and layer-3 setup is completed by [[NetJoin]] the XIA stack supports the transitioning of any existing sessions or making existing services available from the new network.
 
 We implement support for mobility in the XIA prototype at two levels. First, active session migration supports migration of a session between two endpoints as a device/host hosting one of the sessions migrates to a new network. Our approach is fundamentally similar to that described in [An End-to-End Approach to Host Mobility](http://www.ai.mit.edu/projects/oxygen/oxygen-book2001/Section2-Network21/N21-05.pdf).
  Second, we provide a Rendezvous service for clients to reach a mobile service. This allows a client to reach a service that has moved to a different network after registering itself with the name service using its old address.
