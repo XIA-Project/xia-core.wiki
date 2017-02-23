@@ -20,7 +20,7 @@ Sample programs in C and Python can be found in the XIA source tree in the follo
 **** <code>echoclient</code> using encrypted traffic
 **** <code>echoserver</code> using encrypted traffic
 ** <code>tcp</code> contains some simple python apps for testing the XIA interposition library
-** <code>video-use-case</code> video content provider and XIA proxy that works with the Dash video library 
+** [[Video Use Case | <code>video-use-case</code>]] video content provider and XIA proxy that works with the Dash video library 
 ** <code>xftp</code> contains a simple file transfer utility that works with content chunks
 ** <code>xping</code> utility
 ** <code>xtraceroute utility</code>
