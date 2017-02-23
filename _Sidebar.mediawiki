@@ -1,7 +1,6 @@
-### [[XIA Introduction|Home]]
+=[[XIA Introduction|Home]]=
 ### [[Overview|XIA Technical Overview]]
 ### [[Running XIA]]
 ### [[Development]]
 ### [[Contact]]
-### [[Random Pages]]
 ### [[Obsolete???]]
