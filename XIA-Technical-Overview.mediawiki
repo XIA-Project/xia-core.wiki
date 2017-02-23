@@ -49,6 +49,8 @@ For implementation details, please refer to the [[XIA Mobility and Intrinsic Sec
 ==DAGs==
 ==Protocols==
 ===XIP===
+XIP is XIA's common network layer for all principal types. It handles per-hop packet forwarding and routing in routers as well as at end-hosts. In the XIA prototype, XIP is implemented as several Click ''elements''. The Click configuration files provided in our source use these elements to implement an XIA router and host. See our [http://www.cs.cmu.edu/~xia/resources/Documents/XIA-nsdi.pdf NSDI paper] for a more detailed explanation of XIP.
+
 ===XStream (XSP)===
 ===XDatagram (XDP)===
 XDP is a simple message-based connectionless protocol. 
