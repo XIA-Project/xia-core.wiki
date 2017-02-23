@@ -34,7 +34,8 @@ Several APIs are provided for working with DAGs
 ** The [http://www.cs.cmu.edu/~xia/api/classNode.html Node] class is used to manage individual XIDs that make up the nodes in a Graph
 ** The [http://www.cs.cmu.edu/~xia/api/classGraph.html Graph] class is used to manage DAGs.
 
-XIA uses [https://en.wikipedia.org/wiki/Directed_acyclic_graph Directed Acuclic Graphs] (DAGs) as network addresses.
+XIA uses [https://en.wikipedia.org/wiki/Directed_acyclic_graph Directed Acyclic Graphs] (DAGs) as network addresses.
+
 
 Sometimes it's helpful to be able to see a visual representation of a DAG; to this end, we've created a [http://www.cs.cmu.edu/~dnaylor/dagtool/ DAG visualization tool].
 
