@@ -49,7 +49,7 @@ For implementation details, please refer to the [[XIA Mobility and Intrinsic Sec
 ==DAGs==
 ==Protocols==
 ===XIP===
-===XStream===
+===XStream (XSP)===
 ===XDatagram (XDP)===
 XDP is a simple message-based connectionless protocol. 
 XDP does not set up a dedicated end-to-end connection, thus no handshaking establishment process for providing reliability, ordering, or data integrity.
