@@ -2,5 +2,5 @@
 * [[XIA Acronyms]]
 * [[XIA SCION Integration]]
 * [[XIA FAQ]]
-* [[ Old startup text]]
+* [[Running XIA on GENI]]
 * [[explorer]]
