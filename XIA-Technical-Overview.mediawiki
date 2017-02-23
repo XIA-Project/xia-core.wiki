@@ -41,7 +41,7 @@ For implementation details, please refer to the [[XIA Mobility and Intrinsic Sec
 
 ===Multi-homing===
 
-Multi-homing is supported in XIA through the [[NetJoin#multihoming-support|Network Joining Protocol]]. It allows XIA devices to join any network available on one or more of the interfaces on the device.
+Multi-homing is supported in XIA through the [[NetJoin#multihoming-support|Network Joining Protocol]]. It allows XIA devices to join any available network on one or more of the interfaces on the device.
 
 A DAG is assigned to each active interface. The user applications can query for these DAGs via the Xgetifaddrs() API calls and build application or service DAGs for a specific interface. This allows the application to choose the incoming interface for its corresponding application on a remote host.
 
