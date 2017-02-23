@@ -23,7 +23,7 @@ This poster presentation on [https://www.youtube.com/watch?v=9cpGYqvHwvg XIA as 
 
 {|
 |
-[https://github.com/XIA-Project/xia-core/wiki/click-router.png [[click-router-thumb.png|border]]]
+[https://github.com/XIA-Project/xia-core/wiki/click-router.png]
 <br/>
 [https://github.com/XIA-Project/xia-core/wiki/click-router.png Click Element Graph]
 |}
