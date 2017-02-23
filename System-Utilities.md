@@ -14,8 +14,3 @@
 * [[XROUTE]]: display/manage the XIA routing tables
 * [[XTOP]]: run top showing only XIA processes
 * [[XWRAP]]: run a standard socket application on the XIA netowrk
-
-TODO:
-* xdocs - launch a browser with the Xsocket API web reference
-* xiaman - Display Xsocket API man pages (for when the xia man direxctory is not in the path)
-
