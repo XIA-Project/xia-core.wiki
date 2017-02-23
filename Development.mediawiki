@@ -19,7 +19,7 @@ Extending XIA via adding new principal types is one of its core features.
 
 Although the code it is based on is out of date now, we presented a [[XIA GENI Tutorial|tutorial]] at GEC 21 in 2014 on how to add a new XID type to XIA. Although the code has changed, the general details are still correct.
 
-This poster presentation on [This video https://www.youtube.com/watch?v=9cpGYqvHwvg Extending XIA] from the same conference presents an overview of the philosophy behind principal types.
+This poster presentation on [https://www.youtube.com/watch?v=9cpGYqvHwvg Extending XIA] from the same conference presents an overview of the philosophy behind principal types.
 
 '''TODO:''' What do we want to say about modifying the XIA system code?
 
