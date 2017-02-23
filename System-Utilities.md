@@ -4,6 +4,7 @@
 * [[XDAG]]: print the node's DAG
 * [[XDEBUG]]: run click (or other XIA) process under GDB
 * [[XDOCS]]: view online documentation
+* [[XIAMAN]]: display XIA man pages
 * [[XIANET]]: start/stop/control XIA
 * [[XINFO]]: generate a snapshot of all XIA system information
 * [[XLOG]]: display/modify XIA logging options
