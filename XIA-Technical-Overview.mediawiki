@@ -19,9 +19,9 @@ The current XIA prototype release includes the Click implementation of the XIP n
 
 ===Mobility===
 
-XIA allows for hosts to be mobile while keeping mobility transparent to applications. We support migration of existing stream sessions and discovery of mobile services via a Rendezvous Service.
+XIA allows for hosts to be mobile while keeping mobility transparent to applications. We support migration of existing stream sessions and discovery of mobile services via a Rendezvous Service. We also support down-time when moving between networks.
 
-Active stream sessions are migrated automatically if the underlying network interface associates with another network. This is accomplished by sending a signed MIGRATE request with the new address to the corresponding remote endpoint.
+Active XSP stream sessions are migrated automatically if the underlying network interface associates with another network. This is accomplished by sending a signed MIGRATE request with the new address to the corresponding remote endpoint.
 
 When a mobile service is not in its home network, some or all packets destined to it can be sent to a Rendezvous Service. The rendezvous service then forwards the packets to the mobile host at its current address.
 
