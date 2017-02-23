@@ -1,6 +1,6 @@
 ==Prerequisites==
 * [[Set Up An XIA Environment]]
-* [[Using XIA]]
+* [[Running XIA]]
 
 ==Useful Information==
 * [[XIA Source Tree]] walkthrough
