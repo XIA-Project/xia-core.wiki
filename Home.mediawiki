@@ -40,5 +40,5 @@ In October 2012, we demoed XIA running on the GENI network at the 15th GENI Engi
 |
 [https://github.com/XIA-Project/xia-core/wiki/XIA-GEC15.pdf [[slides.png]]]
 <br/>
-[[XIA-GEC15.pdf | See the slides]]					
+[https://github.com/XIA-Project/xia-core/wiki/XIA-GEC15.pdf See the slides]					
 |}
