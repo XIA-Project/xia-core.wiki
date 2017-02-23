@@ -1,8 +1,44 @@
-==[[XIA Prototype Overview]]==
 
+
+
+
+
+
+
+==XIA prototype components==
+It all needs a total rewrite!
+Original [[XIA Prototype Overview]] delete once finished editing this page
+
+The XIA prototype is based on the [http://www.read.cs.ucla.edu/click/click Click modular router].
+The current incarnation supports five XIA principal types: AD (Administrative Domain), HID (Host IDentifier), SID (Service IDentifier), CID (Content IDentifier), and FID (Flood IDentifier). The prototype includes the Click implementation of the XIP network stack, socket API for XIA (Xsocket API), and network bootstrap/support services (e.g., routing, initial host configuration, name service). 
+
+[[XIA-overview.jpg|align=center|frame|XIA Prototype Stack Modules]]
+
+The current XIA prototype release includes the Click implementation of the XIP network stack, socket API for XIA, and network bootstrap/support services (e.g., routing, initial host configuration, name service). Each of the modules is described in more detail below.
 ==Features==
-===[[XIA Mobility and Intrinsic Security#mobility | Mobility]]===
-===[[XIA Mobility and Intrinsic Security#intrinsic-security | Intrinsic Security]]===
+
+===Mobility===
+
+XIA allows for hosts to be mobile while keeping mobility transparent to applications. We support migration of existing stream sessions and discovery of mobile services via a Rendezvous Service.
+
+Active stream sessions are migrated automatically if the underlying network interface associates with another network. This is accomplished by sending a signed MIGRATE request with the new address to the corresponding remote endpoint.
+
+When a mobile service is not in its home network, some or all packets destined to it can be sent to a Rendezvous Service. The rendezvous service then forwards the packets to the mobile host at its current address.
+
+For implementation details, please refer to the [[XIA Mobility and Intrinsic Security#mobility | Mobility]] page.
+
+===Intrinsic Security===
+
+XIA uses various mechanisms to provide intrinsic security. Most of the identifiers used in XIA are hashes of their public keys and are backed by a key-pair only known to the owner of the identifier. We use these identifiers to provide intrinsic security among Hosts and Sessions at different levels.
+
+At the host level, if a router receives packets from an unknown host, it sends a challenge back to the host. The host must respond to the challenge with a response that requires it to use its private key which matches its HID.
+
+At the socket level, we migrate existing streaming sessions or forward packets to a mobile service with signatures based on public-private key pairs that match the SID of the endpoint sockets.
+
+Even before XIA starts, we use a network joining protocol that allows us to securely establish L2, L3 and higher, connectivity.
+
+For implementation details, please refer to the [[XIA Mobility and Intrinsic Security#intrinsic-security | Intrinsic Security]] page.
+
 ==Principal Types==
 ===AD===
 ===HID===
@@ -10,13 +46,30 @@
 ===CID===
 ===FID===
 ===4ID===
+==DAGs==
 ==Protocols==
 ===XIP===
 ===XStream===
-===XDatagram===
+===XDatagram (XDP)===
+XDP is a simple message-based connectionless protocol. 
+XDP does not set up a dedicated end-to-end connection, thus no handshaking establishment process for providing reliability, ordering, or data integrity.
+Communication is achieved by transmitting data in one direction from source to destination without verifying the readiness of the receiver.  
+* Unreliable – There is no concept of acknowledgment, retransmission or timeout.
+* Not ordered – If two messages are sent to the same destination, the order in which they arrive cannot be predicted.
+* Lightweight – There is no ordering of messages, no tracking connections.
+* No congestion/flow control – XDP does not support any congestion or flow control.
+
+The XIA routing and name server daemons use the XDP protocol.
+
 ===XCMP===
 ===XARP===
 ===NetJoin===
+
+We provide a secure network joining protocol for devices to join a network quickly and safely. The protocol is comprised of two parts - the Network Discovery and Advertisement Protocol (NDAP) and Joining and Authentication Protocol (JACP). These protocols allow devices to establish all necessary Layer-2, Layer-3 connectivity and authentication by exchanging just four messages.
+
+Please visit [[NetJoin]] for a detailed discussion and implementation details.
+
 ==Services==
 ===routing===
+[[XIA Routing]]
 ===name management===

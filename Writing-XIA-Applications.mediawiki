@@ -1,86 +1,239 @@
-'''TODO:''' New intro.
-
 ==XIA Socket API==
-The Xsockets API was designed to be as similar as possible to the standard socket library to make porting applications easier. It provides 4 socket types:
-* XSOCK_STREAM: similar to TCP style sockets
-* XSOCK_DGRAM: similar to UDP style sockets
-* XSOCK_RAW: similar to the raw sockets used in ping and traceroute
-* XSOCK_CHUNK: a new socket type used for content such as video
+'''Similarities To The Standard Socket Library'''
+* The [http://www.cs.cmu.edu/~xia/api/index.html#Xsockets Xsocket API] was designed to be as similar as possible to the standard socket library to make porting applications easier. Parameter lists are in almost all instances identical to the corresponding Berkley socket API.
+* XIA supports socket of type <code>SOCK_STREAM</code>, <code>SOCK_DGRAM</code>, and <code>SOCK_RAW</code>.
 
-'''Differences from standard sockets'''
-* Naming and Addressing: XIA does not use IP addresses, it instead uses [Directed acyclic graphs | http://en.wikipedia.org/wiki/Directed_acyclic_graph] to specify destinations. '''TODO''' we need a link to a description of DAGs, HIDs, ADs, etc...
-* The Xsockets API does not implement non-blocking sockets in the current release. However, because the xsocket identifier is a standard socket, the normal <code>poll</code> and <code>select</code> functions can be used to provide similar behavior.
+'''Differences From Berkley Sockets'''
+* API calls are prefixed with an X (Xbind, Xpoll, etc...)
+* The address family is <code>AF_XIA</code> instead of <code>AF_INET</code>
+* XIA does not have IP addresses or ports. It uses [https://en.wikipedia.org/wiki/Directed_acyclic_graph| DAGs] in their place
+* XIA uses a <code>sockaddr_x</code> structure instead of <code>sockaddr_in</code> to hold addresses
+* XIA provides additional APIs for content management and DAG manipulation
 
 ===API Documentation===
-* [http://www.cs.cmu.edu/~xia/api/index.html#Xsockets Xsockets API]
+* [http://www.cs.cmu.edu/~xia/api/index.html#Xsockets Xsockets API] 
 * [http://www.cs.cmu.edu/~xia/api/index.html#Xcache Xcache API]
 * [http://www.cs.cmu.edu/~xia/api/index.html#dags DAG Library]
 
+==Example Applications==
+* [[Sample Applications]]
+* [[System Applications]]
 
-===Configuration===
-Since you can use Click to [[Running XIA#wiki-Local_Topologies|run multiple virtual nodes on one machine]], how does an application know which of potentially many virtual hosts it is running on? Each application must tell the socket API which Click host it is logically part of. To accomplish this, each virtual host uses a different port on the localhost interface to send and receive data from Click.
+==Coding Examples==
+'''TODO:''' DO we need to keep these around?
+* [[C Example]]
+* [[Python Example]]
+* caching
 
-A Click host or router is assigned this port in the Click configuration file. For example, in the stock local topology file included in the XIA distribution, host0 uses port 1500.
-<pre>
-host0 :: XIAInstrumentedEndHost (RE AD0 HID0, HID0, 1500, 0, aa:aa:aa:aa:aa:aa);
-</pre>
-The API is made aware of these addresses via an XIA socket configuration file, typically named <tt>xsockconf.ini</tt>. Here's a portion of one:
-<pre>
-[echoclient]
-click_port=1500
+==Working With DAGs==
+Several APIs are provided for working with DAGs
+* [http://www.cs.cmu.edu/~xia/api/Xgetaddrinfo_8c.html#abba824e3101e9b467eb972b81a3e8da2 Xgetaddrinfo()] is used to look up DAGs in the name server similar to how standard DNS works. It can also be used to create local DAGs that can be used to bind to sockets.
+* [http://www.cs.cmu.edu/~xia/api/XgetDAGbyName_8c.html#a756846683b126bf0b347557685c511e3 inet_ntop()] is used to convert DAGs contained in a <code>sockaddr_x</code> structure into a printable sting in the DAG format.
+* [http://www.cs.cmu.edu/~xia/api/XgetDAGbyName_8c.html#a9a2a5c3820ff7b40b29b8cad0ab1002d inet pton()] is used to convert strings in the DAG, RE, or URL format into a <code>sockaddr_x</code>.
+* The DAG library
+** The [http://www.cs.cmu.edu/~xia/api/classNode.html Node] class is used to manage individual XIDs that make up the nodes in a Graph
+** The [http://www.cs.cmu.edu/~xia/api/classGraph.html Graph] class is used to manage DAGs.
 
-[echoserver]
-click_port=1600
-</pre>
-By default, the socket API looks for a file named <tt>xsockconf.ini</tt> in the current directory; within that file, it looks for a section with the same name as the current executable. To specify a custom file or section, use the [http://www.cs.cmu.edu/~xia/api/c/Xsocket_8h.html#a55c1071bc8e968cb9db07a49107c40be <tt>set_conf</tt>] function.
-
-==DAG Manipulation==
-The XIA socket API calls take DAGs in one of two string formats: DAG and RE. Since constructing these strings for all but the simplest DAGs is moderately painful, we've also created DAG manipulation library to simplify the task.
+XIA uses [https://en.wikipedia.org/wiki/Directed_acyclic_graph Directed Acuclic Graphs] (DAGs) as network addresses.
 
 Sometimes it's helpful to be able to see a visual representation of a DAG; to this end, we've created a [http://www.cs.cmu.edu/~dnaylor/dagtool/ DAG visualization tool].
 
-===RE Format===
-The RE format is simple and relatively easy to use but cannot represent all DAGs. An RE string consists of the characters "RE " followed by a chain of XIDs, each of which can optionally have a fallback path from the previous node in the chain to itself. Nodes are separated by spaces and parens are used to mark fallback paths. The "start" node is implicit and does not appear in the string. For example:
-<pre>
-RE AD:1000000000000000000000000000000000000000 HID:0000000000000000000000000000000000000000 SID:1110000000000000000000000000000000001113
-RE ( AD:1000000000000000000000000000000000000000 HID:0000000000000000000000000000000000000000 ) SID:1110000000000000000000000000000000001113
-</pre>
 
-'''TODO:''' show example pictures
-
-===DAG Format===
-The DAG format is capable of encoding arbitrary graphs but is more tedious to construct manually. A DAG string is a list of XIDs and their outgoing edges separated by the '-' character; by convention, we use "- \n" as the separator to make DAG strings easier to read when printed. Nodes are implicitly numbered starting from 0. This index is used by other nodes to denote an outgoing edge to a node. A DAG string begins with the characters "DAG " and is followed by the start node's outgoing edges (separated by spaces). This is followed by the list of XIDs and their outgoing edges.
-
-An example may help clarify:
+===How to read a DAG===
 <pre>
 DAG 2 0 - 
-AD:4349445f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f 2 1 - 
-HID:4849445f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f 2 - 
-SID:534944305f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f
+AD:24b1979de47c480b786b45f1c57b4d19d2681a25 1 - 
+HID:d5b3cf4904b8f8462fbb916ae54ea55ad7fd8836 2 - 
+SID:69276369b5dc391ab12895b928cac945fd82a5d2
 </pre>
 
 In this example, the nodes are implicitly ordered:
-<ol start='0'>
-<li><tt>AD:4349445f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f</tt></li>
-<li><tt>HID:4849445f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f</tt></li>
-<li><tt>SID:534944305f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f</tt></li>
-</ol>
+* 0 AD:24b1979de47c480b786b45f1c57b4d19d2681a25
+* 1 HID:d5b3cf4904b8f8462fbb916ae54ea55ad7fd8836 
+* 2 SID:69276369b5dc391ab12895b928cac945fd82a5d2
+
 The numbers following each XID indicate to which other nodes a node has outgoing edges (in order of priority). The 2 and 0 in the first line are the implicit starting node's outgoing edges. The service ID is the sink node and thus has no outgoing edges (and is not followed by a '-').
 
-'''TODO:''' show picture
+When processing this DAG, the first value is 2, if a route to the node 2 (SID) is present the next pointer in the DAG will be advanced to node 2. Because it is the final intent of the DAG, no further processing is necessary.
 
-'''IMPORTANT:''' Nodes may be listed in any order, with the exception of the sink node which must be listed last.
+Otherwise the next edge will be checked which in this case is 0 (AD). If a route to the AD is found the DAG's next pointer is moved to node 0. Processing then continues on the list of edges in node 0.
 
-===DAG Manipulation Library===
-Building DAG strings as described above can be tedious, so the XIA distribution includes a user level library for building and manipulating DAGs. See [http://www.cs.cmu.edu/~xia/api/dag/ the documentation].
+If no route to the AD is found, the 3rd edge is checked. Because it is a '-' there are no further fallback paths available and the DAG will be treated as non-routable.
 
-==Annotated Examples==
+===DAG Representations===
 
-* [[Python Example]]
-* [[C Example]]
+'''TODO''': inset a picture of the example DAG
 
-<br /><br />
-{|
-|[[Running Sample Applications|Previous: Running Sample Applications]]
-|[[Debugging|Next: Debugging]]
-|}
+====RE Format====
+The RE format is simple and relatively easy to use but cannot represent all DAGs. Because of this, RE formatted DAGs are input only, there is no code that returns an RE DAG to the user. 
+
+An RE string consists of the characters "RE " followed by a chain of XIDs, each of which can optionally have a fallback path from the previous node in the chain to itself. Nodes are separated by spaces and parens are used to mark fallback paths. Open and close parens must have a space on either side. The "start" node is implicit and does not appear in the string. For example:
+<pre>
+RE ( AD:24b1979de47c480b786b45f1c57b4d19d2681a25 HID:d5b3cf4904b8f8462fbb916ae54ea55ad7fd8836 ) SID:69276369b5dc391ab12895b928cac945fd82a5d2
+</pre>
+
+====DAG Format====
+The DAG format is capable of encoding arbitrary graphs but is difficult to construct manually. A DAG string is a list of XIDs and their outgoing edges separated by the '-' character; by convention, we use "- \n" as the separator to make DAG strings easier to read when printed. Nodes are implicitly numbered starting from 0. This index is used by other nodes to denote an outgoing edge to a node. A DAG string begins with the characters "DAG " and is followed by the start node's outgoing edges (separated by spaces). This is followed by the list of XIDs and their outgoing edges.
+<pre>
+DAG 2 0 - 
+AD:24b1979de47c480b786b45f1c57b4d19d2681a25 1 - 
+HID:d5b3cf4904b8f8462fbb916ae54ea55ad7fd8836 2 - 
+SID:69276369b5dc391ab12895b928cac945fd82a5d2
+</pre>
+
+====URL Format====
+URL formatted DAGs are essentially identical to the DAG format with the newlines stripped out and URL-safe characters replacing spaces and other problematic characters.
+<pre>
+http://DAG.2.0.-.AD$24b1979de47c480b786b45f1c57b4d19d2681a25.1.-.HID$d5b3cf4904b8f8462fbb916ae54ea55ad7fd8836.2.-.SID$69276369b5dc391ab12895b928cac945fd82a5d2
+</pre>
+
+====Binary Format====
+Binary DAGs are stored in a sockaddr_x which is laid out as follows:
+<pre>
+#define CLICK_XIA_ADDR_MAX_NODES   20
+#define CLICK_XIA_XID_ID_LEN       20
+#define CLICK_XIA_XID_EDGE_NUM     4
+
+struct click_xia_xid {
+    uint32_t type;
+    uint8_t id[CLICK_XIA_XID_ID_LEN];
+};
+
+struct click_xia_xid_edge
+{
+    unsigned idx : 7;     /* index of node this edge points to */
+    unsigned visited : 1; /* visited edge? */
+};
+
+struct click_xia_xid_node {
+    click_xia_xid xid;
+    click_xia_xid_edge edge[CLICK_XIA_XID_EDGE_NUM];
+};
+
+typedef struct click_xia_xid xid_t;
+typedef struct click_xia_xid_node node_t;
+
+typedef struct {
+    unsigned char s_count;
+    node_t        s_addr[CLICK_XIA_ADDR_MAX_NODES];
+} x_addr_t;
+
+typedef struct {
+	unsigned short sx_family;
+	x_addr_t      sx_addr;
+} sockaddr_x;
+</pre>
+
+===Example DAG Handling Code===
+
+====Lookup a DAG using the nameserver====
+<pre>
+#include "Xsocket.h"
+
+    Xgetaddrinfo("test.sample.xia", NULL, NULL, &pai);
+    
+    sockaddr_x *psa = (sockaddr_x*)pai->ai_addr;
+
+    xia_ntop(AF_XIA, psa, s, sizeof(s));
+    printf("DAG retrieved from the name server:\n%s\n", s);
+
+    Xfreeaddrinfo(pai);
+</pre>
+
+====Convert a DAG into a string====
+<pre>
+#include "Xsocket.h"
+#include "Dagaddr.hpp"
+
+    char str[1024];
+    sockaddr_x addr; // assume addr has been filled in earlier
+
+    // get a string in DAG format
+    xia_ntop(AF_XIA, &addr, str, sizeof(str));
+
+    // alternatively use the Graph object
+    // if a URL formatted string is required, you must use Graph
+    Graph g(&addr);
+
+    printf("DAG format:\n%s\n", g.dag_string().c_str());
+    printf("URL format:\n%s\n", g.http_url_string().c_str());
+</pre>
+
+====Create and register a DAG from a string====
+<pre>
+#include "Xsocket.h"
+
+    sockaddr_x sax;
+    const char *re = "RE ( AD:24b1979de47c480b786b45f1c57b4d19d2681a25 HID:d5b3cf4904b8f8462fbb916ae54ea55ad7fd8836 ) SID:69276369b5dc391ab12895b928cac945fd82a5d2";
+
+    // convert any RE, DAG, or URL formatted string into a sockaddr_x
+    xia_pton(AF_XIA, re, &sax);
+
+    // register the DAG with the nameserver
+    XregisterName("test.sample.xia", &sax);
+</pre>
+
+====Create a sockaddr_x using XgetAddrinfo====
+Use Xgetaddrinfo to create a DAG for the local host using the newly created SID. If <code>hints</code> is NULL a simple no fallback DAG will be created. If the <code>hints.ai_flags</code> has <code>XIA_FALLBACK</code> flag is set the returned DAG will have a primary path that goes directly to the SID, and A fallback path that first goes through the AD and HID.
+<pre>
+#include "Xsocket.h"
+#include "Xkeys.h"
+#include "dagaddr.hpp"
+
+    struct addrinfo hints;
+    struct addrinfo *pai;
+
+    // create a unique SID
+    XmakeNewSID(sid, sizeof(sid));
+
+    bzero(&hints, sizeof(hints));
+    hints.ai_family = AF_XIA;
+    hints.ai_flags = XAI_FALLBACK;
+
+    Xgetaddrinfo(NULL, sid, &hints, &pai);
+
+    sockaddr_x *psa = (sockaddr_x*)pai->ai_addr;
+
+    Xfreeaddrinfo(&pai);
+</pre>
+
+====Create a DAG by hand====
+<pre>
+#include "dagaddr.hpp"
+
+    Node src;    // dummy node needed to start a Graph
+    Node n_ad("AD:1234567890123456789012345678901234567890");
+    Node n_hid("HID:1111111111111111111111111111111111111111");
+    Node n_sid("SID:2222222222222222222222222222222222222222");
+
+    // create a simple DAG with no fallbacks
+    Graph straight = src * n_ad * n_hid * n_sid;
+
+    // add a fallback path to the DAG
+
+    // now create a DAG that just includes the SID. This is alegal DAG on it's own, 
+    // but is not very useful by itself unless the SID is in the routing table
+    Graph sidonly = src * n_sid;
+
+    // now put them together to create a DAG with a fallback path
+    Graph fallback = sidonly + straight;
+
+    // put the address into a sockaddr_x for use elsewhere
+    sockaddr_x addr;
+    g.fill_sockaddr(&addr);
+</pre>
+The straight DAG
+<pre>
+DAG 0 - 
+AD:1234567890123456789012345678901234567890 1 - 
+HID:1111111111111111111111111111111111111111 2 - 
+SID:2222222222222222222222222222222222222222
+</pre>
+The fallback DAG
+<pre>
+fallback DAG created by hand
+DAG 2 0 - 
+AD:1234567890123456789012345678901234567890 1 - 
+HID:1111111111111111111111111111111111111111 2 - 
+SID:2222222222222222222222222222222222222222
+</pre>

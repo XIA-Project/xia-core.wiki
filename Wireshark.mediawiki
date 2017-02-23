@@ -35,7 +35,7 @@ make
 make install
 </pre>
 
-==Suggested Filters==
+==Suggested Wireshark Filters==
 XIA Ethernet Protocols
 * XIP 0xc0de
 * XARP 0x9990
@@ -56,7 +56,7 @@ Using capture filters will help cut down overall packet trace size.
 </pre>
 
 ===Display Filters===
-To trim down what is displayed in wireshark
+To trim down what is displayed in wireshark.
 <pre>
 # all XIP and XARP packets
 xip && xarp

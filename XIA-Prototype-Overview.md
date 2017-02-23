@@ -56,6 +56,10 @@ Xsocket API associated with XDP include: Xsocket(XSOCK_DGRAM), Xsendto(), Xrecvf
 
 ### X-Stream Protocol (XSP)
 
+TCPSpeaker paper
+https://www.net.t-labs.tu-berlin.de/~dlevin/mthesis/main.pdf
+
+
 XSP is a simple connection-oriented protocol, requiring handshaking establishment process to set up end-to-end communications. Once a connection is set up, data can be sent bi-directionally over the connection reliably. 
 * Reliable – XSP guarantees reliable data delivery by managing acknowledgment, retransmission and timeout; any packet not acknowledged within timeout is retransmitted.
 * Ordered – The destination rearranges according to sequence number; when data packets arrive in the wrong order, XSP buffers the out-of-order data until all data can be properly re-ordered and delivered to the application.

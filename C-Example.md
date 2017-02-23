@@ -1,4 +1,6 @@
 
+'''NOTE:''' This is really old!
+
 The code snippets used in this discussion are taken from the file `xia-core/examples.xecho.c`. The example code is a simple echo client using stream sockets.
 
 See the [C API Documentation](http://www.cs.cmu.edu/~xia/api/c/)  for details on each of the function calls.

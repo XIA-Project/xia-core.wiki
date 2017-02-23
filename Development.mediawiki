@@ -2,17 +2,22 @@
 * [[Set Up An XIA Environment]]
 * [[Using XIA]]
 
-==Writing XIA Enabled Applications==
-* [[Writing XIA Applications]]
-* [[XIA Interposition Library]]
+==Useful Information==
+* [[XIA Source Tree]] walkthrough
+* List of [[Sample Applications]] indicating what features they use
+* List of XIA [[System Applications]] and what features they use
+* [http://www.cs.cmu.edu/~xia/api/index.html#Xsockets Xsocket API] 
+* [http://www.cs.cmu.edu/~xia/api/index.html#Xcache Xcache API]
+* [http://www.cs.cmu.edu/~xia/api/index.html#dags DAG Library]
 
-===Examples===
-* [[Sample Applications]]
-* [[C Example]]
-* [[Python Example]]
+==Writing XIA Enabled Applications==
+* How to write [[Writing XIA Applications| XIA userlevel]] applications
+* Using the [[XIA Interposition Library]] to run Berkley socket applications over XIA
 
 ==Modifying XIA==
 Although out of date now, we presented a [[XIA GENI Tutorial|tutorial]] at a GENI conference in 2014 on how to add a new XID type to XIA. Although the code has changed, the general details are still correct.
+
+'''TODO:''' What do we want to say about modifying the XIA system code?
 
 
 ==Debugging==
@@ -20,7 +25,7 @@ Although out of date now, we presented a [[XIA GENI Tutorial|tutorial]] at a GEN
 There are a number of [[system utilities]] such as [[XROUTE]] and [[XNETSTAT]] that can be used to check the state of the system.
 
 ===GDB===
-To build XIA with debug symbols compile with the DEBUG flag. This can be done from the top level makefile or in any of the component subdirectories.
+To build XIA with debug symbols compile with the DEBUG flag. This can be done from the top level makefile or in any of the component subdirectories. If set at configuration time, the DEBUG flag will be the default setting for all future invocations of <code>make</code>.
 
 To build all of XIA with DEBUG options
 <pre>
@@ -36,15 +41,15 @@ cd dir
 make clean # if necessary
 make DEBUG=1
 </pre>
-Click and the XIA daemons are started from the xianet script which makes it difficult to invoke them on the gdb command line. The easiest way to debug them is to start XIA running and then attach to the process with the [[XDEBUG]] script.
+Click and the XIA daemons are started from the xianet script which makes it difficult to invoke them on the gdb command line. The easiest way to debug them is to start XIA running and then attach to the desired process with the [[XDEBUG]] script.
 <pre>
-bin/xianet start
+xianet start
 
 # to debug click
-sudo bin/xdebug
+sudo xdebug
 
 # to debug a daemon
-sudo bin/xdebug xrouted
+sudo xdebug xrouted
 </pre>
 
 ===Valgrind===
@@ -56,12 +61,12 @@ See the [[Wireshark]] page.
 ===Logs===
 * Log debug messages from Click to stdout in addition to syslog
 :: <pre>
-bin/xianet -v start
+xianet -v start
 </pre>
 
 * Log debug messages from Click and the XIA daemons to stdout in addition to syslog
 :: <pre>
-bin/xianet -V start
+xianet -V start
 </pre>
 
 * Change the log level
@@ -70,8 +75,7 @@ bin/xianet -V start
 bin/xianet -l LEVEL start
 </pre>
 
-
-<br /><br />
-{|
-|[[Writing XIA Applications|Previous: Writing XIA Applications]]
-|}
+* Change the log level at runtime with the [[XLOG]] utility.
+:: <pre>
+xlog -v -l LEVEL
+</pre>
