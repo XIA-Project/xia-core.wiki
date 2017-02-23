@@ -87,6 +87,23 @@ XCMP currently supports the following message types:
 The <code>xping</code> and <code>xtraceroute</code> applications use the XCMP protocol.
 
 ===XARP===
+X-Address Resolution Protocol (XARP) is the XIA version of ARP and is used to resolve XIDs into MAC addresses. Similar to ARP, XARP is a request and reply protocol that runs at level 2 with an Ethernet Type of 0x9990.
+
+The XARP operation and its message format are quite similar to ARP:
+* XARP query – a broadcast XARP message (destination mac address FF:FF:FF:FF:FF:FF) requesting an answer for target XID
+* XARP response – a unicast XARP message (to the source of XARP query) resolving the target XID to a MAC address
+
+The XARP message header contains the following fields:
+* Hardware Type
+* Protocol Type (XIP is 0xc0de)
+* Hardware Address Size
+* Protocol Address Size
+* Operation Type (Request|Reply)
+* Source MAC
+* Source XID
+* Destination MAC
+* Destination XID
+
 ===NetJoin===
 
 We provide a secure network joining protocol for devices to join a network quickly and safely. The protocol is comprised of two parts - the Network Discovery and Advertisement Protocol (NDAP) and Joining and Authentication Protocol (JACP). These protocols allow devices to establish all necessary Layer-2, Layer-3 connectivity and authentication by exchanging just four messages.
