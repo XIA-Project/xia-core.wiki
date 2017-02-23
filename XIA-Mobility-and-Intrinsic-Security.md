@@ -77,7 +77,7 @@ Notes:
 
 ### Differences from An End-to-End Approach to Host Mobility paper
 
-Here are the key differences in our implementation from the Snoeren paper on which this work is based:
+Here are the key differences in our implementation from the [Snoeren paper](http://www.ai.mit.edu/projects/oxygen/oxygen-book2001/Section2-Network21/N21-05.pdf) on which this work is based:
 * Key registration is optional in the paper but our keys are a result of intrinsic security in XIA and are always used to verify migration messages.
 * A special Migrate-OK flag is set in SYN and SYNACK messages for negotiation of migration capability. We allow migration as a default with MIGRATE/MIGRATEACK options in our streaming protocol (XSP).
 * Sequence number in migrate SYN messages is used for supporting migration in the paper, but we use the MIGRATE and MIGRATEACK options in stream transport headers with a payload that include signatures and timestamp for verification.
