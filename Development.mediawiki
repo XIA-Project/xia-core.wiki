@@ -17,6 +17,8 @@
 ==Modifying XIA==
 Although out of date now, we presented a [[XIA GENI Tutorial|tutorial]] at a GENI conference in 2014 on how to add a new XID type to XIA. Although the code has changed, the general details are still correct.
 
+[https://www.youtube.com/watch?v=9cpGYqvHwvg Extending XIA]
+
 '''TODO:''' What do we want to say about modifying the XIA system code?
 
 
