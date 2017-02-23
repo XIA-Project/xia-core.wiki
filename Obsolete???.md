@@ -4,3 +4,4 @@
 * [[XIA FAQ]]
 * [[Running XIA on GENI]]
 * [[explorer]]
+* [[C Example]]
