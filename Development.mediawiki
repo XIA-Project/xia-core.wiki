@@ -17,10 +17,11 @@
 ==Modifying XIA==
 Extending XIA via adding new principal types is one of its core features.
 
-Although the code it is based on is out of date now, we presented a [[XIA GENI Tutorial|tutorial]] at GEC 21 in 2014 on how to add a new XID type to XIA. Although the code has changed, the general details are still correct.
+Although the code it is based on is out of date now, we presented a [[XIA GENI Tutorial|tutorial]] at GEC 21 in 2014 on how to add a new XID type to XIA. Even though XIA has grown since then, the general details are still correct.
 
 This poster presentation on [https://www.youtube.com/watch?v=9cpGYqvHwvg XIA as a research platform] from the same conference presents an overview of the philosophy behind principal types.
 
+===Diagrams===
 <div>
 <a href=https://github.com/XIA-Project/xia-core/wiki/click-router.png>
 <img src=https://github.com/XIA-Project/xia-core/wiki/router-thumb.png/>
@@ -29,6 +30,10 @@ XIA Click Router Graph
 </a>
 </div>
 <br/>
+
+[[stack.gif]]
+
+[[XIA-click-block-diagram.gif]]
 
 '''TODO:''' What do we want to say about modifying the XIA system code?
 
