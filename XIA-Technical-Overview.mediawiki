@@ -45,7 +45,9 @@ Multi-homing is supported in XIA through the [[NetJoin#multihoming-support|Netwo
 
 A DAG is assigned to each active interface. The user applications can query for these DAGs via the Xgetifaddrs() API calls and build application or service DAGs for a specific interface. This allows the application to choose the incoming interface for its corresponding application on a remote host.
 
-> As of this writing (Feb 2017) we don't support source routing that allows an application to ensure that outgoing packets use a specific interface.
+<blockquote>
+As of this writing (Feb 2017) we don't support source routing that allows an application choose an interface for outgoing packets.
+</blockquote>
 
 ==Principal Types==
 ===AD===
