@@ -62,6 +62,18 @@ Communication is achieved by transmitting data in one direction from source to d
 The XIA routing and name server daemons use the XDP protocol.
 
 ===XCMP===
+XCMP is XIA's version of ICMP. It is very similar to vanilla ICMP, however, XCMP only implements a subset of ICMP's features. The packet format is the same except that XCMP includes an XIP header as opposed to an IP header.
+
+XCMP currently supports the following message types:
+* Echo / Echo Reply
+* Hop-Limit Expiry
+* Unreachable
+** Network Unreachable
+** Host Unreachable
+** XID Unreachable
+
+The <code>xping</code> and <code>xtraceroute</code> applications use the XCMP protocol.
+
 ===XARP===
 ===NetJoin===
 
