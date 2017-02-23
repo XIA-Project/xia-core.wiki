@@ -1,5 +1,10 @@
 # Intrinsic Security
-Security is intrinsic to the XIA architecture with hash of a host's public key as its self-certifying address, hash of public key of a service as its identifier and hash of content chunk identifying the data chunk. In the following sections we explain how this intrinsic security is used in the implementation of the XIA prototype at various levels of the system. The current implementation covers usage of intrinsic security between hosts and routers, as well as between services.
+
+Security is intrinsic to the XIA architecture. Each network, host and service is backed by a public-key crypto key-pair. The corresponding NID, HID and SID identifiers are hashes of their public keys. This allows each of those XIA entities to sign messages that the receiver can trust by verifying against their public key. The content identifiers (CIDs) are hashes of the actual content they represent so the content must match the identifier. This allows a CID receiver to verify the content it received. XIA allows all principal types to have 160-bit identifiers and most are backed by cryptography based keys to support intrinsic security.
+
+These cryptography based identifiers serve as building blocks for a number of intrinsic security mechanisms used within XIA stack. Routers can challenge any new hosts trying to send messages through them to deter source-address spoofing attacks. Services can exchange messages that the corresponding endpoints can trust. For example, we are able to migrate streaming sessions to a new network, by sending an updated address signed by the SID of the mobile host.
+
+The following sections provide implementation details of intrinsic security mechanisms we mentioned above.
 
 ## Host level
 The host level intrinsic security implementation is based on the [Accountable Internet Protocol](https://www.cs.cmu.edu/~dga/papers/aip-sigcomm2008.pdf) (AIP) paper. When a router facing end hosts receives a packet for the first time from a host, it drops the packet and sends a challenge back to the host. The host in turn responds by signing the challenge with its private key and including its public key with the response. The router verifies the host's response and adds it to the whitelist of allowed hosts.
@@ -26,12 +31,13 @@ If all the checks are valid, the sending host's HID is added to a whitelist of s
 Notes:
 * There is no challenge-response between routers.
 * The original packet that was challenged is dropped immediately by the router. It is the host's responsibility to retransmit that packet after the verification if needed.
-* In practice, the packet that ends up being dropped is the registration message to the router notifying it that this host is now reachable through the router. This message is sent after the first XHCP beacon is detected by the XHCP Client running on the host and it tries to register on the new network.
 
 ## Session level
+
 We have a limited session level intrinsic security implementation that was needed to allow for verification of session migration messages. The prototype currently (Feb'2017) does not do a TLS like handshake between session/service endpoints to set up a secure session.
 
 ## Rendezvous level
+
 Please see the section [Mobile service migration using rendezvous service](https://github.com/XIA-Project/xia-core/wiki/XIA-Mobility-and-Intrinsic-Security#mobile-service-migration-using-rendezvous-service) below for a description of intrinsic security as it pertains to the rendezvous service.
 
 # Mobility
@@ -130,4 +136,3 @@ Notes:
 * If the TTL does expire the SYN retransmissions on the client may still allow for connection to mobile services that are offline for a short duration of time.
 * The rendezvous service can modify any transport packet, not just SYN. It just turns out that is the only packet that goes through the rendezvous service in practice.
 * In the unlikely event that both the host and service are mobile AND both migrate to a new network at the same time, the active session migration messages won't work but the rendezvous service may be able to help sustain the connection. This has not been tested but should be possible.
-
