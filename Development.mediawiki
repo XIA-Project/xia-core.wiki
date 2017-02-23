@@ -21,12 +21,14 @@ Although the code it is based on is out of date now, we presented a [[XIA GENI T
 
 This poster presentation on [https://www.youtube.com/watch?v=9cpGYqvHwvg XIA as a research platform] from the same conference presents an overview of the philosophy behind principal types.
 
-{|
-|
-[https://github.com/XIA-Project/xia-core/wiki/click-router.png]
+<div>
+<a href=https://github.com/XIA-Project/xia-core/wiki/click-router.png>
+<img src=https://github.com/XIA-Project/xia-core/wiki/router-thumb.png/>
 <br/>
-[https://github.com/XIA-Project/xia-core/wiki/click-router.png Click Element Graph]
-|}
+XIA Click Router Graph
+</a>
+</div>
+<br/>
 
 '''TODO:''' What do we want to say about modifying the XIA system code?
 
