@@ -32,7 +32,7 @@ In October 2012, we demoed XIA running on the GENI network at the 15th GENI Engi
 [http://youtu.be/oHYKgvEW4-0 Watch the video]
 
 | rowspan="2" |
-[https://github.com/XIA-Project/xia-core/wiki/xia_overview.pdf [[poster.png|top]]]
+[https://github.com/XIA-Project/xia-core/wiki/xia_overview.pdf [[poster.png|height=475px]]]
 <br/>
 [https://github.com/XIA-Project/xia-core/wiki/xia_overview.pdf View the poster]
 
