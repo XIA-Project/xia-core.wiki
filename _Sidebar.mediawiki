@@ -1,6 +1,0 @@
-#[[Home|XIA Introduction]]
-#[[Overview|XIA Technical Overview]]
-#[[Running XIA]]
-#[[Development]]
-#[[Contact]]
-#[[Obsolete???]]
