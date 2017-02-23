@@ -26,7 +26,7 @@ We use Diffie-Hellman key-exchange with elliptic curve 25519 to establish a secu
 
 The only message in the network joining protocol that is not encrypted is the network announcement.
 
-## Impact on Multihoming and support for it
+## Multihoming support
 
 We establish a unique network joining session for each interface on a given host. So a multi-homed host can establish and maintain separate connections to multiple routers. For example, a mobile router in a car may have WiFi and DSRC interfaces, with each connecting to a WiFi and DSRC access points as they become available during a drive.
 
