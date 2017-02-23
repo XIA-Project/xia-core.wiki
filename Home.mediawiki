@@ -12,6 +12,7 @@ The XIA prototype allows users to do following:
 
 * [[Using XIA | Set up an XIA network]] (e.g., local machine, VMs, GENI testbeds)
 * Run XIA applications over the XIA network
+* Run some legacy socket applications over the XIA network
 * [[Development |  Write]] XIA applications (via [http://www.cs.cmu.edu/~xia/api/index.html Xsocket API])
 * (For advanced users) [https://github.com/XIA-Project/xia-core/wiki/Development#modifying-xia | Add new features] to the prototype 
 
