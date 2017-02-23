@@ -3,6 +3,7 @@
 * [[XARP]]: display/manage the XIA ARP table
 * [[XDAG]]: print the node's DAG
 * [[XDEBUG]]: run click (or other XIA) process under GDB
+* [[XDOCS]]: view online documentation
 * [[XIANET]]: start/stop/control XIA
 * [[XINFO]]: generate a snapshot of all XIA system information
 * [[XLOG]]: display/modify XIA logging options
