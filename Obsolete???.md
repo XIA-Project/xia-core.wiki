@@ -5,3 +5,4 @@
 * [[Running XIA on GENI]]
 * [[explorer]]
 * [[C Example]]
+* [[Python Example]]
