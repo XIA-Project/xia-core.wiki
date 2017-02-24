@@ -49,15 +49,15 @@ The Flood IDentifier is new principal type that adds floodable packets to XIA. F
 * Initiate a FID packet
 ** Send packet out on all internal interfaces
 * Receive a FID Packet
-** check the sequence # in the header and if already seen, discard the packet
+** check the sequence # in the header and discard the packet if the sequence # is not newer than the last seen value.
 ** if the host/router has a route registered for this FID, advance the next pointer in the XIA header and route the packet normally
 ** otherwise, send the packet back out on all interfaces except for the one it arrived on and any external interfaces.
 
 [[fid.png | FID DAG example]]
 
-The DAG pictured about provides some unique functionality. If a route exists to the HID, the packet will be routed to the destination host normally. Once there the FID is check to see if it's a new packet and then processed normally. Including the FID in this path is necessary so that sequence numbers can be checked so that the packet can be discarded if it previously arrived via flooding.
+The DAG pictured about provides some unique functionality. If a route exists to the HID, the packet will be routed to the destination host normally. Once there the FID is check to see if it's a new packet and then processed normally. Including the FID in this path is necessary so that sequence numbers can be checked to see if the packet can be discarded if it is stale or has previously arrived via flooding.
 
-If a route does not exist, the packet will be flooded to the destination.
+If a route to the HID does not exist, the packet will be flooded to the destination.
 
 By arranging fallbacks in this manner, we can send routing messages from the SDN controller to routers before all routes have been set up. Once routes are in place, packets can be sent directly and avoid the overhead of flooding.
 
