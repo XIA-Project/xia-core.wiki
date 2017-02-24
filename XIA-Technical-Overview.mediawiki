@@ -44,14 +44,17 @@ As of this writing (Feb 2017) we don't support source routing that allows an app
 ===SID===
 ===CID===
 ===FID===
-The Flood IDentifier is new principal type that adds floodable packets to XIA. FIDs were initially implemented to use in our routing protocol. FID packets are reflooded by all hosts in the network using the following rules. In addition the using the FID XID type in the DAG, each packet includes a FID header containing information to prevent reflooding packets already seen by the host.
+The Flood IDentifier is new principal type that adds floodable packets to XIA. FIDs were initially implemented for use in our routing protocol. In addition the using the FID XID type in the DAG, each packet includes a FID header containing information to prevent reflooding packets already seen by the host. 
+
+FID packets are reflooded by all hosts in the network using the following rules. 
 
 * Initiate a FID packet
-** Send packet out on all internal interfaces
+** pick random initial sequence #
+** Send packet out on all internal facing interfaces
 * Receive a FID Packet
-** check the sequence # in the header and discard the packet if the sequence # is not newer than the last seen value.
-** if the host/router has a route registered for this FID, advance the next pointer in the XIA header and route the packet normally
-** otherwise, send the packet back out on all interfaces except for the one it arrived on and any external interfaces.
+** check the sequence # in the header and discard the packet if it is not newer than the previously seen value.
+** if the host/router has a route registered for this FID, advance the next pointer in the DAG and route the packet normally
+** otherwise, send the packet back out on all internal interfaces except for the one it arrived on
 
 [[fid.png | FID DAG example]]
 
