@@ -148,6 +148,18 @@ We provide a secure network joining protocol for devices to join a network quick
 
 Please visit [[NetJoin]] for a detailed discussion and implementation details.
 
+==XIA socket API==
+
+XIA sockets extend the standard BSD sockets, and allow developers to write applications that work over XIA.
+
+Because click runs at userlevel,  we have chosen to use a standard UDP socket on localhost to communicate between the API library and click. Google protobufs are used to encapsulated information exchanged between the layers. This UDP socket should be considered to be an API call within the Xsocket library rather than an actual socket from the applications perspective.
+
+See the [[Writing XIA Applications | application developer's page]] for more detail.
+
+Source Code:
+* api/xsocket/* (API source code)
+* click/elements/xia/xtransport.cc (click API interface)
+
 ==Services==
 ===routing===
 [[XIA Routing]]
