@@ -38,82 +38,49 @@ A DAG is assigned to each active interface. The user applications can query for 
 As of this writing (Feb 2017) we don't support source routing that allows an application choose an interface for outgoing packets.
 </blockquote>
 
-===Content Management===
-
-'''CONTENT SECTION IS IN PROGRESS, NOT CORRECT YET'''
-
-XChunkP is a reliable transport protocol for content retrieval in the XIA network.
-XChunkP retrieves a requested content from any intermediate routers (or the original publisher) who hold a copy of the content. 
-* Reliable – XChunkP supports reliable content delivery by request timeout; if the requested content is not delivered within timeout, the request is retransmitted to the network.
+===Content Delivery===
+====Overview====
+Content delivery under XIA is:
 * Chunk-based – The content request and delivery from/to the requesting application is chuck-based. (The actual underlying transmission in the network is packet-based, i.e., chunk packetization).
-* Integrity check – The integrity of the delivered content is checked by applying the cryptographic hash (e.g., SHA-1) on the delivered content, comparing to the requested CID (i.e., supporting the intrinsic security).
 
-Xsocket API associated with XChunkP include: Xsocket(XSOCK_CHUNK), XrequestChunk(), XrequestChunks(), XgetChunkStatus(), XgetChunkStatuses(), XreadChunk().
+* Reliable – Content chunks are delivered via the Xstream protocol.
 
-#### Reliable content retrieval
+* Correct - The integrity of the delivered content is checked by applying a cryptographic hash (e.g., SHA-1) on the delivered content and comparing to the requested CID. This ensures that the data has not been modified in transit. If the hash and CID do not agree the chunk is discarded and the application can choose how to proceed.
 
-XChunkP supports reliable content retrieval in a very simple way. 
-When requesting a content chunk, the XChunkP sets a timer, and sends out the request. 
-If the requested content is not delivered within the timeout, the request will be resent to the network.
-The default value for the request timer is set to 300 ms.
+Note: encryption of the content data is currently left to the application.
 
-In addition, the integrity of the requested content is also verified when the content is delivered to the requester. If failed, the content is discarded, and the XChunkP reports an error to the requesting application.
+XIA facilitates content retrieval by allowing the content requests to be served by any intermediate routers (or the original publisher) that holds a copy of the content. In the XIA prototype, the xcache daemon is responsible for such in-network caching at routers and also used for publishing and serving contents at end-hosts.
 
-## Content Cache
+Applications use the [http://www.cs.cmu.edu/~xia/api/index.html#Xcache Xcache API] to transfer data to and from the Xcache daemon. 
 
-XIA facilitates content retrieval by allowing the content requests to be served by any intermediate routers (or the original publisher) who hold a copy of the content. In the XIA prototype, content cache module is responsible for such in-network caching at routers and also used for publishing and serving contents at end-hosts.  
+====Traffic Flow====
+End Host:
+* Publisher
+** Sends data (video, audio, images, etc) to the cache daemon
+** daemon breaks the content into chunks and returns a list of CIDs to the publisher
+** publisher creates a manifest file or some other method of advertising the chunk addresses
+** publishing app does no more work unless designed to provide CIDs to the client directly
+** xcache waits for CID requests and serves he chunks vis the Streaming protocol
 
-### In-network caching
+* Client:
+** obtains a list of CID DAGs via an application specific method
+** instructs the xcache daemon to fetch the chunks
+** xcache requests each chunk in turn
+** one an entire chunk is received, it is sent up to the application
+** if configured to do so, xcache also puts a copy of the chunk into it's own cache so it can serve it if requested
 
-The current XIA prototype implements on-path caching (off-path caching will be added in the next release). Routers store chunk responses (i.e., contents) into their content cache when relaying them, and serve content requests when receiving them if found in the cache. 
-Routers recognizes a content response (i.e., relaying the content itself back to the original requester) by checking the primary intent of the packet's source DAG; if the principal type is CIDs, then it is a content response, which triggers the content caching at the routers.  
-Routers recognizes a content request (i.e., relaying the content request to the original publisher) by checking the primary intent of the packet's destination DAG; if the principal type is CIDs, then it is a content request, which triggers the cache lookup at the routers.
- 
-#### Caching content chunks
+Routers:
+* Caching
+** If configured to do so, runs an instance of the xcache daemon
+** sends a copy of any data coming from a CID to xcache
+** xcache watches the data stream for SYN-ACK packets
+** when a SYN-ACK is seen, the xcache daemon looks to see if it already has a copy of the chunk, and potentially starts to cache the content depending on policy.
+** once it sees the FIN, it validates the content it receives and if correct, saves the chunk and adds the CID to its routing table 
 
-The in-network caching can take place in any routers that relays content chunks back to the original requesting hosts. 
-The current implementation of the in-network caching procedure is as follows:
-
-1. When receiving a content chunk, a router's cache is first checked if the content is already stored.
-1. If it is a new content, the cache space available for the content is examined. 
-1. The previously cached contents, in the case of no space for new content, are evicted according to the cache replacement policy setting.
-1. The new content is stored in the cache. The router relays the content chunk back to the original requesting host.
-
-The default size of the content cache (at routers) is set to 1024 * 1024 * 1024 bytes.
-
-The default cache eviction policy currently implemented is based on first-in first-out (FIFO). 
-
-Note that the actual transmission of content chunks in the network is packet-based (i.e., chunk packetization). In other words, a single content chunk may be divided into multiple packets, each of which is individually delivered via routers to the requesting host; those packets share the same CID information (but with different offset values) in the ''content header'' to signify that they make up a content chunk by using their offsets. 
-The content header includes the offset field that specifies the offset of a particular fragment (i.e., packet) relative to the beginning of the original (unfragmented) content chunk.
-
-If a packetized content chunk is relayed at routers, each packet of the chunk is partially stored in the cache, and reassembled into the original chunk once all the packets come through the router.
-
-#### Serving content requests
-
-Routers, when relaying a content request, can directly serve the request if the content is found in the cache. The procedure is as follows:
-
-1. When receiving a content request, a router first looks up its cache for the content.  
-2. If not found in the cache, the request is forwarded (towards the original publisher). 
-3. If found in the cache, the content chunk is forwarded to the original requesting host.
-
-If the chunk is larger than the packet size, then it is sent via multiple packets (i.e., chunk packetization). Each packet of the chunk is identified using the offset field in the content header, which is used for reassembling into the original chunk once all the packets reach the requesting host.
-
-The default packet size for the chunk packetization is set to 1024 bytes.
-
-### Publishing contents
-
-The content cache module is also used for publishing and serving contents at end-hosts. When publishing contents (i.e., storing them) into the local content cache, hosts can specify some relevant cache control information associated with the contents. The user applications can specify such information when initializing its local cache space using Xsocket API call, XallocCacheSlice():      
-* Policy – the policy to use for the local cache, e.g., FIFO, LRU, etc 
-* Time-to-live (TTL) – the duration for which the contents can be stored in the cache (in sec); 0 means permanent(differ by policy)
-* Cache size – the maximum cache size for the local cache
-
-There are several policy options given for the local cache: 
-* Eviction policy – FIFO and LRU
-* Exit policy – RETAIN_ON_EXIT and REMOVE_ON_EXIT
-
-The default policy setting for the local cache is FIFO for cache eviction and RETAIN_ON_EXIT for exit (i.e., the published contents are kept in the cache even after the associated application terminates).
-
-Once initializing the local cache, the applications can publish content(s) from a buffer (or a file) using Xsocket Chunking API calls.
+* Publishing
+** CID requests with no associated local route pass through untouched
+** if the CID is found locally and if policy dictates it, the router will pass the request on to it's copy of xcache
+** xcache will then serve the content rather than letting the request travel all the way back to the origin server
 
 Source Code:
 * daemons/xcache/* (caching daemon)
@@ -125,7 +92,10 @@ Source Code:
 ===HID===
 ===SID===
 ===CID===
-See [[ XIA Technical Overview#Content Management | Content Management]]
+Content IDs are used to identify chunks of data. The value of the CID is a cryptographic hash of the associated data. As such, the receiver of the chunk is able to verify that it has not been changed in transit.
+
+See [[ XIA Technical Overview#Content Management | Content Management]] for more details.
+
 ===FID===
 The Flood IDentifier is new principal type that adds floodable packets to XIA. FIDs were initially implemented for use in our routing protocol. In addition the using the FID XID type in the DAG, each packet includes a FID header containing information to prevent reflooding packets already seen by the host. 
 
