@@ -212,7 +212,7 @@ Use Xgetaddrinfo to create a DAG for the local host using the newly created SID.
 
     // add a fallback path to the DAG
 
-    // now create a DAG that just includes the SID. This is alegal DAG on it's own, 
+    // now create a DAG that just includes the SID. This is a legal DAG on it's own, 
     // but is not very useful by itself unless the SID is in the routing table
     Graph sidonly = src * n_sid;
 
