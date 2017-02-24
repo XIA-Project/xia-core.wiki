@@ -1,6 +1,6 @@
 ==XIA Socket API==
-'''Similarities To The Standard Socket Library'''
-* The [http://www.cs.cmu.edu/~xia/api/index.html#Xsockets Xsocket API] was designed to be as similar as possible to the standard socket library to make porting applications easier. Parameter lists are in almost all instances identical to the corresponding Berkley socket API.
+'''Similarities To The BSD Socket Library'''
+* The [http://www.cs.cmu.edu/~xia/api/index.html#Xsockets Xsocket API] was designed to be as similar as possible to the standard socket library to make porting applications easier. Parameter lists are in almost all instances identical to the corresponding BSD socket API.
 * XIA supports socket of type <code>SOCK_STREAM</code>, <code>SOCK_DGRAM</code>, and <code>SOCK_RAW</code>.
 
 '''Differences From Berkley Sockets'''
