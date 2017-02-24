@@ -59,7 +59,23 @@ As of this writing (Feb 2017) we don't support source routing that allows an app
 ===XIP===
 XIP is XIA's common network layer for all principal types. It handles per-hop packet forwarding and routing in routers as well as at end-hosts. In the XIA prototype, XIP is implemented as several Click ''elements''. The Click configuration files provided in our source use these elements to implement an XIA router and host. See our [http://www.cs.cmu.edu/~xia/resources/Documents/XIA-nsdi.pdf NSDI paper] for a more detailed explanation of XIP.
 
+Primary Source Code:
+* click/elements/xia/xiacheckdest.cc
+* click/elements/xia/xiadechlim.cc
+* click/elements/xia/xianexthop.cc
+* click/elements/xia/xiaselectpath.cc
+* click/elements/xia/xiatypeclassifier.cc
+* click/lib/xiapath.cc
+* click/include/click/xiaheader.hh
+* click/include/clicknet/xia.h
+
+
 ===XStream (XSP)===
+
+Source Code:
+* click/elements/xia/xstream.cc
+* click/include/click/xiastreamheader.hh
+
 ===XDatagram (XDP)===
 XDP is a simple message-based connectionless protocol. 
 XDP does not set up a dedicated end-to-end connection, thus no handshaking establishment process for providing reliability, ordering, or data integrity.
@@ -68,6 +84,10 @@ Communication is achieved by transmitting data in one direction from source to d
 * Not ordered – If two messages are sent to the same destination, the order in which they arrive cannot be predicted.
 * Lightweight – There is no ordering of messages, no tracking connections.
 * No congestion/flow control – XDP does not support any congestion or flow control.
+
+Source Code:
+* click/elements/xia/xdatagram.cc
+* click/include/click/xiadatagramheader.hh
 
 The XIA routing and name server daemons use the XDP protocol.
 
@@ -81,6 +101,9 @@ XCMP currently supports the following message types:
 ** Network Unreachable
 ** Host Unreachable
 ** XID Unreachable
+
+Source Code:
+* click/elements/xia/xcmp.cc
 
 The <code>xping</code> and <code>xtraceroute</code> applications use the XCMP protocol.
 
@@ -101,6 +124,11 @@ The XARP message header contains the following fields:
 * Source XID
 * Destination MAC
 * Destination XID
+
+Source Code:
+* click/elements/xia/xarpquerier.cc
+* click/elements/xia/xarpresponder.cc
+* click/elements/xia/xarptable.cc
 
 ===NetJoin===
 
