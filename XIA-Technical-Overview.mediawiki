@@ -12,9 +12,8 @@ The current incarnation supports five XIA principal types: AD (Administrative Do
 
 [[XIA-overview.jpg|align=center|frame|XIA Prototype Stack Modules]]
 
-The current XIA prototype release includes the Click implementation of the XIP network stack, socket API for XIA, and network bootstrap/support services (e.g., routing, initial host configuration, name service). Each of the modules is described in more detail below.
-==Features==
 
+==Features==
 ===Mobility===
 
 XIA allows for hosts to be mobile while keeping mobility transparent to applications. We support migration of existing stream sessions and discovery of mobile services via a Rendezvous Service. We also support down-time when moving between networks.
