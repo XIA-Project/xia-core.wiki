@@ -1,17 +1,9 @@
-
-
-
-
-
-
-
 ==XIA prototype components==
 
 The XIA prototype is based on the [http://www.read.cs.ucla.edu/click/click Click modular router].
 The current incarnation supports five XIA principal types: AD (Administrative Domain), HID (Host IDentifier), SID (Service IDentifier), CID (Content IDentifier), and FID (Flood IDentifier). The prototype includes the Click implementation of the XIP network stack, socket API for XIA (Xsocket API), and network bootstrap/support services (e.g., routing, initial host configuration, name service). 
 
 [[XIA-overview.jpg|align=center|frame|XIA Prototype Stack Modules]]
-
 
 ==Features==
 ===Mobility===
@@ -52,6 +44,27 @@ As of this writing (Feb 2017) we don't support source routing that allows an app
 ===SID===
 ===CID===
 ===FID===
+The Flood IDentifier is new principal type that adds floodable packets to XIA. FIDs were initially implemented to use in our routing protocol. FID packets are reflooded by all hosts in the network using the following rules. In addition the using the FID XID type in the DAG, each packet includes a FID header containing information to prevent reflooding packets already seen by the host.
+
+* Initiate a FID packet
+** Send packet out on all internal interfaces
+* Receive a FID Packet
+** check the sequence # in the header and if already seen, discard the packet
+** if the host/router has a route registered for this FID, advance the next pointer in the XIA header and route the packet normally
+** otherwise, send the packet back out on all interfaces except for the one it arrived on and any external interfaces.
+
+[[fid.png | FID DAG example]]
+
+The DAG pictured about provides some unique functionality. If a route exists to the HID, the packet will be routed to the destination host normally. Once there the FID is check to see if it's a new packet and then processed normally. Including the FID in this path is necessary so that sequence numbers can be checked so that the packet can be discarded if it previously arrived via flooding.
+
+If a route does not exist, the packet will be flooded to the destination.
+
+By arranging fallbacks in this manner, we can send routing messages from the SDN controller to routers before all routes have been set up. Once routes are in place, packets can be sent directly and avoid the overhead of flooding.
+
+Source Code:
+click/elements/xia/fidrouteengine.cc
+click/include/click/xiafidheader.hh
+
 ===4ID===
 ==DAGs==
 ==Protocols==
