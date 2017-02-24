@@ -71,12 +71,14 @@ sudo xdebug xrouted
 </pre>
 
 ===Valgrind===
-To run click under valgrind, use the <code>-g</code> switch for <code>xianet</code>.
+To run click under valgrind, use the <code>-g</code> switch for [[xianet]].
 
 ===Wireshark for XIA===
 See the [[Wireshark]] page.
 
 ===Logs===
+Click and the XIA daemons log to <code>/var/log/syslog</code> at LOG_ERR level by default. This can be changed at startup time. Logging from click can be modified at run time as well.
+
 * Log debug messages from Click to stdout in addition to syslog
 :: <pre>
 xianet -v start
