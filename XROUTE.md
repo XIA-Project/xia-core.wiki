@@ -6,7 +6,7 @@ xroute - manage XIA route tables [ ]()
 DESCRIPTION
 -----------
 
-usage: xroute \[-hpnvif:d:a:r:\] \[commands\] where:
+usage: xroute \[-hpnvia:f:d:r:\] \[commands\] where:
 
 **-h** &lt;host&gt;,--host=&lt;host&gt;
 
