@@ -179,7 +179,6 @@ Use Xgetaddrinfo to create a DAG for the local host using the newly created SID.
 <pre>
 #include "Xsocket.h"
 #include "Xkeys.h"
-#include "dagaddr.hpp"
 
     struct addrinfo hints;
     struct addrinfo *pai;
