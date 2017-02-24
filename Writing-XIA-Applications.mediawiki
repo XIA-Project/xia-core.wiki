@@ -26,7 +26,12 @@
 * caching
 
 ==Working With DAGs==
-Several APIs are provided for working with DAGs
+XIA uses [https://en.wikipedia.org/wiki/Directed_acyclic_graph Directed Acyclic Graphs] (DAG)s as network addresses.
+
+Benefits of DAGs:
+* '''FILL ME IN!!!!'''
+
+Several APIs are provided for working with DAGs:
 * [http://www.cs.cmu.edu/~xia/api/Xgetaddrinfo_8c.html#abba824e3101e9b467eb972b81a3e8da2 Xgetaddrinfo()] is used to look up DAGs in the name server similar to how standard DNS works. It can also be used to create local DAGs that can be used to bind to sockets.
 * [http://www.cs.cmu.edu/~xia/api/XgetDAGbyName_8c.html#a756846683b126bf0b347557685c511e3 inet_ntop()] is used to convert DAGs contained in a <code>sockaddr_x</code> structure into a printable sting in the DAG format.
 * [http://www.cs.cmu.edu/~xia/api/XgetDAGbyName_8c.html#a9a2a5c3820ff7b40b29b8cad0ab1002d inet pton()] is used to convert strings in the DAG, RE, or URL format into a <code>sockaddr_x</code>.
@@ -34,10 +39,7 @@ Several APIs are provided for working with DAGs
 ** The [http://www.cs.cmu.edu/~xia/api/classNode.html Node] class is used to manage individual XIDs that make up the nodes in a Graph
 ** The [http://www.cs.cmu.edu/~xia/api/classGraph.html Graph] class is used to manage DAGs.
 
-XIA uses [https://en.wikipedia.org/wiki/Directed_acyclic_graph Directed Acyclic Graphs] (DAGs) as network addresses.
-
-
-Sometimes it's helpful to be able to see a visual representation of a DAG; to this end, we've created a [http://www.cs.cmu.edu/~dnaylor/dagtool/ DAG visualization tool].
+Sometimes it's helpful to be able to see a visual representation of a DAG; to this end, we've created a [http://www.cs.cmu.edu/~dnaylor/dagtool/ DAG visualization tool]. Please note it currently only works with the DAG string format. RE and URL DAGs are not supported.
 
 
 ===How to read a DAG===
