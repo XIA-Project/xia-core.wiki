@@ -41,6 +41,8 @@ Sometimes it's helpful to be able to see a visual representation of a DAG; to th
 
 
 ===How to read a DAG===
+[[dag.png]]
+
 <pre>
 DAG 2 0 - 
 AD:24b1979de47c480b786b45f1c57b4d19d2681a25 1 - 
@@ -62,8 +64,6 @@ Otherwise the next edge will be checked which in this case is 0 (AD). If a route
 If no route to the AD is found, the 3rd edge is checked. Because it is a '-' there are no further fallback paths available and the DAG will be treated as non-routable.
 
 ===DAG Representations===
-
-'''TODO''': inset a picture of the example DAG
 
 ====RE Format====
 The RE format is simple and relatively easy to use but cannot represent all DAGs. Because of this, RE formatted DAGs are input only, there is no code that returns an RE DAG to the user. 
