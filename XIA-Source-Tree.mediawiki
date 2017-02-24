@@ -19,7 +19,7 @@ The XIA source tree is arranged as follows. (Non XIA related directories are omi
 *** lib - contains XIA library class additions
 *** elements
 **** xia - the majority of the XIA click code is found here
-*** userlevel - hosts the google protobuf definitions used by the API code to talk to click
+*** userlevel - holds the google protobuf definitions used by the API code to talk to click
 ** daemons
 *** common - common daemon code
 *** nameserver - simple nameserver for XIA
