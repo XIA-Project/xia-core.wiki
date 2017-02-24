@@ -9,7 +9,7 @@ The XIA source tree is arranged as follows. (Non XIA related directories are omi
 *** xcache - content (CID) cache APIs
 *** xsocket - XIA socket library APIs
 *** xssl - experimental ssl addition to the socket library
-** applications see [[Sample Applications]]
+** applications - see [[Sample Applications]]
 ** bin - executables for all daemons and utilities 
 ** click
 *** conf - the main XIA click configuration file (xia_router_lib.click) lives here
