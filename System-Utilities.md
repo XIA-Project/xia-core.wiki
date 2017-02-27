@@ -11,6 +11,7 @@
 * [[XMAKEHOSTS]]: create <code>hosts.xia</code>
 * [[XMODIFIED]]: copy modified source files between systems
 * [[XNETSTAT]]: display/manage open XIA sockets
+* [[XPING]]: 
 * [[XROUTE]]: display/manage the XIA routing tables
 * [[XTOP]]: run top showing only XIA processes
 * [[XWRAP]]: run a standard socket application on the XIA netowrk
