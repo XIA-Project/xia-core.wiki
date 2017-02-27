@@ -1,27 +1,26 @@
 NAME
 ----
 
-cachectl - enable/disable caching [ ]()
+cachectl - enable/disable caching
 
 DESCRIPTION
 -----------
 
-usage: cachectl \[-h\] \[-v\] \[{on,off}\] [ ]()
+usage: cachectl \[-h\] \[-v\] \[{on,off}\]
 
 ### positional arguments:
 
-{on,off}
-
-enable caching
-
-[ ]()
+<dl>
+<dt>{on,off}</dt>
+<dd>enable caching</dd>
+</dl>
 
 ### optional arguments:
 
-**-h**, **--help**
+<dl>
+<dt>-h, --help</dt>
+<dd>show this help message and exit</dd>
 
-show this help message and exit
-
-**-v**, **--version**
-
-display version number
+<dt>-v, --version</dt>
+<dd>display version number</dd>
+</dl>
