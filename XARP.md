@@ -10,29 +10,30 @@ usage: xarp \[-h\] \[-v\] \[-p\] \[-c\] \[-a iface hid mac static\] \[-d
 iface hid\] [ ]()
 
 ### optional arguments:
+<dl>
+<dt>-h, --help</dt>
 
-**-h**, **--help**
+<dd>show this help message and exit</dd>
 
-show this help message and exit
+<dt>-v, --version</dt>
 
-**-v**, **--version**
+<dd>display version number</dd>
 
-display version number
+<dt>-p, --print</dt>
 
-**-p**, **--print**
+<dd>print the ARP table (default action)</dd>
 
-print the ARP table (default action)
+<dt>-c, --clear</dt>
 
-**-c**, **--clear**
+<dd>purge all entries in the ARP tables</dd>
 
-purge all entries in the ARP tables
+<dt>-a iface hid mac static, --add iface hid mac static</dt>
 
-**-a** iface hid mac static, **--add** iface hid mac static
+<dd>Add an ARP table entry</dd>
 
-Add an ARP table entry
+<dt>-d iface hid, --delete iface hid</dt>
 
-**-d** iface hid, **--delete** iface hid
-
-Delete an ARP table entry
+<dd>Delete an ARP table entry</dd>
+</dl>
 
 Note: add, clear, and delete are mutually exclusive
