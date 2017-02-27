@@ -12,9 +12,10 @@ print the system's hostname & DAG suitable for including in
 etc/hosts.xia [ ]()
 
 ### options:
+<dl>
+<dt>-h, --help</dt>
+<dd>display this help</dd>
 
-**-h**, **--help**
-
-display this help
-
-**-v**, **--version** display the version number
+<dt>-v, --version</dt>
+<dd>display the version number</dd>
+</dl>
