@@ -11,13 +11,13 @@ xdebug \[name\]
 attach gdb to a running process (default=click)" [ ]()
 
 ### options:
+<dl>
+<dt>name</dt>
+<dd>name of process to attach to</dd>
 
-name
+<dt>-h, --help</dt>
+<dd>display this help</dd>
 
-name of process to attach to
-
-**-h**, **--help**
-
-display this help
-
-**-v**, **--version** display the version number
+<dt>-v, --version</dt>
+<dd>display the version number</dd>
+</dl>
