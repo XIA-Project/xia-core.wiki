@@ -9,11 +9,8 @@ DESCRIPTION
 Start or stop the XIA network services.
 
 usage: xianet \[-cCvV4rtnZg\] \[-l &lt;loglevel&gt;\] \[-i
-&lt;hostname&gt;\] \[-m &lt;ip-addr&gt;\] \[-f &lt;filter\_str&gt;\] \[-P &lt;socket-ports&gt;\]
-
-\[-W
-&lt;dsrc\_mac\_addr&gt;,&lt;arada\_ip\_addr&gt;:&lt;waveserver\_port\_num&gt;\]
-\[-s &lt;script&gt;\] \[-z &lt;statserver&gt;\]
+&lt;hostname&gt;\] \[-m &lt;ip-addr&gt;\] \[-f &lt;filter\_str&gt;\] \[-P &lt;socket-ports&gt;\]\[-W
+&lt;dsrc\_mac\_addr&gt;,&lt;arada\_ip\_addr&gt;:&lt;waveserver\_port\_num&gt;\]\[-s &lt;script&gt;\] \[-z &lt;statserver&gt;\]
 COMMAND
 
 ### Commands:
