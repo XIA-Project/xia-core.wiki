@@ -8,11 +8,11 @@ DESCRIPTION
 
 Run a standard socket application on an XIA network
 
-xwrap \[-n &lt;name&gt;\] \[-tixwdv\] \[-o &lt;logfile&gt;\] cmd
+xwrap \[-n &lt;name&gt;\] \[-tixwdv\] \[-o &lt;logfile&gt;\] CMD
 \[args...\]
 
-cmd is the application followed by any command line arguments it
-requires [ ]()
+CMD is the application followed by any command line arguments it
+requires
 
 ### options:
 
