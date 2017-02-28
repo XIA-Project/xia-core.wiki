@@ -12,13 +12,17 @@ view XIA manpage
 
 ### options:
 
-**-h** display this help
+<dl>
+<dt>-h</dt>
+<dd>display this help</dd>
 
-**-v** display the version number
+<dt>-v</dt>
+<dd>display the version number</dd>
+</dl>
 
 ENVIRONMENT
 -----------
 
-Add <code>/home/dbarrett/xia/doc/xia-core/doc/man/</code> to your <code>MANPATH</code>
+Add <code>~/xia/doc/xia-core/doc/man/</code> to your <code>MANPATH</code>
 environment variable to make the XIA pages work with the normal man
 command.
