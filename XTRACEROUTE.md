@@ -9,23 +9,21 @@ DESCRIPTION
 xtraceroute \[-hqvV\] \[-m MAX HOPS\] \[-s PKTSIZE\] host
 
 ### options:
+<dl>
+<dt>-h, --help</dt>
+<dd>display this help</dd>
 
-**-h**, **--help**
+<dt>-m MAX HOPS</dt>
+<dd>specifies the maximum number of hops to probe. (default = 30)</dd>
+<dt>-q</dt>
+<dd>quiet mode</dd>
 
-display this help
+<dt>-s PKTSIZE</dt>
+<dd>send packets of size PKTSIZE bytes</dd>
 
-**-m** MAX HOPS
+<dt>-v</dt>
+<dd>verbose output</dd>
 
-Specifies the maximum number of hops to probe. (default = 30)
-
-**-q** quiet mode
-
-**-s** PKTSIZE
-
-send packets of size PKTSIZE bytes
-
-**-v** verbose output
-
-**-V** **--version**
-
-display the version number
+<dt>-V, --version</dt>
+<dd>display the version number</dd>
+</dl>
