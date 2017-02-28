@@ -23,6 +23,6 @@ view XIA manpage
 ENVIRONMENT
 -----------
 
-Add <code>~/xia/doc/xia-core/doc/man/</code> to your <code>MANPATH</code>
+Add <code>~/xia-core/doc/man/</code> to your <code>MANPATH</code>
 environment variable to make the XIA pages work with the normal man
 command.
