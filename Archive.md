@@ -1,6 +1,6 @@
-Need to mine this for information [[XIA Prototype Overview]]
+Old pages we need to mine for information and then delete.
 
-
+* [[XIA Prototype Overview]]
 * [[Web Demo]]
 * [[XIA Acronyms]]
 * [[XIA SCION Integration]]
