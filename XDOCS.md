@@ -11,15 +11,22 @@ xdocs \[-aowxhv\]
 view XIA documentation in a browser
 
 ### options:
+<dl>
+<dt>-a</dt>
+<dd>view the local copy of the API documentation (default)</dd>
 
-**-a** view the local copy of the API documentation (default)
+<dt>-o</dt>
+<dd>view the online API documentation</dd>
 
-**-o** view the online API documentation
+<dt>-w</dt>
+<dd>view the XIA wiki</dd>
 
-**-w** view the XIA wiki
+<dt>-x</dt>
+<dd>view the XIA home page</dd>
 
-**-x** view the XIA home page
+<dt>-h</dt>
+<dd>display this help</dd>
 
-**-h** display this help
-
-**-v** display the version number
+<dt>-v</dt>
+<dd>display the version number</dd>
+</dl>
