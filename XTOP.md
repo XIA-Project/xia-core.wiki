@@ -11,13 +11,13 @@ xtop \[name\] \[name\] ...
 run top showing only the XIA related processes [ ]()
 
 ### options:
+<dl>
+<dt>name</dt>
+<dd>additional processes to monitor</dd>
 
-name
+<dt>-h, --help</dt>
+<dd>display this help</dd>
 
-additional processes to monitor
-
-**-h**, **--help**
-
-display this help
-
-**-v**, **--version** display the version number
+<dt>-v, --version</dt>
+<dd>display the version number</dd>
+</dl>
