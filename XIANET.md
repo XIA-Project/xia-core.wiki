@@ -75,4 +75,4 @@ for the statserver
 **-P** set the TCP socket ports to use (instead of ToDevice/FromDevice)
 
 **-s** run click using the specified script in the
-/home/dbarrett/xia/doc/xia-core/etc/click/ directory.
+<code>~/xia-core/etc/click/</code> directory.
