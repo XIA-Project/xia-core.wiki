@@ -1,36 +1,28 @@
 NAME
 ----
-
-xnetstat - manage socket table [ ]()
+xnetstat - manage socket table
 
 DESCRIPTION
 -----------
-
 usage: xnetstat \[-h\] \[-f\] \[-p\] \[-t TYPE\] \[-s SORT\] \[-v\]
-[ ]()
 
 ### optional arguments:
+<dl>
+<dt>-h, --help</dt>
+<dd>show this help message and exit</dd>
 
-**-h**, **--help**
+<dt>-f, --flush</dt>
+<dd>purge all STREAM sockets in TIME_WAIT state</dd>
 
-show this help message and exit
+<dt>-p, --purge</dt>
+<dd>purge *ALL* STREAM sockets</dd>
 
-**-f**, **--flush**
+<dt>-t TYPE, --type TYPE</dt>
+<dd>only output information for the specified Socket type STREAM|DGRAM|RAW</dd>
 
-purge all STREAM sockets in TIME\_WAIT state
+<dt>-s SORT, --sort SORT</dt>
+<dd>sort output on (p)ort, (t)ype, (s)tate, or (x)id</dd>
 
-**-p**, **--purge**
-
-purge \*ALL\* STREAM sockets
-
-**-t** TYPE, **--type** TYPE
-
-only output information for the specified Socket type STREAM|DGRAM|RAW
-
-**-s** SORT, **--sort** SORT
-
-sort output on (p)ort, (t)ype, (s)tate, or (x)id
-
-**-v**, **--version**
-
-display version number
+<dt>-v, --version</dt>
+<dd>display version number</dd>
+</dl>
