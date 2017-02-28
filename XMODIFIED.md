@@ -1,49 +1,31 @@
 NAME
 ----
-
-xmodified - copy modified XIA source files to another host [ ]()
+xmodified - copy modified XIA source files to another host
 
 DESCRIPTION
 -----------
-
 xmodified host \[host\] ...
 
-copies all new and modified source files to the specified machines [ ]()
+copies all new and modified source files to the specified machines
 
 ### options:
+<dl>
+<dt>host</dt>
+<dd>copy files to the specified host(s)</dd>
 
-host
+<dt>-h, --help</dt>
+<dd>display this help</dd>
 
-copy files to the specified host(s)
-
-**-h**, **--help**
-
-display this help
-
-**-v**, **--version** display the version number
-
-[ ]()
+<dt>-v, --version</dt>
+<dd>display the version number</dd>
 
 ### example:
-
-xmakehosts host1 router1 [www.example.com](http://www.example.com)
-192.168.1.1
-
-[ ]()
+xmakehosts host1 router1 example.com 192.168.1.1
 
 ### requirements:
-
-the parallel-scp package must be installed
-
-[ ]()
+The parallel-scp package must be installed.
 
 ### note:
-
-XIA must be installed in the same location on each machine for this
-script to work
-
-names specified on the command line can be IP addresses or resolveable
-host names
-
-Connections are made via TCP/IP using parallel-ssh & parallel-scp rather
-than over XIA
+* XIA must be installed in the same location on each machine for this script to work.
+* Names specified on the command line can be IP addresses or resolvable host names.
+* Connections are made via TCP/IP using parallel-ssh & parallel-scp rather than over XIA.
