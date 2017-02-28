@@ -1,44 +1,39 @@
 NAME
 ----
-
 xping - send XCMP ECHO\_REQUEST to network hosts
 
 DESCRIPTION
 -----------
-
 xping \[-fqrv\] \[-c COUNT\] \[-i INTERVAL\] \[-l PRELOAD\] \[-s PKTSIZE\] host
 
 ### options:
+<dl>
+<dt>-c COUNT</dt>
+<dd>stop after sending pings</dd>
 
-**-c** COUNT
+<dt>-h, --help</dt>
+<dd>display this help</dd>
 
-stop after sending pings
+<dt>-f</dt>
+<dd>
+flood ping. For every ECHO_REQUEST sent a period '.' is printed, while for ever ECHO_REPLY received a backspace is printed. This provides a rapid display of how many packets are being dropped.
+</dd>
 
-**-h**, **--help**
+<dt>-i INTERVAL</dt>
+<dd>wait interval seconds between packets</dd>
 
-display this help
+<dt>-l PRELOAD</dt>
+<dd>fire off PRELOAD packets immediately wait interval seconds between pings</dd>
 
-**-f** flood ping. For every ECHO\_REQUEST sent a period '.' is printed,
+<dt>-q</dt>
+<dd>quiet mode</dd>
 
-while for ever ECHO\_REPLY received a backspace is printed. This
-provides a rapid display of how many packets are being dropped.
+<dt>-s PKTSIZE</dt>
+<dd>send packets of size PKTSIZE bytes</dd>
 
-**-i** INTERVAL
+<dt>-v</dt>
+<dd>verbose output</dd>
 
-wait interval seconds between packets
-
-**-l** PRELOAD
-
-fire off PRELOAD packets immediately wait interval seconds between pings
-
-**-q** quiet mode
-
-**-s** PKTSIZE
-
-send packets of size PKTSIZE bytes
-
-**-v** verbose output
-
-**-V** **--version**
-
-display the version number
+<dt>-V --version</dt>
+<dd>display the version number</dd>
+</dl>
