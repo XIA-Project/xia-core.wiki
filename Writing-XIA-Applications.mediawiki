@@ -20,9 +20,7 @@
 * [[System Applications]]
 
 ==Coding Examples==
-'''TODO:''' DO we need to keep these around?
-* [[C Example]]
-* [[Python Example]]
+TODO: put something here!
 * caching
 
 ==Working With DAGs==
