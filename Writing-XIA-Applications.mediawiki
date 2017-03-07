@@ -37,7 +37,7 @@ Several APIs are provided for working with DAGs:
 ** The [http://www.cs.cmu.edu/~xia/api/classNode.html Node] class is used to manage individual XIDs that make up the nodes in a Graph
 ** The [http://www.cs.cmu.edu/~xia/api/classGraph.html Graph] class is used to manage DAGs.
 
-Sometimes it's helpful to be able to see a visual representation of a DAG; to this end, we've created a [http://www.cs.cmu.edu/~dnaylor/dagtool/ DAG visualization tool]. Please note it currently only works with the DAG string format. RE and URL DAGs are not supported.
+Sometimes it's helpful to be able to see a visual representation of a DAG; to this end, we've created a [http://www.cs.cmu.edu/~dnaylor/dagtool/ DAG visualization tool]. Please note it currently only works with the DAG string format. RE and URL DAGs are not supported. Source code for the DAG visualizer is located in <code>xia-core/tools/visualizations/dagtool</code>.
 
 
 ===How to read a DAG===
