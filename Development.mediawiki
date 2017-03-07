@@ -13,6 +13,7 @@
 ==Writing XIA Enabled Applications==
 * How to write [[Writing XIA Applications| XIA userlevel]] applications
 * Using the [[XIA Interposition Library]] to run Berkley socket applications over XIA
+* TODO: add info on using python with XIA
 
 ==Modifying XIA==
 Extending XIA via adding new principal types is one of its core features.
