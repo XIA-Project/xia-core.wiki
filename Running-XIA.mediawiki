@@ -63,7 +63,7 @@ bin/xianet -r -n start
 
 3. Copy the file <code>xia-core/etc/resolv.conf</code> to Router0 and Router2.
 <br/> 
-:: '''NOTE:''' If <code>xianet clean</code> is run on the router hosting the name server, once it has been restarted the <code>resolv.conf</code> file must be copied to the other routers again.
+:: '''NOTE:''' If <code>xianet clean</code> is run on the router hosting the name server, once it has been restarted the <code>resolv.conf</code> file must be copied to the other routers again. This is due to the fact that the keys have been deleted, and new keys and thus a new AD and HID will be generated for this node.
 
 4. Start XIA on Router0 and Router2.
 :: <pre>
