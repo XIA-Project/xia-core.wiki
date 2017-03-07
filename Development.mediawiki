@@ -79,23 +79,33 @@ See the [[Wireshark]] page.
 ===Logs===
 Click and the XIA daemons log to <code>/var/log/syslog</code> at LOG_ERR level by default. This can be changed at startup time. Logging from click can be modified at run time as well.
 
-* Log debug messages from Click to stdout in addition to syslog
-:: <pre>
+Log debug messages from Click to stdout in addition to syslog
+<pre>
 xianet -v start
 </pre>
 
-* Log debug messages from Click and the XIA daemons to stdout in addition to syslog
-:: <pre>
+Log debug messages from Click and the XIA daemons to stdout in addition to syslog
+<pre>
 xianet -V start
 </pre>
 
-* Change the log level
-:: Allowable levels are: 0=LOG_EMERG, 1=LOG_ALERT, 2=LOG_CRIT, 3=LOG_ERR, 4=LOG_WARNING, 5=LOG_NOTICE, 6=LOG_INFO, 7=LOG_DEBUG
-:: <pre>
+Change the log level
+:: Allowable levels are: 
+
+  0) LOG_EMERG
+  1) LOG_ALERT
+  2) LOG_CRIT
+  3) LOG_ERR
+  4) LOG_WARNING
+  5) LOG_NOTICE
+  6) LOG_INFO
+  7) LOG_DEBUG
+
+<pre>
 bin/xianet -l LEVEL start
 </pre>
 
-* Change the log level at runtime with the [[XLOG]] utility.
-:: <pre>
+Change the log level at runtime with the [[XLOG]] utility.
+<pre>
 xlog -v -l LEVEL
 </pre>
