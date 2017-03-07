@@ -19,7 +19,8 @@ Technical documentation for the XIA [http://cs.cmu.edu/~xia/api/ APIs] is availa
 
 ===Example Network===
 The network pictured below will be used for this discussion.
-[http://geni.net GENI] users can use this prebuilt [https://raw.githubusercontent.com/XIA-Project/GENI/master/xia-demo-rspec.xml rspec] to create the example network.
+
+'''NOTE:''' [http://geni.net GENI] users can use this prebuilt [https://raw.githubusercontent.com/XIA-Project/GENI/master/xia-demo-rspec.xml rspec] to create the example network. It uses a preconfigured disk image that contains all of the necessary dependencies to build XIA (libxml2-dev must still be installed).
 
 [[simplenetwork.png|Sample Network]]
 
@@ -79,12 +80,13 @@ bin/xianet -t start
 6. Create <code>etc/hosts.xia</code>. (optional)
 Although not needed for normal XIA network operation, it can be useful to create <code>hosts.xia</code>. It is mainly used with the <code>xping</code> and <code>xtraceroute</code> utilities.
 
-* Manual Method
+* '''Manual Method'''
 ** Run the command <code>xdag</code> on each node. Output similar to the following will be generated.
 :: <pre>host0 RE AD:376218ce2fd1179004ce04d76c4eedc3cf7b7f0d HID:ea9e1196d2aa8d0c2984602ff50dbebf7908e4d0</pre>
 ** Copy and paste the output from each node into <code>etc/hosts.xia</code> and distribute it across the network.
 
-* Automated Method
+
+* '''Automated Method'''
 ** Requirements
 *** XIA is installed in the same location on each node
 *** There is normal IP connectivity between all nodes
