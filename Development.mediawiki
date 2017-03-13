@@ -106,7 +106,7 @@ Change the log level
 bin/xianet -l LEVEL start
 </pre>
 
-Change the log level at runtime with the [[XLOG]] utility.
+Change the log level (for click only, not the daemons) at runtime with the [[XLOG]] utility.
 <pre>
 xlog -v -l LEVEL
 </pre>
