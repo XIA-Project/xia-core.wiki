@@ -178,9 +178,7 @@ HID:8c112ca51f64e86e9ea33fdb432750d6402bbdc6 2 -
 SID:f31bab1cc2fff7622d2ead1f409781916a2e0b5e
 Xsock    3 created
 Xsock    3 connected
-512
 Xsock    3 sent 512 of 512 bytes
-    3 received 512 bytes
 Xsock    3 received 512 bytes in total
 Xsock    3 closed
 </pre>
