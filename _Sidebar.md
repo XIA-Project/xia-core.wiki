@@ -1,5 +1,5 @@
-##[[XIA Introduction| Home]]
-##[[Overview | XIA Technical Overview]]
+##[[Home]]
+##[[Prototype Overview]]
 ##[[Running XIA]]
 ##[[Development]]
 ##[[Contact]]
