@@ -102,6 +102,7 @@ Format:
 <pre>
 hid,port,direction,ad,hid,cid,sid,ip,fid,unknown,0,0,0,0,0,0,0
 </pre>
+The trailing seven 0's are for a feature that was never implemented and can be ignored by the consumer of the data.
 <pre>
 HID:2dc5249cab32794d0e488d35222a888f6f73fa45,0,OUT,303,0,0,0,0,0,0,0,0,0,0,0,0,0
 HID:3b34a9e63b5fef4d8a22f2a4c9cd6e5a90a58302,0,OUT,1,0,0,0,0,16,316,0,0,0,0,0,0,0
