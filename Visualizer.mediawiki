@@ -69,6 +69,60 @@ In this case, packets are recorded based on their next hop, so we see mainly AD 
 ** The HID and SID are both routed internally on Router0 and are not shown in this display.
 * The smaller counts for FID traffic are due to xrouted messages.
 
+==Technical Details==
+===Xstats===
+The xstats daemon runs on each node in the network. It queries the following information and sends updates to the statsserver once per second.
+* Read the host's route table and return a list of connected hosts
+* Read the final intent counts for packets leaving the host
+* Read the next hop counts for packets leaving the host
+
+===Statsserver===
+The statserver exposes 3 URLs for querying information.
+
+====Connections====
+<code>http://localhost:8888/connections</code> returns a list of hosts and the hosts they are connected to. This information is used by the visualizer app to draw the connections between the nodes.
+
+Format:
+<pre>
+hostname,host-ad,Host-hid,port-no,peer-hid
+</pre>
+<pre>
+h1,AD:3cb6cd53c469d43b00eccddccdff18122a3c1a16,HID:2dc5249cab32794d0e488d35222a888f6f73fa45,0,XID,HID:3b34a9e63b5fef4d8a22f2a4c9cd6e5a90a58302
+r1,AD:3cb6cd53c469d43b00eccddccdff18122a3c1a16,HID:3b34a9e63b5fef4d8a22f2a4c9cd6e5a90a58302,0,XID,HID:476190d7e0630b8eeb09d1a46f6cfca805498907
+r1,AD:3cb6cd53c469d43b00eccddccdff18122a3c1a16,HID:3b34a9e63b5fef4d8a22f2a4c9cd6e5a90a58302,1,XID,HID:2dc5249cab32794d0e488d35222a888f6f73fa45
+h0,AD:ffb5c7a8148e3a28617158a55834e2fdc41310a3,HID:76e24b20ba715b277f482aa1206470f44ecb3f4c,0,XID,HID:476190d7e0630b8eeb09d1a46f6cfca805498907
+r0,AD:ffb5c7a8148e3a28617158a55834e2fdc41310a3,HID:476190d7e0630b8eeb09d1a46f6cfca805498907,1,XID,HID:3b34a9e63b5fef4d8a22f2a4c9cd6e5a90a58302
+r0,AD:ffb5c7a8148e3a28617158a55834e2fdc41310a3,HID:476190d7e0630b8eeb09d1a46f6cfca805498907,0,XID,HID:76e24b20ba715b277f482aa1206470f44ecb3f4c
+</pre>
+
+====Final Intent====
+<code>http://localhost:8888/next</code> returns the final intent list of counts per host/port of traffic leaving the node.
+
+Format:
+<pre>
+hid,port,direction,ad,hid,cid,sid,ip,fid,unknown,0,0,0,0,0,0,0
+</pre>
+<pre>
+HID:2dc5249cab32794d0e488d35222a888f6f73fa45,0,OUT,303,0,0,0,0,0,0,0,0,0,0,0,0,0
+HID:3b34a9e63b5fef4d8a22f2a4c9cd6e5a90a58302,0,OUT,1,0,0,0,0,16,316,0,0,0,0,0,0,0
+HID:3b34a9e63b5fef4d8a22f2a4c9cd6e5a90a58302,1,OUT,0,337,0,0,0,16,10,0,0,0,0,0,0,0
+HID:476190d7e0630b8eeb09d1a46f6cfca805498907,0,OUT,0,0,0,0,0,0,28,0,0,0,0,0,0,0
+HID:476190d7e0630b8eeb09d1a46f6cfca805498907,1,OUT,1,283,0,0,0,0,81,0,0,0,0,0,0,0
+HID:76e24b20ba715b277f482aa1206470f44ecb3f4c,0,OUT,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</pre>
+
+====Next Hop====
+<code>http://localhost:8888/final</code> returns the next hop list of counts per host/port of traffic leaving the node.
+The format of the data is the same as the final intent output.
+<pre>
+HID:2dc5249cab32794d0e488d35222a888f6f73fa45,0,OUT,303,0,0,0,0,0,0,0,0,0,0,0,0,0
+HID:3b34a9e63b5fef4d8a22f2a4c9cd6e5a90a58302,0,OUT,1,0,0,0,0,16,316,0,0,0,0,0,0,0
+HID:3b34a9e63b5fef4d8a22f2a4c9cd6e5a90a58302,1,OUT,0,337,0,0,0,16,10,0,0,0,0,0,0,0
+HID:476190d7e0630b8eeb09d1a46f6cfca805498907,0,OUT,0,0,0,0,0,0,28,0,0,0,0,0,0,0
+HID:476190d7e0630b8eeb09d1a46f6cfca805498907,1,OUT,1,283,0,0,0,0,81,0,0,0,0,0,0,0
+HID:76e24b20ba715b277f482aa1206470f44ecb3f4c,0,OUT,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</pre>
+
 ==Caveats==
 * The visualizer client is a Flash application that is unlikely to ever be updated again.
 * Non-operative features:
@@ -76,4 +130,4 @@ In this case, packets are recorded based on their next hop, so we see mainly AD 
 ** There is no way to save a Custom Layout for the Layout dropdown
 ** The display management traffic checkbox has no effect anymore because we have changed how routing messages are delivered
 ** The Show Map checkbox has no effect
-* The delivery of statistics data to the stats server occasionally stutters, so the values displayed should be taken with a grain of salt.
+* The retrieval of statistics data by the visualizer client occasionally stutters, so the values displayed should be taken with a grain of salt.
