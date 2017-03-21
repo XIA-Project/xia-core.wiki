@@ -28,7 +28,7 @@ xianet -z <address of machine running stats server> -other-options start
 <pre>
 firefox file:///home/yourname/xia-core/tools/visualizations/distributed_click/Visualizer.html
 </pre>
-* Tell flash it's OK to use local storage with this app (may not be necessary)
+* If necessary, tell flash it's OK to use local storage with this app. If nothing other than the key and controls appear after clicking start, you may need to tell Flash that it's OK to let the visualizer store its configuration information on disk. This only needs to be done once.
 ** Right click on the setup screen
 ** Select </code>Global Settings...</code>
 ** Click the <code>Advanced</code> tab
