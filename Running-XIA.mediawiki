@@ -276,8 +276,9 @@ xianet -r -m <IP of cloud's dual stack router> start
 </pre>
 
 ==Tools==
-* [[System Utilities]]
-* [[Wireshark]]
+* [[System Utilities]]: various XIA commands
+* [[Wireshark]]: capture XIA packet traces
+* [[Visualizer]]: Display a visual map of traffic over an XIA network
 
 ==Applications==
 * [[Sample Applications]]
