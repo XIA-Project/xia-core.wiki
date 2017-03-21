@@ -237,3 +237,6 @@ AD:1234567890123456789012345678901234567890 1 -
 HID:1111111111111111111111111111111111111111 2 - 
 SID:2222222222222222222222222222222222222222
 </pre>
+
+===See DAGs in Action===
+The XIA [[Visualizer]] client can be used to watch how live traffic is routed across the network indicating which part of the DAG is used at each step of the way.
