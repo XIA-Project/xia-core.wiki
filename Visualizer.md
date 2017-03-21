@@ -1,6 +1,9 @@
 ==Usage==
 
-[[visualizer-setup.png]]
+[[visualizer-setup.png | width=300]]
+[[visualizer-display-options.png]]
+[[visualizer-final.png]]
+[[visualizer-nexthop.png]]
 
 ==Caveats==
 * The visualizer client is a Flash application and we have no capability or desire to modify this application anymore.
