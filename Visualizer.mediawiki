@@ -6,7 +6,7 @@ NOTE: Say some more here!
 
 ==Usage==
 ===Setup===
-* Make sure the Twisted Python library is installed on each node in the network
+* Make sure the Twisted Python library is installed on the node that will run the statsserver
 : <pre>
 sudo apt-get install python-twisted
 </pre>
