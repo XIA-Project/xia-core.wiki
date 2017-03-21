@@ -1,0 +1,54 @@
+NOTE: lots to fill in here!
+==Usage==
+
+===Setup===
+* Make sure the Twisted Python library is installed on each node in the network
+: <pre>
+sudo apt-get install python-twisted
+</pre>
+* Select one of the nodes in the network to run the stats server
+: Start the statsserver listening on TCP port 8888 on all interfaces. The statsserver is a simple http server that is used to aggregate the information from all the nodes in the network
+: This also starts the xstats daemon which retrieves XID count information from click and reports it to the statsserver
+: <pre>
+xianet -Z -other-options start
+</pre>
+
+* Tell the remaining nodes to run the xstats daemon and send statistics to the statsserver on port 8888 on the specified IP address or host name.
+: <pre>
+xianet -z <address of machine running stats server> -other-options start
+</pre>
+
+===Configuration===
+* Install Flash for your web browser (sorry!)
+* Load the visualizer
+<pre>
+firefox file:///home/yourname/xia-core/tools/visualizations/distributed_click/Visualizer.html
+</pre>
+* Tell flash it's OK to use local storage with this app (may not be necessary)
+** Right click on the setup screen
+** Select </code>Global Settings...</code>
+** Click the <code>Advanced</code> tab
+** Click the <code>Trusted Location Settings</code> button
+** Add the <code>~/xia-core/tools/visualizations/distributed_click/</code> folder to the list
+
+[[visualizer-setup.png | width=300]]
+
+===Chart types===
+[[visualizer-display-options.png]]
+===Traffic Examples===
+The examples below show an echoserver running on host1 and an echoclient on router0
+
+* Final Intent 
+: [[visualizer-final.png]]
+
+* Next Hop
+: [[visualizer-nexthop.png]]
+
+==Caveats==
+* The visualizer client is a Flash application that is unlikely to ever be updated again.
+* Non-operative features:
+** There is no ability to add addresses to the Saved Servers dropdown
+** There is no way to save a Custom Layout for the Layout dropdown
+** The display management traffic checkbox has no effect anymore because we have changed how routing messages are delivered
+** The Show Map checkbox has no effect
+* The delivery of statistics data to the stats server occasionally stutters, so the values displayed should be taken with a grain of salt.
