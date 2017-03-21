@@ -65,7 +65,8 @@ In this case, packets are recorded based on their next hop, so we see mainly AD 
 ** Because the nexthop to the SID is handled on Host1, we don't see any SID counts in the display.
 * Packets leaving Host1 in AD1 travel to router0 in AD0.
 ** The AD counts between Host1 and Router1 are due to the fact that the packet is being routed to AD0 an we don't have a HID yet.
-** This is also why there is no HID traffic between Router1 and Router0. The HID and SID are both routed internally on Router0 and are not shown in this display.
+** This is also why there is no HID traffic between Router1 and Router0.
+** The HID and SID are both routed internally on Router0 and are not shown in this display.
 * The smaller counts for FID traffic are due to xrouted messages.
 
 ==Caveats==
