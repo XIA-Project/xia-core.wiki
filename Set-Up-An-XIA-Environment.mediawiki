@@ -12,6 +12,11 @@ sudo apt-get install git libxml2 libxml2-dev libssl-dev libprotobuf-dev \
   python-tk python-dev python-requests python-crypto build-essential openssl
 </pre>
 
+Install the Twisted library if you intend to use the XIA [[Visualizer]].
+<pre>
+sudo apt-get install python-twisted
+</pre>
+
 ===Get the XIA source code===
 NOTE: The [https://github.com/XIA-Project/xia-core/tree/xia-v2 XIA-V2] branch is the most up-to-date stable code and is recommended for evaluators.
 <pre>
