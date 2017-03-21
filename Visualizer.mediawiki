@@ -1,6 +1,7 @@
 ==Introduction==
 The visualizer is a tool to help understand how traffic is routed in an XIA network.
 NOTE: Say some more here!
+
 [[visualizer-nexthop.png]]
 
 ==Usage==
