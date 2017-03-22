@@ -14,5 +14,6 @@
 * [[XPING]]: send XCMP ECHO_REQUEST to network hosts
 * [[XROUTE]]: display/manage the XIA routing tables
 * [[XTOP]]: run top showing only XIA processes
+* [[XTRACE]]: enable/disable XIA packet tracing
 * [[XTRACEROUTE]]: print the route packets trace to network host
 * [[XWRAP]]: run a standard socket application on the XIA netowrk
