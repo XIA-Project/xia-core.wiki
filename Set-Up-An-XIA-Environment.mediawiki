@@ -7,8 +7,7 @@ XIA is developed and has been tested on [https://www.ubuntu.com Ubuntu 16.04] or
 ===Dependencies===
 Install the necessary support packages:
 <pre>
-sudo apt-get install git libxml2 libxml2-dev libssl-dev libprotobuf-dev \ 
-  protobuf-compiler python-protobuf python-networkx python-nacl python-pip python-tk python-dev python-requests python-crypto build-essential openssl swig
+sudo apt-get install git libxml2 libxml2-dev libssl-dev libprotobuf-dev protobuf-compiler python-protobuf python-networkx python-nacl python-pip python-tk python-dev python-requests python-crypto build-essential openssl swig
 </pre>
 
 Install the Twisted library if you intend to use the XIA [[Visualizer]].
