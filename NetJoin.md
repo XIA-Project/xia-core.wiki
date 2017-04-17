@@ -14,6 +14,8 @@ For a very detailed description of the NDAP Protocol please visit [NDAP Message 
 
 After a client receives a JACP beacon described above, it can review its capabilities and user-defined policy to decide if it can join the network. Once a decision to join is made, the JACP is used to establish all necessary connectivity between the joining client and the network advertiser. We typically complete client authentication, layer-2 association and configuration and layer-3 configuration within four handshake messages in two round-trip time.
 
+The user-defined policy is currently very simple and is available in the [Netjoin Policy Module](http://github.com/XIA-Project/xia-core/blob/xia-v2/daemons/xnetjd/netjoin_policy.py). Link only available to developers.
+
 For a very detailed specification please visit [JACP Message Spec](https://github.com/XIA-Project/xia-vehicular/blob/master/veh/jacp-spec.org). Link only available to developers.
 
 ## Impact on Mobility
