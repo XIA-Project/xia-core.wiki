@@ -12,6 +12,7 @@
 * [[XMODIFIED]]: copy modified source files between systems
 * [[XNETSTAT]]: display/manage open XIA sockets
 * [[XPING]]: send XCMP ECHO_REQUEST to network hosts
+* [[XPUT]]: copy a file to the same location on other hosts
 * [[XROUTE]]: display/manage the XIA routing tables
 * [[XTOP]]: run top showing only XIA processes
 * [[XTRACE]]: enable/disable XIA packet tracing
