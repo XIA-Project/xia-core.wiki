@@ -94,7 +94,7 @@ Source Code:
 ===CID===
 Content IDs are used to identify chunks of data. The value of the CID is a cryptographic hash of the associated data. As such, the receiver of the chunk is able to verify that it has not been changed in transit.
 
-See [[ XIA Technical Overview#Content Management | Content Management]] for more details.
+See [[ Prototype Overview#Overview | Content Delivery]] for more details.
 
 ===FID===
 The Flood IDentifier is new principal type that adds floodable packets to XIA. FIDs were initially implemented for use in our routing protocol. In addition the using the FID XID type in the DAG, each packet includes a FID header containing information to prevent reflooding packets already seen by the host. 
