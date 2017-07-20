@@ -1,24 +1,22 @@
 NAME
 ----
-makechunk
-
+makechunk - create random files for chunk testing
 
 DESCRIPTION
 -----------
-makechunk - create random files for chunk testing
-
-makechunk \[-s size\] name
-
-create files for testing chunks
+usage: makechunk \[-s size\] name
 
 ### options:
-name
-output file name
+<dl>
+<dr>name</dr>
+<dd>output file name</dt>
 
-**-s**
-size of file \[e.g 100 256k 20m 1g\] default = 1m
+<dt>-s</dt>
+<dd>size of file \[e.g 100 256k 20m 1g\] default = 1m</dd>
 
-**-h**, **--help**
-display this help
+<dt>-h, --help</dt>
+<dd>display this help</dd>
 
-**-v**, **--version** display the version number
+<dt>-v, --version</dt>
+<dd>display the version number</dd>
+</dl>
