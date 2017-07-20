@@ -1,13 +1,12 @@
-MAKECHUNK
-=========
-
 NAME
 ----
+makechunk
 
-makechunk - create random files for chunk testing
 
 DESCRIPTION
 -----------
+makechunk - create random files for chunk testing
+
 makechunk \[-s size\] name
 
 create files for testing chunks
