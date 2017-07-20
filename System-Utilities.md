@@ -1,4 +1,5 @@
 * [[CACHECTL]]: enable/disable caching
+* [[MAKECHUNK]]: create random files fo chunk testing
 * [[PSX]]: list process IDs for the XIA processes
 * [[XARP]]: display/manage the XIA ARP table
 * [[XDAG]]: print the node's DAG
