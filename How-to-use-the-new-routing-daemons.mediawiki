@@ -1,5 +1,5 @@
+== Overview ==
 The [https://github.com/XIA-Project/xia-core/tree/v2-routing v2-routing branch] contains new SDN style routing daemons for use with XIA. This code improves on the older routing code by adding support for multiple routers per AD as well as additional logic that only lets trusted routers join an AD and will only connect to trusted peer ADs.
-
 
 == New Features ==
 * ADs can contain multiple routers
@@ -16,6 +16,21 @@ routers use a file named RHID.cred to know which AD to join. It contains a hash 
 == Configuring The Network ==
 
 === Example Network === 
+[[sdn-routing.png | Sample Routing]]
+
+''' AD0 '''
+* AD0 contains a controller, edge router, and endhost. The host could also have been connected to the controller. 
+
+''' AD1 '''
+* AD1 consists of a standalone controller that acts as both a controller and an edge router.
+* Although it can live on any router or controller, for this example, the nameserver will be run on Controller1.
+
+''' AD2 '''
+* AD2 consists of a controller, 1 edge router, 2 core routers, and a host (server2). 
+* Routers can be connected in a loop and the shortest paths will be calculated for the routing tables on each router.
+
+
+
 Here’s how to set up a mixed network (2 ADs, AD1 has an additional router) :
 AD0-host0 <-> AD0-controller0  <—> AD1-router1 <-> AD1-Controller1 <-> AD1-Host1
 
@@ -64,3 +79,19 @@ You can start the network normally now
    Controller1: xianet -rSn start
    routers: xianet -r start
    hosts: xianet -t start
+
+=== Add a new router to an AD ===
+* Copy the file <code>RHID.cred</code> from the AD's controller to the <code>etc</code> directory on the new router.
+* Start the router normally.
+
+=== Add a new AD to the network ===
+
+* copy <code>etc/resolv.conf</code> from the node running the namer server to the etc directory on the controller.
+* Start the controller in the new AD.
+* run the command <code>python daemons/xnetjd/credmgr.py -r</code> to generate the <code>RHID.cred</code> file.
+* stop the controller.
+* copy <code>RHID.cred</code> to the <code>etc</code> directory on each of the routers in the AD.
+* Append the <code>etc/controller.conf</code> file to the <code>etc/trusted.conf</code> file on the controller of each AD that is directly connected to the new AD.
+* Append the <code>etc/controller.conf</code> file from each of the directly connected ADs to the <code>etc/trusted.conf</code> file on the controller in the new AD.
+* Start the nodes in the new AD.
+* Restart the controllers in the neighboring ADs so that they recognize the new AD.
