@@ -18,16 +18,16 @@ routers use a file named RHID.cred to know which AD to join. It contains a hash 
 === Example Network === 
 [[sdn-routing.png | Sample Routing]]
 
-''' AD0 '''
-* AD0 contains a controller, edge router, and endhost. The host could also have been connected to the controller. 
+;AD0
+: AD0 contains a controller, edge router, and endhost. The host could also have been connected to the controller. 
 
-''' AD1 '''
-* AD1 consists of a standalone controller that acts as both a controller and an edge router.
-* Although it can live on any router or controller, for this example, the nameserver will be run on Controller1.
+;AD1
+: AD1 consists of a standalone controller that acts as both a controller and an edge router.
+: Although it can live on any router or controller, for this example, the nameserver will be run on Controller1.
 
-''' AD2 '''
-* AD2 consists of a controller, 1 edge router, 2 core routers, and a host (server2). 
-* Routers can be connected in a loop and the shortest paths will be calculated for the routing tables on each router.
+;AD2
+: AD2 consists of a controller, 1 edge router, 2 core routers, and a host (server2). 
+: Routers can be connected in a loop and the shortest paths will be calculated for the routing tables on each router.
 
 
 
