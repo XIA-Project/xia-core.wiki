@@ -1,3 +1,5 @@
+* [[ADDROUTER]]: add a router to the AD
+* [[ADDTOPEER]]: add AD to neighbor AD's trusted peer list
 * [[CACHECTL]]: enable/disable caching
 * [[MAKECHUNK]]: create random files fo chunk testing
 * [[PSX]]: list process IDs for the XIA processes
@@ -5,8 +7,9 @@
 * [[XDAG]]: print the node's DAG
 * [[XDEBUG]]: run click (or other XIA) process under GDB
 * [[XDOCS]]: view online documentation
+* [[XIA]]: manage an XIA node
+* [[XIA-CONFIG]]: manage an XIA node's configuration
 * [[XIAMAN]]: display XIA man pages
-* [[XIANET]]: start/stop/control XIA
 * [[XINFO]]: generate a snapshot of all XIA system information
 * [[XLOG]]: display/modify XIA logging options
 * [[XMAKEHOSTS]]: create <code>hosts.xia</code>
