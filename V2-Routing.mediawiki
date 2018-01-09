@@ -123,7 +123,7 @@ In theory, nodes may be started in any order, but the network sets up quicker if
 The startup command is the same regardless of node type.
   sudo xia start
 
-optional flags run <code>xia start -h</code> for more information:
+optional flags (run [[xia]] start -h for more information):
 * -v to let click log to the console. Click and the daemons always log to /var/log/syslog at the current log level.
 * -vv to let click and the daemons log to the console
 * -l [0-7] to set the logging verbosity. Default is 3 (LOG_ERR)
