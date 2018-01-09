@@ -114,7 +114,10 @@ Entries may also be added by hand as long as the correct formatting is used.
 
 Note: The XID's generated will be different than those above.
 
-=== Start the network ===
+=== Control the network ===
+The [[xia]] command is used to start and stop XIA nodes.
+
+==== Start the network ====
 In theory, nodes may be started in any order, but the network sets up quicker if nodes are started in the following order.
 * start the controllers
 * start the routers
@@ -123,7 +126,7 @@ In theory, nodes may be started in any order, but the network sets up quicker if
 The startup command is the same regardless of node type.
   sudo xia start
 
-optional flags (run [[xia]] start -h for more information):
+optional flags:
 * -v to let click log to the console. Click and the daemons always log to /var/log/syslog at the current log level.
 * -vv to let click and the daemons log to the console
 * -l [0-7] to set the logging verbosity. Default is 3 (LOG_ERR)
