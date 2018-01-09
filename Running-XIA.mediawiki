@@ -15,7 +15,8 @@ Technical documentation for the XIA [http://cs.cmu.edu/~xia/api/ APIs] is availa
 
 ==Build Your Network==
 
-'''NOTE:''' The current XIA routing code does not support multiple routers per AD. We expect to have a new SDN based routing implementation in the near future that removes this limitation.
+'''NOTE:''' The main XIA source branches do not support multiple routers per AD. See the experimental [[V2 Routing]] section for information on using the new code.
+
 
 ===Example Network===
 The network pictured below will be used for this discussion.
