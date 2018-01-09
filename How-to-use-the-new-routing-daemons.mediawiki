@@ -1,17 +1,17 @@
 == Overview ==
-The [https://github.com/XIA-Project/xia-core/tree/v2-routing v2-routing branch] contains new SDN style routing daemons for use with XIA. This code improves on the older routing code by adding support for multiple routers per AD as well as additional logic that only lets trusted routers join an AD and will only connect to trusted peer ADs.
+The [https://github.com/XIA-Project/xia-core/tree/v2-routing v2-routing branch] contains new simple SDN style routing daemons for use with XIA. This code improves on the older routing code by adding support for multiple routers per AD as well as additional logic that only lets trusted routers join an AD and will only connect to trusted peer ADs.
 
 == New Features ==
 * ADs can contain multiple routers
-* each AD has a SDN controller that generates routes for all of the routers in the domain, and talks to the SDN in other ADs. The controller can also act as a router, so you don’t have to add a new node for it.
-* controllers will only talk to controllers in neighbor domains that they trust. Unknown networks can’t join
-* but controllers will trust ADs that are trusted by ADs that they trust. So this means you only have to trust your direct neighbors, and will automatically trust any ADs that they trust
-*  there is a new daemon called xhostd that runs on each host node. It simply sends keep alive messages to the router it is connected to
-* routers have a lot less overhead, and messages are sent out less often which seems to help with network performance.
+* Each AD has a SDN controller that generates routes for all of the routers in the domain, and talks to the SDN in other ADs. The controller can also act as a router, so simple ADs don't need to allocate nodes for a router and a controller if only a single combined router/controller will suffice.
+* Controllers will only talk to controllers in neighbor domains that they trust. Unknown ADs can’t join the network.
+* Controllers will trust ADs that are trusted by ADs that they trust. So this means you only have to trust your direct neighbors, and will automatically trust any ADs that they trust.
+*  There is a new daemon called xhostd that runs on each host node. It simply sends keep alive messages to the router it is connected to. When the keep-alives stop because the host has left the network for any reason, the router will notice and will remove the host from its routing table.
+* Routers in previous branches were very noisy, the number of messages sent has been drastically reduced which seems to have a positive effect on the core click engine.
 
-controllers have a file named trusted.conf that lists the DAGs for controllers in the neighboring domains that it wants to talk to. Controllers only need to trust directly connected ADs. They will automatically trust the chain of ADs trusted by the neighbor.
+* Controllers have a file named <code>trusted.conf</code> that lists the DAGs for controllers in the neighboring domains that it wants to talk to. Controllers only need to trust directly connected ADs. They will automatically trust the chain of ADs trusted by the neighbor. This file can be managed by hand, but it is easier to use the [[addtopeer]] utility to add entries to the file.
 
-routers use a file named RHID.cred to know which AD to join. It contains a hash of the AD and is used to validate the controller. This prevents edge routers from joining neighboring ADs. It also prevents untrusted routers from being added to the network.
+* Routers use a file named <code>RHID.cred</code> to know which AD to join. It contains a hash of the AD XID and is used to validate the controller. This prevents edge routers from joining neighboring ADs. It also prevents untrusted routers from being added to the network. This file can be distributed on the network by running the [[addrouter]] command on the controller. 
 
 == Configuring The Network ==
 
@@ -19,79 +19,131 @@ routers use a file named RHID.cred to know which AD to join. It contains a hash 
 [[sdn-routing.png | Sample Routing]]
 
 ;AD0
-: AD0 contains a controller, edge router, and endhost. The host could also have been connected to the controller. 
+: AD0 contains a controller, edge router, and endhost. In a simple network, the host could also have been directly connected to the controller. 
 
 ;AD1
 : AD1 consists of a standalone controller that acts as both a controller and an edge router.
-: Although it can live on any router or controller, for this example, the nameserver will be run on Controller1.
+: Although it can live on any controller in the network, for this example, the nameserver will be run on Controller1. In the current XIA implementation there is only a single global nameserver.
 
 ;AD2
 : AD2 consists of a controller, 1 edge router, 2 core routers, and a host (server2). 
 : Routers can be connected in a loop and the shortest paths will be calculated for the routing tables on each router.
 
+=== Configuration ===
+All nodes in an XIA network are configured using the [[xia-config]] utility. Configuration usually only needs to be done once per node unless the hardware configuration has changed. The [[addtopeer]] and [[addrouter]] commands will need to be run on an AD's controller whenever new neighboring ADs are added to the network or if new routers are added to the AD.
+
+==== Common configuration options ====
+If a node has a control interface on a network shared by all of the nodes it will need to be hidden from XIA. Use the <code>-i iface [iface...]</code> switch to ignore the interface. Multiple space separated interfaces may be specified. 
+
+By default, nodes have up to 4 interfaces. Adding the <code>-p 8</code> allows a node to have up to 8 interfaces.
+
+==== Create the controller configuration files ====
+Run <code>xia-config controller</code> on controller0, controller1, and controller2. Add the <code>--nameserver</code> switch to controller1 to tell it to run the global nameserver.
+
+controller1
+  xia-config controller -i eth0 --nameserver
+controller0
+  xia-config controller -i eth0
+controller2
+  xia-config controller
+
+Configure the controllers to trust the other ADs using the [[addtopeer]] command. use the <code>-h</code> flag to see available options.
+Note: [[addtopeer]] uses ssh and scp and makes several assumptions. If they aren't all true, <code>trusted.conf</code> will need to be updated by hand.
+* All nodes in the network are are visible over TCP/IP to other nodes in the network
+* The administrator has an account with ssh keys on each node
+
+controller0
+  addtopeer controller1
+controller1
+  addtopeer controller0 controller2
+controller2
+  addtopeer controller1
+
+IP addresses or hostnames may be used as well.
+
+To manually copy configuration info to other controllers:
+* copy <code>etc/controller.conf</code> to the other controller and save it as <code>etc/peer.tmp</code>
+* run addtopeer -l
+* copy <code>etc/resolv.conf</code> from the controller running the nameserver to the etc directory on each controller in the network. 
+
+==== Create the router config files ====
+All of the routers are configured similarly. The [[addrouter]] command has same requirements as the addtopeer command in the controller section.
+  xia-config router -i eth0
+
+controller0
+  addrouter router1
+controller2
+  addrouter router20 router21 router22
+
+To manually install <code>RHID.cred</code> to routers in the AD, copy <code>etc/RHID.cred</code> from the controller of the AD and save it in the same location on each router.
+
+==== Create the host/server config files ====
+Hosts and servers are configured similarly.
+  xia-config host -i eth0
+
+==== (Optional) Create hosts.xia ====
+
+==== Reset a node ====
+  xia-config clean
+
+==== View a node's configuration ====
+  xia-config info
+
+  Hostname:           controller0
+  Node Type:          controller
+  HID:                HID:08a15ad2b9f2354ee8a751e02057a158d7d1febd
+  AD:                 AD:f41531f9657729e176a33b9681246c08106ab023
+  Controller SID:     SID:902b9c4e6b5bd9fc5b5a57c39ea2f62bf6cab2e5
+  Name Server SID:    SID:1110000000000000000000000000000000001113
+  Rendezvous SID:     None
+  Rendezvous ctl SID: None
+  Number of ports:    4
+  ignore interface:   eth0
+
+Note: The XID's generated will be different than those above.
+
+=== Start the network ===
+In theory, nodes may be started in any order, but the network sets up quicker if nodes are started in the following order.
+* start the controllers
+* start the routers
+* start the hosts/servers
+
+The startup command is the same regardless of node type.
+  sudo xia start
+
+optional flags run <code>xia start -h</code> for more information:
+* -v to let click log to the console. Click and the daemons always log to /var/log/syslog at 
+* -vv to let click and the daemons log to the console
+* -l [0-7] to set the logging verbosity. Default is 3 (LOG_ERR)
+
+==== Stop a node ==== 
+  sudo xia stop
+
+==== Check node status ====
+  xia status
 
 
-Here’s how to set up a mixed network (2 ADs, AD1 has an additional router) :
-AD0-host0 <-> AD0-controller0  <—> AD1-router1 <-> AD1-Controller1 <-> AD1-Host1
+=== View the routing table ===
+  xroute
 
-You only need to do the setup steps when you first run the network or when you add new routers or ADs to the network
-The nameserver can go anywhere, but I run it on one of the controllers to make setup a little easier.
-
-=== Short Version ===
-* start the controller in each AD
-* generate config files
-* stop the controller
-* copy RHID.cred to the etc directory on all routers in the AD
-* append etc/controller.conf to the etc/trusted.conf file on the controller in directly connected neighbor ADs
-* copy etc/resolv.conf to all controllers
-* start the network (controllers use the same switches as routers but also need -S)
-
-=== Long Version ===
-
-AD1-Controller
-* start the controller to generate config files
-  xianet -rSn start (plus any other of the normal switches. S indicates that the node runs as a controller)
-
-* create a network credential and copy it to the routers in the AD
-  python daemons/xnetjd/credmgr.py -r
-  scp RHID.cred router1:xia-core/etc
-
-* stop the controller
-  xianet stop
-
-* copy/append the the AD1 controller definition to the controller in AD0
-scp xia-core/etc/controller.conf controller0:xia-core/etc/trusted.conf
-
-* copy etc/resolv.conf to the other controller. It only needs to be copied to other controllers, it doesn’t need to be copied to routers anymore.
-scp etc/resolv.conf controller0:xia-core/etc
-
-AD0-Controller
-* start the controller to generate controller.conf
-  xianet -rS start
-  xianet stop
-
-* Copy the controller.conf file to AD1
-  scp controller.conf controller1:xia-core/etc/trusted.conf
-
-
-You can start the network normally now
-   Controller0: xianet -rS start
-   Controller1: xianet -rSn start
-   routers: xianet -r start
-   hosts: xianet -t start
-
-=== Add a new router to an AD ===
-* Copy the file <code>RHID.cred</code> from the AD's controller to the <code>etc</code> directory on the new router.
-* Start the router normally.
-
-=== Add a new AD to the network ===
-
-* copy <code>etc/resolv.conf</code> from the node running the namer server to the etc directory on the controller.
-* Start the controller in the new AD.
-* run the command <code>python daemons/xnetjd/credmgr.py -r</code> to generate the <code>RHID.cred</code> file.
-* stop the controller.
-* copy <code>RHID.cred</code> to the <code>etc</code> directory on each of the routers in the AD.
-* Append the <code>etc/controller.conf</code> file to the <code>etc/trusted.conf</code> file on the controller of each AD that is directly connected to the new AD.
-* Append the <code>etc/controller.conf</code> file from each of the directly connected ADs to the <code>etc/trusted.conf</code> file on the controller in the new AD.
-* Start the nodes in the new AD.
-* Restart the controllers in the neighboring ADs so that they recognize the new AD.
+  TYPE  XID                                           PORT          FLAGS    NEXT HOP
+  ------------------------------------------------------------------------------------------------------------------------
+  AD    (default)                                     -7 (fallback) 11111111
+  AD    AD:3c4bdbd74231d532badb2d5473f6457859164cdf    2            00000000 
+  AD    AD:f41531f9657729e176a33b9681246c08106ab023   -2 (self)     00000000
+  HID   (default)                                     -7 (fallback) 11111111
+  HID   HID:08a15ad2b9f2354ee8a751e02057a158d7d1febd   0            00000008 HID:08a15ad2b9f2354ee8a751e02057a158d7d1febd
+  HID   HID:3beb9a3abddd7205277a8a111795de14b0f1fe18  -2 (self)     00000000
+  HID   HID:1d08e5328adaf22f1f32b46687dc1119ad88658d   1            00000001 HID:1d08e5328adaf22f1f32b46687dc1119ad88658d
+  HID   HID:d29e7814ef06da99f18ecdaebc7095079a78741c   2            00000000
+  FID   (default)                                     -4 (bcast)    00000000
+  FID   FID:344eb41025569e915d58a1c23c0a7b9ef1085f9e  -2 (self)     00000000
+  FID   FID:3beb9a3abddd7205277a8a111795de14b0f1fe18  -2 (self)     00000000
+  SID   (default)                                     -7 (fallback) 11111111
+  SID   SID:1110000000000000000000000000000000001112  -2 (self)     00000000
+  SID   SID:b775bb21fa402124b8e28a4cd6e4a167ab083262  -2 (self)     00000000
+  SID   SID:fc29df3866b604e8ff52194b5e02eea18ee54a3f  -2 (self)     00000000
+  SID   SID:b56f22bc8ac9a9ed678a41d0b1663f69b2050ae0  -2 (self)     00000000
+  CID   (default)                                     -7 (fallback) 00000000
+  IP    (default)                                     -7 (fallback) 11111111
+  NCID  (default)                                     -7 (fallback) 00000000
