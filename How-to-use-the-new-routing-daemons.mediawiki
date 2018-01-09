@@ -124,6 +124,7 @@ optional flags run <code>xia start -h</code> for more information:
 
 
 === View the routing table ===
+See the [[XIA Routing]] section for information on the routing table contents.
   xroute
 
   TYPE  XID                                           PORT          FLAGS    NEXT HOP
