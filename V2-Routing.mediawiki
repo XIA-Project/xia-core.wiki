@@ -150,7 +150,7 @@ optional flags:
   log level    : LOG_ERR
 
 
-=== View the routing table ===
+==== View the routing table ====
 See the [[XIA Routing]] section for information on the routing table contents.
   xroute
 
