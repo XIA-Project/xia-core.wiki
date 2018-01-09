@@ -82,6 +82,18 @@ Hosts and servers are configured similarly.
   xia-config host -i eth0
 
 ==== (Optional) Create hosts.xia ====
+To make it easier to use the [[xping]] and [[xtraceroute]] utilities, create <code>etc/hosts.xia</code>. The [[xmakehosts]] command may be run on any node in the network. It will overwrite the existing <code>hosts.xia</code> file on each machine with a new file containing DAGs for the specified hosts and the host the command was run on.
+
+From controller1:
+  xmakehosts controller0 router0 host0 controller2 router20 router21 router22 server2
+
+The generated hosts file will resemble the following:
+  controller0 RE AD:f41531f9657729e176a33b9681246c08106ab023 HID:08a15ad2b9f2354ee8a751e02057a158d7d1febd
+  router0 RE AD:f41531f9657729e176a33b9681246c08106ab023 HID:3beb9a3abddd7205277a8a111795de14b0f1fe18
+  host0 RE AD:b51a09588f637df886a45d53367757344ae53943 HID:e2c3384eb30178276d6731e4258a0b0defc7be7c
+ ...
+
+Entries may also be added by hand as long as the correct formatting is used.
 
 ==== Reset a node ====
   xia-config clean
@@ -112,7 +124,7 @@ The startup command is the same regardless of node type.
   sudo xia start
 
 optional flags run <code>xia start -h</code> for more information:
-* -v to let click log to the console. Click and the daemons always log to /var/log/syslog at 
+* -v to let click log to the console. Click and the daemons always log to /var/log/syslog at the current log level.
 * -vv to let click and the daemons log to the console
 * -l [0-7] to set the logging verbosity. Default is 3 (LOG_ERR)
 
@@ -121,6 +133,18 @@ optional flags run <code>xia start -h</code> for more information:
 
 ==== Check node status ====
   xia status
+
+  XIA controller service status
+  click        : running
+  xnetjd       : running
+  xcache       : running
+  xcontrold    : running
+  xnameservice : running
+  xstats       : stopped
+  statsserver  : stopped
+
+  console logs : disabled
+  log level    : LOG_ERR
 
 
 === View the routing table ===
