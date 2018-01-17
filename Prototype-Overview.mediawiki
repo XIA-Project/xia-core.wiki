@@ -106,12 +106,12 @@ FID packets are reflooded by all hosts in the network using the following rules.
 ** Send packet out on all internal facing interfaces
 * Receive a FID Packet
 ** check the sequence # in the header and discard the packet if it is not newer than the previously seen value.
-** if the host/router has a route registered for this FID, advance the next pointer in the DAG and route the packet normally
+** if the host/router has a route registered for the HID, advance the next pointer in the DAG and route the packet normally
 ** otherwise, send the packet back out on all internal interfaces except for the one it arrived on
 
 [[fid.png | FID DAG example]]
 
-The DAG pictured about provides some unique functionality. If a route exists to the HID, the packet will be routed to the destination host normally. Once there the FID is check to see if it's a new packet and then processed normally. Including the FID in this path is necessary so that sequence numbers can be checked to see if the packet can be discarded if it is stale or has previously arrived via flooding.
+The DAG pictured about provides some unique functionality. If a route exists to the HID, the packet will be routed to the destination host normally. Once there the FID is checked to see if it's a new packet and then processed normally. Including the FID in this path is necessary so that sequence numbers can be checked to see if the packet can be discarded if it is stale or has previously arrived via flooding.
 
 If a route to the HID does not exist, the packet will be flooded to the destination.
 
